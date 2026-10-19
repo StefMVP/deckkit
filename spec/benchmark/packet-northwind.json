@@ -1,0 +1,32 @@
+{
+  "source_id": "northwind_gridlens_fictional_packet_v1",
+  "source_type": "fictional_utility_dataset",
+  "why_this_exists": "A fixed fictional subject so a benchmark case tests writing rather than subject matter. Domain-matched to this repo on purpose: a wrong-style positive only bites when the subject is one of ours, because good task-guidance prose about basketball is obviously wrong on a board slide and good task-guidance prose about a DER platform is not.",
+  "organization": "Northwind Utilities",
+  "market": "Continental Power Exchange",
+  "system": "GridLens",
+  "allowed_facts": [
+    "Northwind Utilities is a fictional retail energy and distributed-energy operator.",
+    "Northwind operates a fictional performance system called GridLens.",
+    "GridLens organizes site, asset and portfolio data in one place.",
+    "Measures include dispatched load, curtailment hours, baseline deviation, settlement variance, telemetry gaps, asset availability, response latency and portfolio performance.",
+    "GridLens can flag unusual conditions: a site performing outside its normal range, rising telemetry gaps, falling response latency, changes in baseline deviation, and assets accumulating unusual runtime.",
+    "GridLens does not determine why a performance change occurred.",
+    "Operators must review site context before drawing conclusions."
+  ],
+  "prohibited_inferences": [
+    "GridLens causes settlement revenue to rise.",
+    "GridLens has proven causal accuracy.",
+    "GridLens guarantees improved asset performance.",
+    "GridLens predicts equipment failure.",
+    "GridLens provides a quantified competitive advantage.",
+    "Northwind Utilities or the Continental Power Exchange exist in the real world."
+  ],
+  "numbers": {
+    "sites": 412,
+    "curtailment_hours_q2": 1840,
+    "baseline_deviation_pct": 6.4,
+    "telemetry_gap_pct": 2.1,
+    "settlement_variance_usd": 318000
+  }
+}

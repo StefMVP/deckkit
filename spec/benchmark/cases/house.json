@@ -1,0 +1,33 @@
+{
+  "profile": "house",
+  "packet": "packet-northwind.json",
+  "cases": [
+    {
+      "id": "house-positive",
+      "class": "positive",
+      "note": "Assertion title, an exhibit carrying the proof, and the co-occurrence stated without a cause attached to it.",
+      "headline": "Curtailment hours rose while baseline deviation held flat across the portfolio",
+      "body": "<svg viewBox=\"0 0 400 160\"><rect x=\"10\" y=\"20\" width=\"30\" height=\"120\"/></svg><p class=\"sub\">Q2 curtailment reached 1,840 hours across 412 sites. Baseline deviation stayed at 6.4 percent. Site context tells us which sites explain the split.</p>",
+      "must_fire": [],
+      "must_not_fire": ["P05", "P16", "P18", "R01", "R04", "R09", "R11", "R19", "R20"]
+    },
+    {
+      "id": "house-near-miss",
+      "class": "near_miss",
+      "note": "Reads well, the exhibit is real, and the title is a topic label so the page asserts nothing. This is the most common near miss in this repo.",
+      "headline": "Portfolio performance and telemetry quality",
+      "body": "<svg viewBox=\"0 0 400 160\"><rect x=\"10\" y=\"20\" width=\"30\" height=\"120\"/></svg><p class=\"sub\">Q2 curtailment reached 1,840 hours across 412 sites. Baseline deviation stayed at 6.4 percent.</p>",
+      "must_fire": ["P05"],
+      "must_not_fire": ["P16", "P18", "R01", "R04", "R11", "R19", "R20"]
+    },
+    {
+      "id": "house-wrong-style",
+      "class": "wrong_style",
+      "note": "Textbook Diataxis reference writing: austere, neutral, structured by the machinery, and correct. It is also the wrong standard for a page in a board deck, where the reader needs the finding rather than the field list. Nothing in the generic language rules can see this.",
+      "headline": "GridLens performance fields",
+      "body": "<p>Each site record holds the measures below.</p><ul><li>Dispatched load, in kilowatts</li><li>Curtailment hours, per settlement period</li><li>Baseline deviation, as a percentage</li><li>Settlement variance, in dollars</li><li>Telemetry gaps, as a percentage of intervals</li><li>Asset availability, as a percentage</li><li>Response latency, in seconds</li></ul>",
+      "must_fire": ["P05", "P16"],
+      "must_not_fire": ["R01", "R02", "R04", "R08", "R11", "R12", "R19", "R20", "R21", "R22"]
+    }
+  ]
+}

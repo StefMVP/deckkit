@@ -1,0 +1,72 @@
+{
+  "id": "minto",
+  "name": "Minto Pyramid Principle",
+  "optimizes": [
+    "information_structure"
+  ],
+  "source": {
+    "license": "The Pyramid Principle, Barbara Minto. Copyrighted. Distilled only.",
+    "vendored": false,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://www.barbaraminto.com/"
+    ],
+    "cache": "refs/standards/minto/"
+  },
+  "voice_card": "The answer comes first. Everything under it is there to support it, grouped so the groups do not overlap and nothing is missing.",
+  "hard_rules": [
+    {
+      "id": "MIN-H1",
+      "rule": "The governing thought is the answer, stated as an assertion",
+      "enforced_by": "P05"
+    },
+    {
+      "id": "MIN-H2",
+      "rule": "The answer precedes the argument",
+      "enforced_by": "L17"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "MIN-S1",
+      "rule": "Situation, complication, question, answer in the opening",
+      "enforced_by": null
+    },
+    {
+      "id": "MIN-S2",
+      "rule": "Every idea summarizes the ideas grouped beneath it",
+      "enforced_by": null
+    },
+    {
+      "id": "MIN-S3",
+      "rule": "Groups are mutually exclusive and collectively exhaustive",
+      "enforced_by": null
+    },
+    {
+      "id": "MIN-S4",
+      "rule": "Ideas in a group are the same kind of thing and in a logical order",
+      "enforced_by": "L28"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "MIN-P1",
+      "rule": "Deductive when the reader doubts, inductive when the reader is impatient"
+    },
+    {
+      "id": "MIN-P2",
+      "rule": "A group of one is a sign the level above is wrong"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider",
+    "appendix-cover"
+  ],
+  "prefers": {
+    "title_mode": "assertion"
+  },
+  "forbids": {
+    "avoid_words": []
+  }
+}

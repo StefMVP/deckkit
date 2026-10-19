@@ -1,0 +1,24 @@
+# python bytecode and test caches
+__pycache__/
+.pytest_cache/
+
+# WSL alternate-data-stream junk from Windows downloads
+*:Zone.Identifier
+
+# downloaded writing-standard sources. The distilled rules in spec/standards/
+# are ours and are versioned; these are the fetched originals, re-creatable with
+# `./slides standards fetch`, and some of them are somebody else's copyright.
+refs/
+
+# nothing that names a client belongs in this repo. The real versions of these
+# live in the deck workspace, under decks/private/, and the CLI reads them from
+# there when they are present.
+spec/client-names.json
+spec/learned/
+spec/preference/
+library/ours.csv
+system/complaints.md
+
+# outputs of `slides build` and `slides pptx` for the example deck
+examples/*/*.pdf
+examples/*/*.pptx

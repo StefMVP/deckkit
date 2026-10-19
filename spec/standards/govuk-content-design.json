@@ -1,0 +1,147 @@
+{
+  "id": "govuk-content-design",
+  "name": "GOV.UK content design",
+  "optimizes": [
+    "reader_clarity",
+    "task_completion"
+  ],
+  "source": {
+    "license": "Open Government Licence v3.0, Crown copyright",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/",
+      "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/right-tone/",
+      "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/"
+    ],
+    "cache": "refs/standards/govuk-content-design/"
+  },
+  "voice_card": "Specific, informative, brisk but not terse. Address the reader as you, say the plain word, and leave the adjectives out because they read as spin.",
+  "hard_rules": [
+    {
+      "id": "GOV-H1",
+      "rule": "Plain English is mandatory. Say buy, help, about",
+      "enforced_by": "P04"
+    },
+    {
+      "id": "GOV-H2",
+      "rule": "Active voice",
+      "enforced_by": "P01"
+    },
+    {
+      "id": "GOV-H3",
+      "rule": "Address the reader as you",
+      "enforced_by": "P07"
+    },
+    {
+      "id": "GOV-H4",
+      "rule": "No negative contractions. Do not, rather than don't",
+      "enforced_by": "P13"
+    },
+    {
+      "id": "GOV-H5",
+      "rule": "No please or please note",
+      "enforced_by": "P14"
+    },
+    {
+      "id": "GOV-H6",
+      "rule": "No block capitals for a run of text",
+      "enforced_by": "P15"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "GOV-S1",
+      "rule": "Front-load the sentence and the heading",
+      "enforced_by": "P05"
+    },
+    {
+      "id": "GOV-S2",
+      "rule": "Explain a specialist term the first time it is used",
+      "enforced_by": "R24"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "GOV-P1",
+      "rule": "Emotionless. An adjective is usually a judgment the reader did not ask for"
+    },
+    {
+      "id": "GOV-P2",
+      "rule": "Use the words the reader uses, not the words the organization uses"
+    },
+    {
+      "id": "GOV-P3",
+      "rule": "Words ending in -ion and -ment make a sentence longer than it needs to be"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "person": "second",
+    "voice": "active",
+    "max_sentence_words": 25
+  },
+  "forbids": {
+    "avoid_words": [
+      "agenda",
+      "advance",
+      "collaborate",
+      "combat",
+      "commit",
+      "pledge",
+      "counter",
+      "deliver",
+      "deploy",
+      "dialogue",
+      "disincentivise",
+      "empower",
+      "facilitate",
+      "foster",
+      "impact",
+      "incentivise",
+      "initiate",
+      "key",
+      "leverage",
+      "liaise",
+      "overarching",
+      "progress",
+      "promote",
+      "robust",
+      "slim down",
+      "streamline",
+      "strengthening",
+      "tackle",
+      "transform",
+      "utilise",
+      "going forward",
+      "in terms of"
+    ],
+    "context_exceptions": {
+      "deploy": "\\b(?:software|code|service|app|application|model|agent|pipeline|container|release|build|military|troops)\\b",
+      "leverage": "\\b(?:financial|debt|equity|balance sheet|ratio)\\b",
+      "impact": "\\b(?:collision|collided|crash|asteroid|meteor)\\b",
+      "key": "\\b(?:keys?|lock|unlock|door|fob|card|encryption|api key|primary key)\\b",
+      "robust": "\\b(?:steel|frame|chassis|housing|enclosure|casing)\\b",
+      "land": "\\b(?:aircraft|plane|runway|landing gear|flight)\\b",
+      "foster": "\\b(?:child|children|care|carer|parent|placement)\\b",
+      "combat": "\\b(?:military|troops|theatre|theater|combat zone)\\b",
+      "agenda": "\\b(?:meeting|session|workshop|call|standup|steerco)\\b",
+      "promote": "\\b(?:campaign|advert|advertising|promotion|career|role|grade)\\b",
+      "progress": "\\bmake\\s+progress\\b",
+      "advance": "\\b(?:cash advance|advance payment|advance notice)\\b",
+      "transform": "\\b(?:Transform|Transformation)\\b",
+      "streamline": "\\b(?:streamlined\\s+(?:body|hull|shape))\\b",
+      "strengthening": "\\b(?:bridge|structure|beam|foundation|concrete)\\b",
+      "commit": "\\b(?:commit|commits|committed)\\s+(?:the\\s+)?(?:code|change|branch|history)\\b",
+      "counter": "\\b(?:counter|counters)\\s+(?:party|parties|measure|measures|top|service)\\b"
+    },
+    "context_note": "Each pattern is the 'unless' the A to Z entry itself states. A match anywhere on the slide suppresses the finding, because the reader has the whole page and so does the word. A capitalized use mid-sentence is also allowed: that is a product or practice name, not the verb."
+  },
+  "conflicts_with_house": [
+    "GOV.UK is written in British spelling by definition. R18 is a firm rule here and wins: we take the structure and the words-to-avoid list, never the orthography."
+  ],
+  "notes": "The words-to-avoid list is quoted from the A to Z style guide as fetched. It independently bans leverage, robust, empower and key, which our own R04 already bans."
+}

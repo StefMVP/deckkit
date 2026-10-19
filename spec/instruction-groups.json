@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "purpose": "Named instruction groups make prompt ablation explicit. Edge constraints are never removed; search heuristics may be removed one group at a time and judged on artifacts.",
+  "groups": [
+    {
+      "id": "artifact-contract",
+      "tier": "edge",
+      "source": "skills/slides/SKILL.md",
+      "summary": "Deck anatomy, source ownership, render dimensions, and output contracts."
+    },
+    {
+      "id": "deterministic-verification",
+      "tier": "edge",
+      "source": "skills/slides/SKILL.md",
+      "summary": "Audit, layout checks, reproducible capture, source preservation, and export checks."
+    },
+    {
+      "id": "artifact-critique-loop",
+      "tier": "edge",
+      "source": "skills/deck-second-pass/SKILL.md",
+      "summary": "Actual-render inspection, swapped-order comparison, single decisive gap, and champion retention."
+    },
+    {
+      "id": "storyline-heuristics",
+      "tier": "search",
+      "source": "skills/slides/SKILL.md",
+      "summary": "Ghost-deck sequencing and conclusion-led title heuristics."
+    },
+    {
+      "id": "composition-heuristics",
+      "tier": "search",
+      "source": "skills/slides/SKILL.md",
+      "summary": "Archetype, motif, hierarchy, density, and visual-composition heuristics."
+    },
+    {
+      "id": "writing-heuristics",
+      "tier": "search",
+      "source": "skills/writing-rules/SKILL.md",
+      "summary": "House voice, title, prose, and list-shape guidance beyond deterministic rules."
+    },
+    {
+      "id": "powerpoint-handoff",
+      "tier": "search",
+      "source": "skills/slides/SKILL.md",
+      "summary": "Editable-text, font-embedding, and native-versus-hybrid export guidance."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/* ===== M5 Ultra deck =====
+ * Keynote style: white canvas, near-black type, one idea and one visual per
+ * slide. One accent: the blue-to-violet gradient marks M5 Ultra.
+ */
+:root{
+  --bg:#FFFFFF; --soft:#F5F5F7; --line:#E8E8ED;
+  --tx:#1D1D1F; --tx2:#6E6E73; --mu:#A1A1A6;
+  --a1:#2E7CF6; --a2:#9B5CF6;
+  --old:#D2D2D7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d8d8de}
+body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;color:var(--tx)}
+.deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px}
+
+.slide{position:relative;width:1280px;height:720px;overflow:hidden;flex:none;background:var(--bg)}
+
+h1{text-wrap:balance;font-weight:700;font-size:52px;line-height:1.08;letter-spacing:-.035em;color:var(--tx);text-align:center}
+.sub{font-size:24px;line-height:1.4;font-weight:500;letter-spacing:-.01em;color:var(--tx2);text-align:center}
+.note{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:12px;line-height:1.5;color:var(--mu)}
+
+/* ---- print / PDF: one slide per page, full bleed ---- */
+@page{ size:1280px 720px; margin:0; }
+@media print{
+  html,body{background:#fff}
+  .deck{display:block;gap:0;padding:0}
+  .slide{box-shadow:none;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto}
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>M5 Ultra</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="deck">
+
+<section class="slide" data-name="00-cover" data-page="0" data-nofoot data-role="cover">
+  <style>
+  .s1-chip{position:absolute;left:440px;top:50px}
+  .s1-name{position:absolute;left:0;right:0;top:232px;color:#fff;font-size:46px;font-weight:600;letter-spacing:-.03em}
+  .s1-sub{position:absolute;left:0;right:0;top:486px}
+  </style>
+  <svg class="s1-chip" viewBox="0 0 400 400" width="400" height="400" aria-hidden="true">
+      <defs>
+        <linearGradient id="s1-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3A3A3E"/><stop offset="1" stop-color="#0B0B0D"/>
+        </linearGradient>
+        <linearGradient id="s1-edge" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#D1D1D6"/><stop offset="1" stop-color="#3A3A3C"/>
+        </linearGradient>
+        <linearGradient id="s1-sheen" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7DD3FC"/><stop offset=".5" stop-color="#A78BFA"/><stop offset="1" stop-color="#F0ABFC"/>
+        </linearGradient>
+        <filter id="s1-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="22"/>
+        </filter>
+      </defs>
+      <rect x="70" y="96" width="260" height="260" rx="56" fill="#000" opacity=".28" filter="url(#s1-shadow)"/>
+      <rect x="50" y="50" width="300" height="300" rx="54" fill="url(#s1-body)" stroke="url(#s1-edge)" stroke-width="2"/>
+      <rect x="62" y="62" width="276" height="276" rx="44" fill="none" stroke="url(#s1-sheen)" stroke-width="1.6" opacity=".85"/>
+    </svg>
+  <h1 class="s1-name">M5 Ultra</h1>
+  <p class="sub s1-sub">36 CPU cores. 80 GPU cores. Up to 512GB of unified memory.</p>
+  <div class="note">Mac Studio with M5 Ultra, maximum configuration. Source: Apple, August 2026.</div>
+</section>
+
+<section class="slide" data-name="01-gains" data-page="1" data-role="benchmark">
+  <style>
+  .s2-head{position:absolute;left:150px;right:150px;top:96px}
+  .s2-chart{position:absolute;left:170px;right:170px;top:318px}
+  .s2-row{display:grid;grid-template-columns:280px 470px 1fr;column-gap:28px;align-items:center;height:72px}
+  .s2-lab{font-size:20px;font-weight:500;color:var(--tx2)}
+  .s2-track{position:relative;height:14px}
+  .s2-bar{position:absolute;left:0;top:0;height:14px;border-radius:7px;background:var(--old)}
+  .s2-bar.ai{background:linear-gradient(90deg,var(--a1),var(--a2))}
+  .s2-val{text-align:right;font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--tx)}
+  .s2-one{position:absolute;top:-6px;bottom:6px;left:412px;border-left:1px solid var(--mu)}
+  .s2-one span{position:absolute;top:-24px;left:-40px;width:80px;text-align:center;font-size:12px;color:var(--mu)}
+  </style>
+  <h1 class="s2-head" data-wrap-ok>AI work runs up to 4.3x faster than on M3 Ultra.</h1>
+  <div class="s2-chart">
+    <div class="s2-one"><span>M3 Ultra</span></div>
+      <div class="s2-row">
+        <div class="s2-lab">Text-to-image generation</div>
+        <div class="s2-track"><div class="s2-bar ai" style="width:449px"></div></div>
+        <div class="s2-val">4.3x</div>
+      </div>
+      <div class="s2-row">
+        <div class="s2-lab">LLM prompt processing</div>
+        <div class="s2-track"><div class="s2-bar ai" style="width:418px"></div></div>
+        <div class="s2-val">4.0x</div>
+      </div>
+      <div class="s2-row">
+        <div class="s2-lab">ML training</div>
+        <div class="s2-track"><div class="s2-bar ai" style="width:345px"></div></div>
+        <div class="s2-val">3.3x</div>
+      </div>
+      <div class="s2-row">
+        <div class="s2-lab">Multithreaded CPU work</div>
+        <div class="s2-track"><div class="s2-bar" style="width:136px"></div></div>
+        <div class="s2-val">1.3x</div>
+      </div>
+  </div>
+  <div class="note">Apple tested in July 2026 against Mac Studio with M3 Ultra. Source: Apple Newsroom, August 2026.</div>
+</section>
+
+<section class="slide" data-name="02-choose" data-page="2" data-role="ask">
+  <style>
+  .s3-head{position:absolute;left:150px;right:150px;top:96px}
+  .s3-pair{position:absolute;left:0;right:0;top:262px;display:flex;justify-content:center;align-items:flex-end;gap:84px}
+  .s3-col{display:flex;flex-direction:column;align-items:center}
+  .s3-sq{display:flex;align-items:center;justify-content:center;border-radius:28px;font-weight:700;letter-spacing:-.03em}
+  .s3-sq.max{width:150px;height:150px;border-radius:22px;background:var(--soft);border:1px solid var(--line);font-size:30px;color:var(--tx)}
+  .s3-sq.ultra{width:300px;height:300px;background:linear-gradient(135deg,var(--a1),var(--a2));font-size:60px;color:#fff}
+  .s3-chip{margin-top:22px;font-size:22px;font-weight:600;color:var(--tx)}
+  .s3-price{margin-top:4px;font-size:16px;color:var(--tx2)}
+  </style>
+  <h1 class="s3-head" data-wrap-ok>Choose M5 Ultra when a model needs more than 128GB.</h1>
+  <div class="s3-pair">
+    <div class="s3-col"><div class="s3-sq max">128GB</div><div class="s3-chip">M5 Max</div><div class="s3-price">From $2,499</div></div>
+    <div class="s3-col"><div class="s3-sq ultra">512GB</div><div class="s3-chip">M5 Ultra</div><div class="s3-price">From $5,499</div></div>
+  </div>
+  <div class="note">Maximum unified memory in Mac Studio. US starting prices. The 512GB configuration ships in late October 2026. Source: Apple Newsroom and tech specs.</div>
+</section>
+
+</div>
+</body>
+</html>

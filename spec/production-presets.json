@@ -1,0 +1,5 @@
+{
+  "customer": {"mode": "read_alone", "max_visible_words": 130, "notes_required": false},
+  "conference": {"mode": "live", "max_visible_words": 65, "notes_required": true},
+  "case-study": {"mode": "read_alone", "max_visible_words": 160, "notes_required": false}
+}

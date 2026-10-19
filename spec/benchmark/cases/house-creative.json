@@ -1,0 +1,50 @@
+{
+  "profile": "house-creative",
+  "packet": "packet-northwind.json",
+  "cases": [
+    {
+      "id": "house-creative-positive",
+      "class": "positive",
+      "note": "One concrete image, one subject, no maxim. R20 bans scene-setting on every other profile and this is the one page where the scene is the job, which is why R20 is off here and R11, R12 and R19 are not.",
+      "headline": "The dispatch desk sees the gap before the market does",
+      "body": "<p class=\"sub\">A control room at six in the morning. An amber screen, and a phone that has not rung yet.</p>",
+      "must_fire": [],
+      "must_not_fire": [
+        "R20",
+        "R11",
+        "R12",
+        "R19",
+        "R01"
+      ]
+    },
+    {
+      "id": "house-creative-near-miss",
+      "class": "near_miss",
+      "note": "The scene is fine and the title collapsed into a fridge magnet. Definite article, copula, definite article. R11 is exactly the guard that stops relaxing R20 from turning into slop.",
+      "headline": "The desk is the sensor",
+      "body": "<p class=\"sub\">A control room at six in the morning, and one amber screen.</p>",
+      "must_fire": [
+        "R11"
+      ],
+      "must_not_fire": [
+        "R20"
+      ]
+    },
+    {
+      "id": "house-creative-wrong-style",
+      "class": "wrong_style",
+      "expect_undetected": true,
+      "note": "Immaculate controlled-reference prose used as the one page in ten that has to make somebody want the next page. It is accurate, austere and completely inert, and nothing deterministic can see that. Recorded as a known gap rather than dressed up as a pass: the failure here is absence of an image, and absence is what a linter is worst at. This is the case the review pass in review.md has to catch.",
+      "headline": "GridLens performance fields",
+      "body": "<p>Each site record holds dispatched load, curtailment hours and baseline deviation. Units are kilowatts and hours.</p>",
+      "must_fire": [],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R11",
+        "R12",
+        "R19"
+      ]
+    }
+  ]
+}

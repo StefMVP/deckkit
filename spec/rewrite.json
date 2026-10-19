@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "note": "Configuration for the revise-and-rerank loop in tools/rewrite.py. The reward-model block is the record of a dead end, kept switched off rather than deleted, so nobody spends the day again. Original model attribution is in the deck workspace private/rewrite-history.json.",
+  "reward_model": {
+    "enabled": false,
+    "model": null,
+    "why_off": "Measured at chance on our own copy. Three runs, all negative.",
+    "evidence": "deleted with the retired yardstick. See retired_yardstick.",
+    "runs": [
+      {
+        "what": "retired reward-model checkpoint, 75 preference pairs mined from this repo's edit history",
+        "pairwise": 0.613,
+        "pairwise_ci": [
+          0.5002,
+          0.7154
+        ],
+        "absolute": 0.52,
+        "absolute_ci": [
+          0.4087,
+          0.6293
+        ],
+        "read": "Pairwise interval starts on chance. The absolute head, which the acceptance margin is written against, is a coin."
+      },
+      {
+        "what": "retired reward-model checkpoint, the further-trained checkpoint, same 75 pairs",
+        "pairwise": 0.613,
+        "absolute": 0.52,
+        "read": "Identical. The checkpoint was not the problem."
+      },
+      {
+        "what": "retired reward-model checkpoint, restricted to the 25 pairs where both sides clear 100 words",
+        "pairwise": 0.52,
+        "pairwise_ci": [
+          0.33,
+          0.7
+        ],
+        "absolute": 0.52,
+        "read": "Worse, not better. Moving our copy toward the model's 150-to-400-word training range did not help, so length was not the problem either."
+      }
+    ],
+    "conclusion": "Not a tuning problem and not a checkpoint problem. WQRM learned what a literary editor improves; our copy is judged on whether a title asserts something and whether a number carries its period. The loop ranks on rules, which are in-domain by construction.",
+    "how_to_re_enable": "Set enabled true only when `slides wqrm calibrate` reports may_gate. The gate needs the pairwise lower bound above 0.55 and the absolute head above chance, on at least 50 pairs.",
+    "deleted": "2026-08-23. tools/wqrm.py and the 1.5GB of weights are gone. The record stays.",
+    "measured_against": "the retired git-history yardstick. See retired_yardstick."
+  },
+  "candidates_per_unit": {
+    "min": 5,
+    "max": 20
+  },
+  "abstain_is_normal": "A run that abstains on most units is working. Copy that is already good has no better version.",
+  "critic": {
+    "enabled": false,
+    "model": "WritingBench-Critic-Model-Qwen-7B, Q4_K_M",
+    "why_off": "Picks whichever text is shown second. Order-controlled, it is at chance.",
+    "evidence": "deleted with the retired yardstick. See retired_yardstick.",
+    "runs": [
+      {
+        "what": "50 pairs, kept text always in slot B",
+        "pairwise": 0.96,
+        "pairwise_ci": [
+          0.8654,
+          0.989
+        ],
+        "read": "Looked decisive. The kept text was in slot B on every pair, so 'always picks the second one' scores the same."
+      },
+      {
+        "what": "the same 50 pairs, kept text moved to slot A",
+        "pairwise": 0.18,
+        "pairwise_ci": [
+          0.0977,
+          0.308
+        ],
+        "read": "Collapsed. It chose slot B on 41 of 50 even with the older text sitting there."
+      },
+      {
+        "what": "both orderings combined, 100 calls, order-free",
+        "balanced": 0.57,
+        "balanced_ci": [
+          0.47,
+          0.66
+        ],
+        "consistency": 0.18,
+        "consistency_ci": [
+          0.1,
+          0.31
+        ],
+        "slot_b_rate": 0.89,
+        "read": "Named the same text in both orderings on 9 of 50 pairs. Contradicted itself on 41. Balanced lower bound 0.47, under the 0.55 floor and under chance."
+      }
+    ],
+    "conclusion": "Not a criteria problem and not a prompt-length problem. It has a strong positional preference that swamps whatever signal it has about the writing. The 0.96 was the prompt layout.",
+    "how_to_re_enable": "Only on an order-balanced run: 50+ pairs judged both ways, consistency lower bound over 0.50, and a balanced lower bound over 0.55. One-sided runs cannot gate.",
+    "note": "wqrm_calibrate.judge has the same one-sided ordering, so every WQRM pairwise figure carries this caveat too. WQRM's negative verdict stands on its absolute head, which is order-free and sat at 0.52.",
+    "deleted": "2026-08-23. tools/critic.py, the 4.4GB GGUF and the 1.2GB venv are gone. The record stays.",
+    "measured_against": "the retired git-history yardstick. See retired_yardstick."
+  },
+  "judge": {
+    "enabled": false,
+    "what": "A Claude subagent given the four criteria and the hard voice rules, judging pairs.",
+    "why": "It is the only judge measured on these pairs that does not answer by position.",
+    "evidence": "deleted with the retired yardstick. See retired_yardstick.",
+    "measured": {
+      "design": "50 pairs, each judged twice by different agents in opposite orderings, each sheet internally order-balanced",
+      "consistency": 0.8,
+      "consistency_ci": [
+        0.67,
+        0.89
+      ],
+      "balanced": 0.66,
+      "balanced_ci": [
+        0.56,
+        0.75
+      ],
+      "slot_b_rate": 0.48,
+      "accuracy_where_consistent": 0.7,
+      "n_consistent": 40
+    },
+    "read": "The positional failure is gone: 0.48 slot-B against the local critic's 0.89, and it names the same text in both orderings 4 times in 5. Accuracy is real but modest. The balanced lower bound is 0.56 against a 0.55 floor, so it clears by a hair.",
+    "how_to_use": "Advisory. It ranks and triages; it does not apply. The thin margin is the reason a person still approves every edit.",
+    "caveat": "Agreement is measured against the edit this repo kept, which is not always the better sentence. Some of the 12 pairs where it consistently preferred the older text may be cases where the later edit was made to fit space or answer a client, not to read better.",
+    "measured_against": "the retired git-history yardstick. See retired_yardstick.",
+    "why_off": "Its accuracy has never been measured against a yardstick that holds up. Its order-invariance is good and that is a different claim. Advisory only until human labels exist."
+  },
+  "retired_yardstick": {
+    "what": "git-history preference pairs",
+    "why": "Every accuracy figure below was measured against pairs mined from this repo's git history, on the assumption that the version kept in the next revision was the better written one. That assumption failed on inspection: element-level edits get made to fit space, to match a client's word, or to tighten a diagram label, and several of them made copy choppier. The yardstick is retired and the pair files are deleted. What survives is only the order-invariance evidence, which does not depend on knowing which version is better.",
+    "retired": "2026-08-23",
+    "accuracy_numbers_now_void": {
+      "reward_model_pairwise": 0.613,
+      "reward_model_absolute": 0.52,
+      "local_critic_one_sided": 0.96,
+      "local_critic_balanced": 0.57,
+      "subagent_joined_prose": 0.66,
+      "subagent_element_level": 0.52,
+      "subagent_prose_elements": 0.38
+    },
+    "what_survives": "Order-invariance is yardstick-free: it asks whether a judge names the same text when the slots swap, which needs no view on which text is better. The local critic chose the second slot on 89% of 100 calls and contradicted itself on 41 of 50 pairs. That is a real disqualification and it stands. The subagent chose the second slot 44-48% of the time and was self-consistent on 0.80 to 0.88. That is a real qualification, and it is the only thing either model has actually demonstrated.",
+    "reopen_when": "A judge can be re-measured, and the deleted models reconsidered, once there are human-labeled preference pairs. See spec/preference/."
+  }
+}

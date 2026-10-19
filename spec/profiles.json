@@ -1,0 +1,161 @@
+{
+  "version": "1.0",
+  "default": "house",
+  "gating": "A deck declares its profile as `writing_profile` in the contract. Absent means the default. A deck with no contract sees no profile and no content rules at all, exactly as before.",
+  "firm_rules": ["R01", "R03", "R13", "R16", "R18"],
+  "firm_rules_note": "No profile may silence these. Em dashes, client names on a deck that is not client-named, the client in the third person, a client deck with no client mark, and British spelling are firm rules of this firm, not style preferences of a standard. A profile that tries to turn one off is a spec error and `doctor` fails on it.",
+  "profiles": {
+    "house": {
+      "name": "firm house standard",
+      "composes": ["assertion-evidence", "minto", "bluf"],
+      "for": "The default. Every pitch, board, strategy and case-study deck.",
+      "why": "This is not a new position. It is a name for the one craft.md already takes: action titles are assertions (Assertion-Evidence), the governing thought is a claim with the argument beneath it (Minto), and the ask comes early rather than in the room (BLUF).",
+      "params": {
+        "title_mode": "assertion",
+        "max_title_words": 17,
+        "max_sentence_words": 30,
+        "answer_within_pages": 3
+      },
+      "checks": {
+        "P05": "warning",
+        "P16": "warning",
+        "P18": "warning"
+      },
+      "rule_severity": {},
+      "exceptions": ["cover", "divider", "agenda", "appendix-cover"]
+    },
+    "plain-regulated": {
+      "name": "Plain English, regulated reader",
+      "composes": ["sec-plain-english", "federal-plain-language"],
+      "for": "formal-rfp-proposal, and anything a procurement, legal or compliance reader signs off.",
+      "why": "SEC Rule 421(d) is the only writing standard in this library with the force of law behind it, and its six points are exactly what a procurement reader is checking for. Clarity outranks brevity here, so a qualification never gets cut to save a line.",
+      "params": {
+        "title_mode": "assertion",
+        "max_title_words": 17,
+        "max_sentence_words": 25,
+        "max_sentences_per_paragraph": 6
+      },
+      "checks": {
+        "P01": "warning",
+        "P02": "warning",
+        "P03": "error",
+        "P04": "warning",
+        "P05": "warning",
+        "P06": "error",
+        "P18": "warning"
+      },
+      "rule_severity": {
+        "R05": "off",
+        "R19": "off"
+      },
+      "rule_severity_why": {
+        "R05": "P03 replaces it with the standard's own 25-word cap.",
+        "R19": "A requirements response enumerates. Counting parts is the correct form in a document whose reader is checking coverage."
+      },
+      "exceptions": ["cover", "divider", "appendix-cover"]
+    },
+    "task-guidance": {
+      "name": "Task guidance",
+      "composes": ["govuk-content-design", "google-devdocs", "microsoft-style"],
+      "for": "training-change decks, enablement, runbooks, and appendix how-to pages.",
+      "why": "Three standards that agree with each other: second person, active voice, present tense, front-loaded, sentence case. A page whose job is to get somebody through a task is not making an argument, so the assertion title relaxes to an imperative one.",
+      "params": {
+        "title_mode": "imperative",
+        "max_title_words": 14,
+        "max_sentence_words": 25,
+        "person": "second",
+        "heading_case": "sentence"
+      },
+      "checks": {
+        "P01": "warning",
+        "P04": "warning",
+        "P05": "warning",
+        "P07": "warning",
+        "P09": "warning",
+        "P10": "warning",
+        "P11": "warning",
+        "P13": "warning",
+        "P14": "warning"
+      },
+      "rule_severity": {
+        "R09": "off",
+        "R19": "off"
+      },
+      "rule_severity_why": {
+        "R09": "'Three things to check before you start' is the right headline on a task page.",
+        "R19": "A numbered set of steps counts itself on purpose."
+      },
+      "exceptions": ["cover", "divider", "appendix-cover"]
+    },
+    "controlled": {
+      "name": "Controlled reference",
+      "composes": ["ste-inspired", "diataxis"],
+      "for": "Appendix reference tables, field definitions, glossaries, interface contracts.",
+      "why": "Reference is consulted rather than read. STE gives the sentence discipline and Diataxis gives the rule that reference describes and never instructs. Both want the enumerated list that R19 bans everywhere else.",
+      "params": {
+        "title_mode": "topic",
+        "max_sentence_words": 20,
+        "max_sentences_per_paragraph": 6,
+        "max_noun_cluster": 3
+      },
+      "checks": {
+        "P01": "error",
+        "P03": "error",
+        "P08": "warning",
+        "P09": "warning",
+        "P12": "warning",
+        "P17": "error"
+      },
+      "rule_severity": {
+        "R05": "off",
+        "R09": "off",
+        "R19": "off"
+      },
+      "rule_severity_why": {
+        "R05": "P03 replaces it with STE's tighter 20-word cap.",
+        "R09": "A reference heading naming its field count is a fact about the table.",
+        "R19": "Enumeration is the form. Diataxis calls the field list the correct shape, not a defect."
+      },
+      "exceptions": ["cover", "divider"]
+    },
+    "house-creative": {
+      "name": "House creative voice",
+      "composes": ["house-creative"],
+      "for": "Covers, section dividers, and the one page in ten that has to make somebody want the next one.",
+      "why": "The only profile that lets a page hold an image instead of an argument. R11, R12 and R19 stay on, because the whole risk of relaxing R20 is that the relaxation turns into slop.",
+      "params": {
+        "title_mode": "assertion",
+        "max_title_words": 17,
+        "max_sentence_words": 30
+      },
+      "checks": {},
+      "rule_severity": {
+        "R20": "off"
+      },
+      "rule_severity_why": {
+        "R20": "A scene is the job on this page and nowhere else. This is the only profile that may say it."
+      },
+      "exceptions": ["cover", "divider"]
+    }
+  },
+  "checks": {
+    "P01": "Passive voice with no actor named.",
+    "P02": "Hidden verb. A verb turned into a noun and propped up by a light verb.",
+    "P03": "Sentence over the profile's word cap.",
+    "P04": "A word the profile's standards tell you to avoid, with the plain alternative.",
+    "P05": "The headline is not in the profile's title mode: assertion, imperative or topic.",
+    "P06": "Two or more negatives in one sentence.",
+    "P07": "The profile wants second person and the copy is in third.",
+    "P08": "More sentences in a paragraph than the profile allows.",
+    "P09": "Stacked conditional or future where a simple tense would do.",
+    "P10": "Title-style capitalization in a heading where the profile wants sentence case.",
+    "P11": "A heading ends in a period or a colon.",
+    "P12": "A noun cluster longer than the profile allows.",
+    "P13": "A negative contraction. Many readers misread them as the opposite.",
+    "P14": "Please, or please note.",
+    "P15": "A run of block capitals.",
+    "P16": "The body of an assertion-evidence page is a bulleted restatement rather than an exhibit.",
+    "P17": "Reference copy that instructs. A next step or a you should inside a description.",
+    "P18": "A causal claim where the page shows only co-occurrence."
+  }
+}

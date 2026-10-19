@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deckkit.local/schema/critic-response.json",
+  "title": "DeckKit blind pairwise critic response",
+  "type": "object",
+  "required": ["WINNER", "DECISIVE_GAP", "EVIDENCE", "WHAT_MUST_NOT_REGRESS"],
+  "properties": {
+    "WINNER": { "enum": ["A", "B", "TIE"] },
+    "DECISIVE_GAP": { "type": "string", "minLength": 1 },
+    "EVIDENCE": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "WHAT_MUST_NOT_REGRESS": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false
+}

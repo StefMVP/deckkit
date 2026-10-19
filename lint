@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Thin wrapper so `lint` works from any repo, not just this one. Resolve the
+# symlink first, the same way ./slides does, so a link on PATH still finds the
+# tools directory beside the real file.
+exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/tools/lint.py" "$@"

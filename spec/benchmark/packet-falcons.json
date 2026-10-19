@@ -1,0 +1,24 @@
+{
+  "source_id": "northstar_falcons_fictional_packet_v1",
+  "source_type": "fictional_sports_dataset",
+  "why_this_exists": "A neutral subject, held constant across all thirteen standards, so the illustration in `standards show` differs only in style. Deliberately nothing like our work, which is what makes it useless for the wrong-style test and perfect for the comparison.",
+  "organization": "Northstar Falcons",
+  "league": "Continental Basketball League",
+  "system": "FalconView",
+  "allowed_facts": [
+    "The Northstar Falcons are a fictional professional basketball team.",
+    "The team uses a fictional performance system called FalconView.",
+    "FalconView organizes team, player and lineup data.",
+    "Measures include points, rebounds, assists, turnovers, shooting percentage, possession efficiency, defensive stops, player minutes and lineup performance.",
+    "FalconView can highlight unusual changes in performance.",
+    "Coaches must review game context before determining why a change occurred."
+  ],
+  "prohibited_inferences": [
+    "FalconView causes the team to win more games.",
+    "FalconView has proven causal accuracy.",
+    "FalconView guarantees improved player performance.",
+    "FalconView predicts injuries.",
+    "FalconView provides a quantified competitive advantage.",
+    "The Northstar Falcons or Continental Basketball League exist in the real world."
+  ]
+}

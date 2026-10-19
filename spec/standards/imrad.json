@@ -1,0 +1,74 @@
+{
+  "id": "imrad",
+  "name": "IMRaD technical report structure",
+  "optimizes": [
+    "technical_precision",
+    "risk_qualification"
+  ],
+  "source": {
+    "license": "Scholarly convention, no single rights holder",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://en.wikipedia.org/wiki/IMRAD"
+    ],
+    "cache": "refs/standards/imrad/"
+  },
+  "voice_card": "Say what was measured, how, what came out, and only then what it might mean. The observation and the interpretation never share a sentence.",
+  "hard_rules": [
+    {
+      "id": "IMR-H1",
+      "rule": "Observed results are separated from their interpretation",
+      "enforced_by": "P18"
+    },
+    {
+      "id": "IMR-H2",
+      "rule": "No causal claim without the evidence for it on the page",
+      "enforced_by": "P18"
+    },
+    {
+      "id": "IMR-H3",
+      "rule": "Every number carries its unit, period and scope",
+      "enforced_by": "L10"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "IMR-S1",
+      "rule": "Scope and method stated before results",
+      "enforced_by": null
+    },
+    {
+      "id": "IMR-S2",
+      "rule": "Limits stated rather than implied",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "IMR-P1",
+      "rule": "Define each measure once, where it first appears"
+    },
+    {
+      "id": "IMR-P2",
+      "rule": "Report the negative result too"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "title_mode": "topic",
+    "max_sentence_words": 30
+  },
+  "forbids": {
+    "avoid_words": [
+      "proves",
+      "clearly demonstrates",
+      "obviously",
+      "dramatic",
+      "remarkable"
+    ]
+  }
+}

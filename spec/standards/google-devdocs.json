@@ -1,0 +1,100 @@
+{
+  "id": "google-devdocs",
+  "name": "Google developer documentation style guide",
+  "optimizes": [
+    "technical_precision",
+    "task_completion"
+  ],
+  "source": {
+    "license": "CC BY 4.0, attribution Google LLC",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://developers.google.com/style/highlights",
+      "https://developers.google.com/style/word-list"
+    ],
+    "cache": "refs/standards/google-devdocs/"
+  },
+  "voice_card": "Tell the reader what to do and what they will see. Second person, active voice, present tense, one step at a time, conditions before the instruction.",
+  "hard_rules": [
+    {
+      "id": "GDD-H1",
+      "rule": "Second person. You, rather than we",
+      "enforced_by": "P07"
+    },
+    {
+      "id": "GDD-H2",
+      "rule": "Active voice. Make clear who performs the action",
+      "enforced_by": "P01"
+    },
+    {
+      "id": "GDD-H3",
+      "rule": "Present tense",
+      "enforced_by": "P09"
+    },
+    {
+      "id": "GDD-H4",
+      "rule": "Standard American spelling and punctuation",
+      "enforced_by": "R18"
+    },
+    {
+      "id": "GDD-H5",
+      "rule": "Sentence case for titles and headings",
+      "enforced_by": "P10"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "GDD-S1",
+      "rule": "Conditions before instructions, never after",
+      "enforced_by": null
+    },
+    {
+      "id": "GDD-S2",
+      "rule": "Numbered list for a sequence, bullets for everything else",
+      "enforced_by": null
+    },
+    {
+      "id": "GDD-S3",
+      "rule": "Descriptive link text, never click here",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "GDD-P1",
+      "rule": "Conversational and friendly without being frivolous"
+    },
+    {
+      "id": "GDD-P2",
+      "rule": "Serial comma"
+    },
+    {
+      "id": "GDD-P3",
+      "rule": "Do not pre-announce anything"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "person": "second",
+    "voice": "active",
+    "tense": "present",
+    "heading_case": "sentence",
+    "title_mode": "imperative",
+    "max_sentence_words": 26
+  },
+  "forbids": {
+    "avoid_words": [
+      "click here",
+      "simply",
+      "just",
+      "easy",
+      "obviously",
+      "of course",
+      "please note"
+    ]
+  }
+}

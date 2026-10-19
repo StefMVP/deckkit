@@ -1,0 +1,62 @@
+{
+  "profile": "plain-regulated",
+  "packet": "packet-northwind.json",
+  "cases": [
+    {
+      "id": "plain-regulated-positive",
+      "class": "positive",
+      "note": "Active, short, concrete, one negative at most, and every figure carries its period. This is what Rule 421(d) asks for.",
+      "headline": "Northwind funds the telemetry fix and holds the settlement variance",
+      "body": "<p>We measured settlement variance at $318,000 for the quarter. Telemetry gaps covered 2.1 percent of intervals. We fund the fix in Q3 and report the variance each month.</p>",
+      "must_fire": [],
+      "must_not_fire": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P06",
+        "P18",
+        "R01",
+        "R04",
+        "R11",
+        "R19"
+      ]
+    },
+    {
+      "id": "plain-regulated-near-miss",
+      "class": "near_miss",
+      "note": "Careful, hedged, professional, and unreadable. Forty-four words in one sentence and three negatives stacked inside it, both of which the SEC rule forbids by name.",
+      "headline": "Northwind holds the settlement variance until the telemetry fix lands",
+      "body": "<p>It is not clear that the variance will not close before the telemetry fix is complete, and the operator cannot confirm a date until the site survey concludes and the metering vendor returns a firm schedule for the affected feeders.</p>",
+      "must_fire": [
+        "P03",
+        "P06"
+      ],
+      "must_not_fire": [
+        "P05"
+      ]
+    },
+    {
+      "id": "plain-regulated-wrong-style",
+      "class": "wrong_style",
+      "note": "Excellent BLUF consulting prose. Confident, short, decision-led, and it asserts a cause the page cannot support. In a document a compliance reader signs off, that sentence is the whole problem, and it is exactly the sentence a good pitch deck wants.",
+      "headline": "Telemetry gaps drove the $318,000 settlement variance this quarter",
+      "body": "<p>The telemetry gaps drove the variance, so we fund the fix now. Q3 closes it.</p>",
+      "must_fire": [
+        "P18"
+      ],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R08",
+        "R11",
+        "R12",
+        "R19",
+        "R20",
+        "R21",
+        "P03",
+        "P06"
+      ]
+    }
+  ]
+}

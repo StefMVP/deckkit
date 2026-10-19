@@ -1,0 +1,70 @@
+{
+  "id": "house-creative",
+  "name": "firm house creative voice",
+  "optimizes": [
+    "voice_distinctiveness"
+  ],
+  "source": {
+    "license": "Ours",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      ".claude/skills/slides/craft.md"
+    ],
+    "cache": "refs/standards/house-creative/"
+  },
+  "voice_card": "One concrete image, held long enough to land, then the point. This is the only profile where a scene is the job, and it is still a partner talking rather than a pitch video.",
+  "hard_rules": [
+    {
+      "id": "HC-H1",
+      "rule": "No maxims. Say what the mechanism is",
+      "enforced_by": "R11"
+    },
+    {
+      "id": "HC-H2",
+      "rule": "Never knock the format",
+      "enforced_by": "R12"
+    },
+    {
+      "id": "HC-H3",
+      "rule": "No em dashes",
+      "enforced_by": "R01"
+    },
+    {
+      "id": "HC-H4",
+      "rule": "No counting our own parts",
+      "enforced_by": "R19"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "HC-S1",
+      "rule": "One subject. A scene with two subjects is a paragraph",
+      "enforced_by": null
+    },
+    {
+      "id": "HC-S2",
+      "rule": "The image earns exactly one page in ten",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "HC-P1",
+      "rule": "Concrete over abstract, every time"
+    },
+    {
+      "id": "HC-P2",
+      "rule": "One short sentence for emphasis. A run of them is a pitch video"
+    }
+  ],
+  "exceptions": [],
+  "prefers": {
+    "title_mode": "assertion",
+    "max_sentence_words": 30
+  },
+  "forbids": {
+    "avoid_words": []
+  },
+  "notes": "R20 bans scene-setting everywhere else. This is the one profile that relaxes it, and R11, R12 and R19 stay on to stop the relaxation turning into slop."
+}

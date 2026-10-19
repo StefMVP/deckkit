@@ -1,0 +1,77 @@
+{
+  "id": "news-brief",
+  "name": "News brief, Reuters Handbook of Journalism",
+  "optimizes": [
+    "reader_clarity",
+    "information_structure"
+  ],
+  "source": {
+    "license": "Reuters publishes its standards openly. AP Stylebook is proprietary and is not used here.",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://www.reutersagency.com/en/about/standards-values/",
+      "https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)"
+    ],
+    "cache": "refs/standards/news-brief/"
+  },
+  "voice_card": "The first sentence carries the news. Every claim is attributed. No adjective does work a fact should be doing.",
+  "hard_rules": [
+    {
+      "id": "NEWS-H1",
+      "rule": "The lede carries who, what and when",
+      "enforced_by": "P05"
+    },
+    {
+      "id": "NEWS-H2",
+      "rule": "Every claim is attributed to a source",
+      "enforced_by": "L09"
+    },
+    {
+      "id": "NEWS-H3",
+      "rule": "No evaluative adjectives",
+      "enforced_by": "P04"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "NEWS-S1",
+      "rule": "Inverted pyramid. Most important first, cuttable from the bottom",
+      "enforced_by": null
+    },
+    {
+      "id": "NEWS-S2",
+      "rule": "Short paragraphs, one idea each",
+      "enforced_by": "P08"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "NEWS-P1",
+      "rule": "Name the actor in the first clause"
+    },
+    {
+      "id": "NEWS-P2",
+      "rule": "Attribute rather than assert when the fact is contested"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "max_sentence_words": 28,
+    "max_sentences_per_paragraph": 3
+  },
+  "forbids": {
+    "avoid_words": [
+      "stunning",
+      "game-changing",
+      "landmark",
+      "unprecedented",
+      "massive",
+      "huge",
+      "dramatic"
+    ]
+  }
+}

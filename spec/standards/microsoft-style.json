@@ -1,0 +1,91 @@
+{
+  "id": "microsoft-style",
+  "name": "Microsoft Writing Style Guide",
+  "optimizes": [
+    "voice_warmth",
+    "scannability"
+  ],
+  "source": {
+    "license": "Proprietary, all rights reserved. Not redistributable, distilled only.",
+    "vendored": false,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+    ],
+    "cache": "refs/standards/microsoft-style/"
+  },
+  "voice_card": "Bigger ideas, fewer words. Write like you speak, lead with what matters, and stop as soon as the reader can decide.",
+  "hard_rules": [
+    {
+      "id": "MS-H1",
+      "rule": "Lead with what is most important. Front-load the keyword",
+      "test": "first clause carries the subject",
+      "enforced_by": "P05"
+    },
+    {
+      "id": "MS-H2",
+      "rule": "Sentence case for every heading",
+      "test": "no title-style capitalization",
+      "enforced_by": "P10"
+    },
+    {
+      "id": "MS-H3",
+      "rule": "No terminal period or colon on a heading",
+      "enforced_by": "P11"
+    },
+    {
+      "id": "MS-H4",
+      "rule": "Start the statement with a verb. Cut there is, there are, you can",
+      "enforced_by": "P04"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "MS-S1",
+      "rule": "Give just enough to decide, then stop",
+      "enforced_by": null
+    },
+    {
+      "id": "MS-S2",
+      "rule": "Make the next step obvious",
+      "enforced_by": "L29"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "MS-P1",
+      "rule": "Contractions. It's, you'll, we're"
+    },
+    {
+      "id": "MS-P2",
+      "rule": "Serial comma"
+    },
+    {
+      "id": "MS-P3",
+      "rule": "Read it aloud. If you would not say it, rewrite it"
+    }
+  ],
+  "exceptions": [
+    "appendix-cover"
+  ],
+  "prefers": {
+    "person": "second",
+    "contractions": true,
+    "heading_case": "sentence"
+  },
+  "forbids": {
+    "avoid_words": [
+      "there is",
+      "there are",
+      "there were",
+      "in order to",
+      "utilize",
+      "please note",
+      "it should be noted",
+      "as previously mentioned"
+    ]
+  },
+  "conflicts_with_house": [
+    "Microsoft endorses the em dash and even prints one in its own example. R01 bans it here and R01 wins."
+  ]
+}

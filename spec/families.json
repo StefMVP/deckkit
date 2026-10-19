@@ -1,0 +1,895 @@
+{
+  "version": "1.0",
+  "source": "deck_taxonomy_generator_spec.json 0.1-research",
+  "families": [
+    {
+      "id": "board-decision",
+      "name": "Executive / Board Decision Deck",
+      "family": "Decision",
+      "primary_outcome": "Secure a decision, endorsement, feedback, or awareness from a board or senior leadership team.",
+      "audience": "Board, CEO, executive committee, investment committee",
+      "mode": "Pre-read plus live discussion",
+      "length": "8-15 core slides plus appendix",
+      "intro_sequence": [
+        "Cover: decision topic, meeting, date, owner, confidentiality",
+        "Decision summary: recommendation, rationale, value, risk, and exact ask",
+        "Situation and trigger: only the context needed to understand why this decision is now",
+        "Decision criteria or guardrails"
+      ],
+      "core_sequence": [
+        "Fact base and key insight",
+        "Options considered",
+        "Comparative evaluation",
+        "Recommended path",
+        "Economics / impact",
+        "Principal risks and mitigations",
+        "Implementation implications"
+      ],
+      "close_sequence": [
+        "Decision requested",
+        "Immediate next steps",
+        "Appendix / dashboard"
+      ],
+      "title_voice": "Decisive, specific, consequence-led. Titles should sound like conclusions, not meeting topics.",
+      "must_have": [
+        "Explicit ask",
+        "Alternatives",
+        "Risk",
+        "Impact",
+        "Owner and timing"
+      ],
+      "common_failure": "A status update disguised as a board deck; too much background; the ask appears only in the room.",
+      "routing_questions": [
+        "What must the board decide?",
+        "What is reversible?",
+        "Which downside would change the recommendation?"
+      ],
+      "source_ids": [
+        "S05",
+        "S24",
+        "S49"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 8,
+        "main_max": 15
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "strategy-recommendation",
+      "name": "Strategy Recommendation Deck",
+      "family": "Decision",
+      "primary_outcome": "Align leaders on a coherent set of strategic choices and the capabilities required to win.",
+      "audience": "CEO, business-unit leader, strategy team, board",
+      "mode": "Pre-read or working-session deck",
+      "length": "15-30 core slides plus evidence appendix",
+      "intro_sequence": [
+        "Cover",
+        "Executive answer: where to play, how to win, and value at stake",
+        "Situation-Complication-Question",
+        "Evaluation criteria and strategic constraints"
+      ],
+      "core_sequence": [
+        "Market and customer fact base",
+        "Competitive position",
+        "Sources of advantage",
+        "Strategic options",
+        "Choice and trade-offs",
+        "Capabilities / operating implications",
+        "Portfolio and resource shifts",
+        "Roadmap"
+      ],
+      "close_sequence": [
+        "Choices to confirm",
+        "No-regret moves",
+        "Decision calendar"
+      ],
+      "title_voice": "Choice-oriented; explicit about advantage, trade-offs, and consequences.",
+      "must_have": [
+        "Real choices",
+        "No-choice alternative",
+        "Capabilities",
+        "Resource shifts",
+        "Measures"
+      ],
+      "common_failure": "A market overview followed by a list of initiatives; no explicit choice or trade-off.",
+      "routing_questions": [
+        "Which choices are genuinely open?",
+        "What will we stop doing?",
+        "What advantage can be sustained?"
+      ],
+      "source_ids": [
+        "S01",
+        "S16",
+        "S17",
+        "S24"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 15,
+        "main_max": 30
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "diagnostic-readout",
+      "name": "Diagnostic / Assessment Readout",
+      "family": "Insight",
+      "primary_outcome": "Create a shared fact base, identify root causes, and prioritize the few issues that matter.",
+      "audience": "Sponsor, leadership team, functional owners",
+      "mode": "Read-ahead plus facilitated readout",
+      "length": "15-35 core slides plus detailed findings",
+      "intro_sequence": [
+        "Cover",
+        "Headline findings and implications",
+        "Scope and questions answered",
+        "Method and evidence base"
+      ],
+      "core_sequence": [
+        "Performance baseline",
+        "Benchmark / segmentation",
+        "Root-cause tree",
+        "Critical findings by dimension",
+        "Interdependencies",
+        "Opportunity sizing",
+        "Prioritization matrix",
+        "Implications"
+      ],
+      "close_sequence": [
+        "Priority actions",
+        "Questions requiring validation",
+        "Next phase"
+      ],
+      "title_voice": "Factual but interpretive; state what the evidence means, not merely what was measured.",
+      "must_have": [
+        "Evidence provenance",
+        "Root causes",
+        "Prioritization",
+        "Implications",
+        "Known limitations"
+      ],
+      "common_failure": "A data dump with topic titles and no hierarchy between symptoms and causes.",
+      "routing_questions": [
+        "What was assessed?",
+        "What is benchmarked?",
+        "Which findings are facts versus hypotheses?"
+      ],
+      "source_ids": [
+        "S02",
+        "S06",
+        "S16",
+        "S21"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 15,
+        "main_max": 35
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "transformation-operating-model",
+      "name": "Transformation / Operating Model Deck",
+      "family": "Change",
+      "primary_outcome": "Move an organization from a case for change to a designed future state and executable transition.",
+      "audience": "Executive sponsor, transformation office, functional leaders",
+      "mode": "Pre-read plus working sessions",
+      "length": "20-40 core slides plus design appendix",
+      "intro_sequence": [
+        "Cover",
+        "Transformation thesis and value",
+        "Why now / case for change",
+        "Design principles"
+      ],
+      "core_sequence": [
+        "Current-state friction",
+        "Future-state experience or process",
+        "Target operating model",
+        "Capabilities, roles, governance, data and technology",
+        "Value case",
+        "Workstreams and waves",
+        "Change impacts",
+        "Risks and dependencies",
+        "Mobilization plan"
+      ],
+      "close_sequence": [
+        "Sponsor decisions",
+        "First 90 days",
+        "Governance cadence"
+      ],
+      "title_voice": "Future-state and action oriented; connect each design choice to value or risk.",
+      "must_have": [
+        "Value case",
+        "Operating model",
+        "Dependencies",
+        "Change impacts",
+        "Roadmap"
+      ],
+      "common_failure": "A glossy future state without transition mechanics, ownership, or measurable value.",
+      "routing_questions": [
+        "What changes for customers and employees?",
+        "What must be redesigned end to end?",
+        "Who owns value realization?"
+      ],
+      "source_ids": [
+        "S11",
+        "S13",
+        "S20",
+        "S47",
+        "S50"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 20,
+        "main_max": 40
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "sales-new-opportunity",
+      "name": "Sales / New Opportunity Pitch",
+      "family": "Commercial",
+      "primary_outcome": "Earn the next conversation and establish a credible, differentiated path to client value.",
+      "audience": "Prospective sponsor, buying committee, executive client",
+      "mode": "Live conversation with tailored leave-behind",
+      "length": "8-18 core slides",
+      "intro_sequence": [
+        "Cover tailored to the client and opportunity",
+        "What we heard / our understanding of the situation",
+        "Why this matters now and value at stake",
+        "Our point of view on the answer"
+      ],
+      "core_sequence": [
+        "Opportunity or problem architecture",
+        "Proposed approach",
+        "Workstreams and outputs",
+        "How collaboration will work",
+        "Relevant proof / cases",
+        "Team and differentiators",
+        "Indicative path and options"
+      ],
+      "close_sequence": [
+        "Specific next step",
+        "Questions / co-creation prompt",
+        "Contact"
+      ],
+      "title_voice": "Client-centered, confident, concrete, and low on self-congratulation.",
+      "must_have": [
+        "Client context",
+        "Point of view",
+        "Value",
+        "Proof",
+        "Specific next step"
+      ],
+      "common_failure": "Starting with the consultant's history, generic capabilities, and a long credentials section before relevance is established.",
+      "routing_questions": [
+        "What do we know from discovery?",
+        "What belief must the buyer adopt?",
+        "What is the smallest credible next step?"
+      ],
+      "source_ids": [
+        "S19",
+        "S23",
+        "S28",
+        "S37"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 8,
+        "main_max": 18
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "formal-rfp-proposal",
+      "name": "Formal RFP Proposal",
+      "family": "Commercial",
+      "primary_outcome": "Maximize evaluator confidence and score by proving compliance, approach, team, control, and value.",
+      "audience": "Procurement evaluators, technical evaluators, executive sponsors",
+      "mode": "Read-alone formal response",
+      "length": "As required; often 30-200+ pages/slides",
+      "intro_sequence": [
+        "Cover and submission metadata",
+        "Compliance / requirement map",
+        "Executive summary tailored to evaluation criteria",
+        "Understanding of objectives and success measures"
+      ],
+      "core_sequence": [
+        "Requirement-by-requirement response",
+        "Method mapped to deliverables",
+        "Workplan and milestones",
+        "Governance, quality, risk, change and training",
+        "Team roles and availability",
+        "Relevant experience and references",
+        "Assumptions, dependencies and commercial response"
+      ],
+      "close_sequence": [
+        "Commitments and differentiators",
+        "Required forms",
+        "Appendices"
+      ],
+      "title_voice": "Evaluator-friendly and literal; clarity and traceability outrank cleverness.",
+      "must_have": [
+        "Compliance matrix",
+        "Deliverable mapping",
+        "Named owners",
+        "Training/change",
+        "Required timelines"
+      ],
+      "common_failure": "Restating the requirement, describing a generic method, or omitting a requested artifact such as a 30/60/90-day plan.",
+      "routing_questions": [
+        "How is each requirement scored?",
+        "What evidence is mandatory?",
+        "Which omissions are disqualifying?"
+      ],
+      "source_ids": [
+        "S09",
+        "S18",
+        "S22",
+        "S25",
+        "S51"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "status": "documented-not-tooled",
+      "note": "Routes and documents like any other family. The proposal machinery (L11-L13, compliance matrix, requirement traceability) is not built.",
+      "length_slides_research": {
+        "main_min": 30,
+        "main_max": 200
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "capability-credentials",
+      "name": "Capability / Credentials Deck",
+      "family": "Commercial",
+      "primary_outcome": "Make a capability easy to understand, trust, and buy without pretending it is already a tailored proposal.",
+      "audience": "Prospective buyers, partners, internal sellers",
+      "mode": "Live or leave-behind",
+      "length": "6-15 slides",
+      "intro_sequence": [
+        "Capability promise",
+        "Problems it solves",
+        "Who it is for / triggers"
+      ],
+      "core_sequence": [
+        "Offer modules",
+        "Method / IP",
+        "Outcomes",
+        "Case proof",
+        "Team / ecosystem",
+        "Ways to engage"
+      ],
+      "close_sequence": [
+        "Diagnostic or workshop offer",
+        "Contact"
+      ],
+      "title_voice": "Benefit-led, modular, and specific; avoid broad claims such as end-to-end excellence.",
+      "must_have": [
+        "Use cases",
+        "Outputs",
+        "Proof",
+        "Engagement entry point"
+      ],
+      "common_failure": "A service catalog with abstractions but no problem triggers, outputs, or evidence.",
+      "routing_questions": [
+        "What buyer trigger activates this capability?",
+        "What tangible output is produced?",
+        "What is the entry offer?"
+      ],
+      "source_ids": [
+        "S19",
+        "S23",
+        "S28"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 6,
+        "main_max": 15
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "commercial-diligence",
+      "name": "Commercial Due Diligence / Investment Deck",
+      "family": "Investment",
+      "primary_outcome": "Support an investment decision with a clear thesis, quantified risks, and scenario-aware conclusions.",
+      "audience": "Investment committee, corporate development, private equity, lenders",
+      "mode": "Pre-read plus challenge session",
+      "length": "20-50 core slides plus diligence appendix",
+      "intro_sequence": [
+        "Deal / asset cover",
+        "Investment conclusion and red flags",
+        "Scope, hypotheses, and data limitations"
+      ],
+      "core_sequence": [
+        "Market definition and growth",
+        "Customer / channel evidence",
+        "Competitive position",
+        "Business-model quality",
+        "Revenue bridge and scenarios",
+        "Downside risks",
+        "Value-creation levers",
+        "Sensitivity and open items"
+      ],
+      "close_sequence": [
+        "Recommendation / conditions",
+        "Diligence gaps",
+        "100-day priorities"
+      ],
+      "title_voice": "Evidence-first, calibrated, and explicit about uncertainty.",
+      "must_have": [
+        "Thesis",
+        "Downside",
+        "Scenarios",
+        "Data limitations",
+        "Conditions"
+      ],
+      "common_failure": "A confident market story without triangulation, sensitivity, or distinction between evidence and management claims.",
+      "routing_questions": [
+        "What could break the thesis?",
+        "Which assumptions drive value?",
+        "What evidence remains unverified?"
+      ],
+      "source_ids": [
+        "S35",
+        "S36",
+        "S43"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 20,
+        "main_max": 50
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "value-creation",
+      "name": "Value Creation / Performance Improvement Deck",
+      "family": "Execution",
+      "primary_outcome": "Commit leaders to a quantified set of operational or commercial interventions and a value-realization cadence.",
+      "audience": "CEO, CFO, COO, business leaders, transformation office",
+      "mode": "Pre-read plus commitment meeting",
+      "length": "15-30 core slides plus initiative charters",
+      "intro_sequence": [
+        "Value headline",
+        "Leakage / performance gap",
+        "What is achievable and by when"
+      ],
+      "core_sequence": [
+        "Baseline and benchmarks",
+        "Value pools",
+        "Initiative portfolio",
+        "Economics and confidence",
+        "Owners and milestones",
+        "Enablers",
+        "Risks",
+        "Tracking and governance"
+      ],
+      "close_sequence": [
+        "Commitments",
+        "First 30/60/90 days",
+        "Value dashboard"
+      ],
+      "title_voice": "Quantified, operator-like, and specific about actions and timing.",
+      "must_have": [
+        "Baseline",
+        "Value bridge",
+        "Owners",
+        "Timing",
+        "Tracking"
+      ],
+      "common_failure": "Savings claims without a bridge from baseline to initiative, owner, timing, and confidence level.",
+      "routing_questions": [
+        "What is the baseline?",
+        "What is gross versus net value?",
+        "Who owns capture?"
+      ],
+      "source_ids": [
+        "S29",
+        "S30",
+        "S39",
+        "S40",
+        "S41"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 15,
+        "main_max": 30
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "steerco-status",
+      "name": "SteerCo / Status / Operating Review",
+      "family": "Governance",
+      "primary_outcome": "Surface decisions, exceptions, and risks early enough for leaders to act.",
+      "audience": "Steering committee, executive sponsor, program leadership",
+      "mode": "Recurring live review with archival record",
+      "length": "5-12 core slides plus workstream appendix",
+      "intro_sequence": [
+        "Period / program cover",
+        "Executive status: outcomes, RAG, decisions, escalations"
+      ],
+      "core_sequence": [
+        "Milestones",
+        "Value / KPI performance",
+        "Critical path",
+        "Risks and dependencies",
+        "Workstream exceptions"
+      ],
+      "close_sequence": [
+        "Decisions and owners",
+        "Next-period priorities"
+      ],
+      "title_voice": "Exception-led; titles state change, variance, or decision need.",
+      "must_have": [
+        "RAG definitions",
+        "Trend",
+        "Owner",
+        "Due date",
+        "Decision log"
+      ],
+      "common_failure": "A diary of activity; green status without evidence; risks listed without asks or owners.",
+      "routing_questions": [
+        "What changed since last review?",
+        "Where is intervention needed?",
+        "What is off plan?"
+      ],
+      "source_ids": [
+        "S05",
+        "S49"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 5,
+        "main_max": 12
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "workshop",
+      "name": "Workshop / Facilitation Deck",
+      "family": "Collaboration",
+      "primary_outcome": "Enable a group to produce decisions, options, or artifacts during a structured session.",
+      "audience": "Cross-functional participants, leadership team, subject-matter experts",
+      "mode": "Projected live; minimal read-alone burden",
+      "length": "10-30 facilitation slides plus worksheets",
+      "intro_sequence": [
+        "Session title",
+        "Outcomes and decisions",
+        "Agenda and working norms",
+        "Starting hypothesis / context"
+      ],
+      "core_sequence": [
+        "Input stimulus",
+        "Exercise instructions",
+        "Capture template",
+        "Synthesis checkpoints",
+        "Decision criteria"
+      ],
+      "close_sequence": [
+        "Decisions",
+        "Open issues",
+        "Owners and next steps",
+        "Feedback"
+      ],
+      "title_voice": "Instructional and energetic; every slide should tell participants what to think about or do next.",
+      "must_have": [
+        "Outcomes",
+        "Timeboxes",
+        "Instructions",
+        "Capture mechanism",
+        "Decision rule"
+      ],
+      "common_failure": "A content-heavy readout presented as a workshop; unclear exercises and no designed decision moment.",
+      "routing_questions": [
+        "What artifact will participants create?",
+        "What decision can be made in the room?",
+        "How will input be captured?"
+      ],
+      "source_ids": [
+        "S04",
+        "S03"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 10,
+        "main_max": 30
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "thought-leadership",
+      "name": "Thought Leadership / Public Report Deck",
+      "family": "Publishing",
+      "primary_outcome": "Teach a memorable point of view, establish authority, and prompt a strategic conversation.",
+      "audience": "Executives, market audience, media, prospects",
+      "mode": "Read-alone publication; sometimes presented",
+      "length": "12-60 pages/slides",
+      "intro_sequence": [
+        "Branded cover",
+        "Provocative thesis or question",
+        "Key takeaways",
+        "Method / evidence base"
+      ],
+      "core_sequence": [
+        "Trend or problem modules",
+        "Data-backed findings",
+        "Framework / archetypes",
+        "Examples",
+        "Implications by audience",
+        "Actions leaders can take"
+      ],
+      "close_sequence": [
+        "Executive agenda",
+        "Methodology",
+        "Authors / contacts",
+        "Sources"
+      ],
+      "title_voice": "Editorial but evidence-backed; memorable chapter names are acceptable when the page body resolves the meaning.",
+      "must_have": [
+        "Distinct thesis",
+        "Evidence",
+        "Method",
+        "Implications",
+        "Authors / sources"
+      ],
+      "common_failure": "A collection of interesting facts with no original thesis or action for the reader.",
+      "routing_questions": [
+        "What new belief should the reader leave with?",
+        "What evidence is proprietary?",
+        "What makes the viewpoint distinctive?"
+      ],
+      "source_ids": [
+        "S06",
+        "S10",
+        "S14",
+        "S16",
+        "S26",
+        "S31",
+        "S33",
+        "S37"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 12,
+        "main_max": 60
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "case-study",
+      "name": "Case Study / Proof Deck",
+      "family": "Commercial",
+      "primary_outcome": "Prove relevance and credibility through a concise account of a comparable situation, approach, and result.",
+      "audience": "Prospective buyers, proposal evaluators, internal sellers",
+      "mode": "Modular leave-behind or proposal insert",
+      "length": "1-5 slides per case",
+      "intro_sequence": [
+        "Outcome-led case title",
+        "Client context and challenge"
+      ],
+      "core_sequence": [
+        "Approach",
+        "Key choices / artifacts",
+        "Impact",
+        "Why it is relevant to this buyer"
+      ],
+      "close_sequence": [
+        "Transferable lessons",
+        "Reference availability if permitted"
+      ],
+      "title_voice": "Quantified result first, with enough context to make the comparison credible.",
+      "must_have": [
+        "Situation",
+        "Approach",
+        "Impact",
+        "Timeframe",
+        "Relevance"
+      ],
+      "common_failure": "Anonymous claims so generic that no one can judge comparability; impact without a baseline or timeframe.",
+      "routing_questions": [
+        "Why is this case comparable?",
+        "What changed?",
+        "Can the result be substantiated?"
+      ],
+      "source_ids": [
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 1,
+        "main_max": 5
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "training-change",
+      "name": "Training / Change Communication Deck",
+      "family": "Change",
+      "primary_outcome": "Build understanding, confidence, and behavior change for a new process, system, policy, or operating model.",
+      "audience": "Employees, managers, change champions, operators",
+      "mode": "Live learning plus job aid",
+      "length": "15-50 learning slides plus exercises and reference materials",
+      "intro_sequence": [
+        "What is changing",
+        "Why it matters to this audience",
+        "Learning outcomes",
+        "How the session works"
+      ],
+      "core_sequence": [
+        "Concept",
+        "Demonstration",
+        "Example",
+        "Practice",
+        "Feedback",
+        "Exception handling",
+        "Job aid"
+      ],
+      "close_sequence": [
+        "Key behaviors",
+        "Support channels",
+        "Knowledge check",
+        "Commitment"
+      ],
+      "title_voice": "Plain-language, audience-specific, and instructional; avoid executive shorthand.",
+      "must_have": [
+        "Audience impact",
+        "Examples",
+        "Practice",
+        "Support",
+        "Knowledge check"
+      ],
+      "common_failure": "Reusing the executive transformation deck as training; explaining what leaders decided but not what people must do.",
+      "routing_questions": [
+        "What behavior changes?",
+        "What mistakes are likely?",
+        "What must learners practice?"
+      ],
+      "source_ids": [
+        "S03",
+        "S04",
+        "S51"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 15,
+        "main_max": 50
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    },
+    {
+      "id": "product-gtm",
+      "name": "Product / Launch / Go-to-Market Deck",
+      "family": "Commercial",
+      "primary_outcome": "Align teams or buyers on a target segment, value proposition, commercial plan, and launch choices.",
+      "audience": "Product, marketing, sales, leadership, channel partners",
+      "mode": "Working deck plus launch readout",
+      "length": "12-25 core slides",
+      "intro_sequence": [
+        "Product / launch cover",
+        "Customer problem and opportunity",
+        "Value proposition",
+        "Launch objectives"
+      ],
+      "core_sequence": [
+        "Target segments and needs",
+        "Positioning and messaging",
+        "Offer / pricing",
+        "Journey and channels",
+        "Demand plan",
+        "Sales enablement",
+        "Launch roadmap",
+        "Metrics and risks"
+      ],
+      "close_sequence": [
+        "Decisions / dependencies",
+        "Launch readiness",
+        "Next steps"
+      ],
+      "title_voice": "Customer-led and commercial; connect features to behavior, value, and adoption.",
+      "must_have": [
+        "Segment",
+        "Value proposition",
+        "Economics",
+        "Channel",
+        "Readiness metrics"
+      ],
+      "common_failure": "A product-feature tour without a segment choice, buying trigger, adoption plan, or commercial hypothesis.",
+      "routing_questions": [
+        "Who is the priority customer?",
+        "What behavior must change?",
+        "What proves launch readiness?"
+      ],
+      "source_ids": [
+        "S11",
+        "S37",
+        "S44"
+      ],
+      "length_slides": {
+        "main_min": 5,
+        "main_max": 11
+      },
+      "validated": false,
+      "decks_here": [],
+      "length_slides_research": {
+        "main_min": 12,
+        "main_max": 25
+      },
+      "length_note": "First pass in this repo is 5 to 11 main-line pages, whatever the family. The research range is kept in length_slides_research. Earn extra pages by showing the argument needs them, and park everything else in the appendix."
+    }
+  ]
+}

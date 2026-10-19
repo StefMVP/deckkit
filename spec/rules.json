@@ -1,0 +1,1032 @@
+{
+  "version": "1.0",
+  "gating": "Content rules only run when the deck has a contract in deck.json. A deck with no contract sees exactly the pre-existing structure and layout checks.",
+  "rules": [
+    {
+      "id": "L01",
+      "severity": "error",
+      "scope": "deck",
+      "rule": "The deck has no explicit primary outcome or ask.",
+      "test": "deck.primary_outcome and deck.ask are non-empty",
+      "kind": "deterministic",
+      "implementation": "contract has primary_outcome and ask",
+      "status": "active"
+    },
+    {
+      "id": "L02",
+      "severity": "error",
+      "scope": "deck",
+      "rule": "Deck type and consumption mode are undefined.",
+      "test": "deck.type_id and deck.mode are valid",
+      "kind": "deterministic",
+      "implementation": "contract has family and mode, both valid against families.json",
+      "status": "active"
+    },
+    {
+      "id": "L03",
+      "severity": "error",
+      "scope": "storyline",
+      "rule": "The title-only storyline does not form a coherent argument.",
+      "test": "human or model review: titles read as premise -> evidence -> choice -> action",
+      "kind": "critic",
+      "implementation": "storyline critic reads titles only",
+      "status": "active"
+    },
+    {
+      "id": "L04",
+      "severity": "warning",
+      "scope": "storyline",
+      "rule": "More than two consecutive titles are topic labels rather than claims.",
+      "test": "classify title grammar",
+      "kind": "deterministic",
+      "implementation": "2+ consecutive headlines with no finite verb",
+      "status": "active",
+      "standards": [
+        "assertion-evidence",
+        "minto"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L05",
+      "severity": "error",
+      "scope": "slide",
+      "rule": "The slide body does not prove, explain, or operationalize the title.",
+      "test": "vertical-logic review",
+      "kind": "critic",
+      "implementation": "vertical critic reads each render against its title",
+      "status": "active"
+    },
+    {
+      "id": "L06",
+      "severity": "warning",
+      "scope": "slide",
+      "rule": "The slide performs more than one major job.",
+      "test": "slide.role has one primary archetype",
+      "kind": "critic",
+      "implementation": "one job per slide; needs judgment",
+      "status": "active"
+    },
+    {
+      "id": "L07",
+      "severity": "warning",
+      "scope": "slide",
+      "rule": "Title is vague or noun-only.",
+      "test": "detect titles such as Background, Approach, Market Overview, Next Steps",
+      "kind": "deterministic",
+      "implementation": "headline is a noun phrase with no finite verb",
+      "status": "active",
+      "standards": [
+        "assertion-evidence",
+        "minto"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L08",
+      "severity": "warning",
+      "scope": "slide",
+      "rule": "Title exceeds the configured reading length without a deliberate two-line design.",
+      "test": "word count > 22 or character count > 140",
+      "kind": "deterministic",
+      "implementation": "headline over 18 words",
+      "status": "active",
+      "note": "Raised a fifth in August 2026, from 15 to 18 words, on the ask: a title that needs the room to name the subject and what happened to it should get it. The geometric limit still binds, so anything past about 14 words wants either a deliberate two-line break or a smaller display size on that deck."
+    },
+    {
+      "id": "L09",
+      "severity": "error",
+      "scope": "evidence",
+      "rule": "External factual claim lacks a source.",
+      "test": "claim.source_ids non-empty",
+      "kind": "deterministic",
+      "implementation": "external factual claim with no source line; heuristic, INFO only",
+      "status": "active",
+      "standards": [
+        "imrad",
+        "news-brief"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L10",
+      "severity": "warning",
+      "scope": "evidence",
+      "rule": "A numeric claim lacks baseline, unit, period, or scope.",
+      "test": "number context parser",
+      "kind": "deterministic",
+      "implementation": "numeral with no unit, period or source on the slide",
+      "status": "active",
+      "standards": [
+        "imrad"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L11",
+      "severity": "error",
+      "scope": "proposal",
+      "rule": "A requirement is not mapped to a response, deliverable, owner, and location.",
+      "test": "compliance matrix completeness",
+      "kind": "not-implemented",
+      "implementation": "RFP traceability. documented, not built",
+      "status": "not-implemented"
+    },
+    {
+      "id": "L12",
+      "severity": "error",
+      "scope": "proposal",
+      "rule": "Methodology restates the requirement without explaining how work will be done.",
+      "test": "method contains activities, decisions, outputs, roles, and timing",
+      "kind": "not-implemented",
+      "implementation": "RFP traceability. documented, not built",
+      "status": "not-implemented"
+    },
+    {
+      "id": "L13",
+      "severity": "error",
+      "scope": "proposal",
+      "rule": "A requested artifact or plan is absent.",
+      "test": "mandatory deliverable checklist",
+      "kind": "not-implemented",
+      "implementation": "RFP traceability. documented, not built",
+      "status": "not-implemented"
+    },
+    {
+      "id": "L14",
+      "severity": "warning",
+      "scope": "sales",
+      "rule": "The first substantive slide is about the seller rather than the buyer.",
+      "test": "slide 2 role not credentials/about-us",
+      "kind": "deterministic",
+      "implementation": "sales deck: first non-cover data-role is seller-facing",
+      "status": "active",
+      "standards": [
+        "bluf"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L15",
+      "severity": "warning",
+      "scope": "sales",
+      "rule": "The pitch contains no distinct point of view.",
+      "test": "at least one hypothesis / recommendation slide before approach",
+      "kind": "critic",
+      "implementation": "point of view is a judgment call",
+      "status": "active"
+    },
+    {
+      "id": "L16",
+      "severity": "error",
+      "scope": "board",
+      "rule": "The board ask is missing or ambiguous.",
+      "test": "ask includes decision verb, owner, and timing",
+      "kind": "deterministic",
+      "implementation": "decision family with no data-role=\"ask\" slide",
+      "status": "active",
+      "standards": [
+        "bluf"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L17",
+      "severity": "warning",
+      "scope": "board",
+      "rule": "The board deck contains extensive background before the answer.",
+      "test": "executive-answer appears by slide 2 or 3",
+      "kind": "critic",
+      "implementation": "how much background is too much needs reading it",
+      "status": "active",
+      "standards": [
+        "bluf",
+        "minto"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L18",
+      "severity": "warning",
+      "scope": "status",
+      "rule": "Status pages report activities instead of outcomes, variance, and intervention.",
+      "test": "titles include change / variance / decision language",
+      "kind": "critic",
+      "implementation": "activity vs outcome needs reading the page",
+      "status": "active"
+    },
+    {
+      "id": "L19",
+      "severity": "error",
+      "scope": "value",
+      "rule": "Value is not bridged from baseline to initiatives and timing.",
+      "test": "baseline, lever, gross, net, timing, confidence present",
+      "kind": "critic",
+      "implementation": "value bridge completeness needs the numbers",
+      "status": "active"
+    },
+    {
+      "id": "L20",
+      "severity": "warning",
+      "scope": "risk",
+      "rule": "Risk list lacks triggers, owners, or mitigations.",
+      "test": "each material risk has fields",
+      "kind": "deterministic",
+      "implementation": "risk slide with no owner or mitigation text",
+      "status": "active"
+    },
+    {
+      "id": "L21",
+      "severity": "warning",
+      "scope": "roadmap",
+      "rule": "Roadmap is a calendar with no dependency or outcome logic.",
+      "test": "each wave has outcome and dependency",
+      "kind": "critic",
+      "implementation": "roadmap logic needs judgment",
+      "status": "active"
+    },
+    {
+      "id": "L22",
+      "severity": "warning",
+      "scope": "case",
+      "rule": "Case study lacks comparability, baseline, timeframe, or substantiation.",
+      "test": "case metadata completeness",
+      "kind": "critic",
+      "implementation": "case comparability needs judgment",
+      "status": "active"
+    },
+    {
+      "id": "L23",
+      "severity": "error",
+      "scope": "workshop",
+      "rule": "Workshop exercise lacks output, timebox, instruction, and capture method.",
+      "test": "exercise schema completeness",
+      "kind": "deterministic",
+      "implementation": "workshop slide with no timebox pattern",
+      "status": "active"
+    },
+    {
+      "id": "L24",
+      "severity": "warning",
+      "scope": "mode",
+      "rule": "A live deck is written like a report or a pre-read is too dependent on narration.",
+      "test": "density and context thresholds by mode",
+      "kind": "deterministic",
+      "implementation": "read-alone: slide body under a minimum word count",
+      "status": "active"
+    },
+    {
+      "id": "L25",
+      "severity": "warning",
+      "scope": "visual",
+      "rule": "The visual is decorative or unrelated to the claim.",
+      "test": "visual_evidence linkage score",
+      "kind": "critic",
+      "implementation": "decorative vs load-bearing visual needs the render",
+      "status": "active"
+    },
+    {
+      "id": "L26",
+      "severity": "warning",
+      "scope": "visual",
+      "rule": "Text was shrunk to solve a content problem.",
+      "test": "body font below configured minimum",
+      "kind": "deterministic",
+      "implementation": "font-size below the floor in inline style",
+      "status": "active"
+    },
+    {
+      "id": "L27",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "The slide uses filler phrases, undefined jargon, or unsupported superlatives.",
+      "test": "language lint dictionary",
+      "kind": "deterministic",
+      "implementation": "banned vocabulary dictionary",
+      "status": "active"
+    },
+    {
+      "id": "L28",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Bullets are grammatically inconsistent or not parallel.",
+      "test": "part-of-speech / punctuation consistency",
+      "kind": "critic",
+      "implementation": "bullet parallelism needs judgment",
+      "status": "active",
+      "standards": [
+        "minto",
+        "diataxis"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L29",
+      "severity": "error",
+      "scope": "deck",
+      "rule": "The final slide has no action, decision, owner, or next step.",
+      "test": "final core slide role is ask / next steps",
+      "kind": "deterministic",
+      "implementation": "last main-line slide is not an ask, or reads Questions/Thank you",
+      "status": "active",
+      "standards": [
+        "microsoft-style",
+        "bluf"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "L30",
+      "severity": "warning",
+      "scope": "appendix",
+      "rule": "Appendix pages are unlabeled, unsourced, or not tied to expected questions.",
+      "test": "appendix question and source metadata",
+      "kind": "deterministic",
+      "implementation": "appendix slide with no data-section",
+      "status": "active"
+    },
+    {
+      "id": "R01",
+      "severity": "error",
+      "scope": "language",
+      "rule": "Em dash anywhere in slide copy.",
+      "test": "literal - and - scan of text nodes",
+      "kind": "deterministic",
+      "implementation": "literal - and - scan of text nodes",
+      "status": "active",
+      "origin": "memory: no-em-dashes-slide-copy",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R02",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "\"X, not Y\" construction. Use \"X rather than Y\" or split the sentence.",
+      "test": "regex on \", not \" between clauses",
+      "kind": "deterministic",
+      "implementation": "regex on \", not \" between clauses",
+      "status": "active",
+      "origin": "memory: slide-copy-voice",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R03",
+      "severity": "error",
+      "scope": "confidentiality",
+      "rule": "Client proper noun in the main line of a deck that is not client-named.",
+      "test": "proper-noun scan against contract.confidentiality",
+      "kind": "deterministic",
+      "implementation": "proper-noun scan against contract.confidentiality",
+      "status": "active",
+      "origin": "memory: no-client-names-on-slides",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R04",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "AI-tell vocabulary: leverage, robust, seamless, holistic, empower, unlock, delve.",
+      "test": "banned word list, shared with L27",
+      "kind": "deterministic",
+      "implementation": "banned word list, shared with L27",
+      "status": "active",
+      "origin": "craft.md section 4",
+      "standards": [
+        "govuk-content-design",
+        "microsoft-style"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R05",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Sentence over 30 words, or slide average over 15.",
+      "test": "sentence split and word count",
+      "kind": "deterministic",
+      "implementation": "sentence split and word count",
+      "status": "active",
+      "origin": "craft.md section 4",
+      "standards": [
+        "sec-plain-english",
+        "govuk-content-design",
+        "ste-inspired"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R06",
+      "severity": "warning",
+      "scope": "length",
+      "rule": "Main line outside the family length budget.",
+      "test": "families.json length_slides vs slides before div-appendix",
+      "kind": "deterministic",
+      "implementation": "families.json length_slides vs slides before div-appendix",
+      "status": "active",
+      "origin": "replaces the hardcoded 15"
+    },
+    {
+      "id": "R07",
+      "severity": "warning",
+      "scope": "archetype",
+      "rule": "data-role is not in the family allowed set, or is missing on a main-line slide.",
+      "test": "archetypes.json membership",
+      "kind": "deterministic",
+      "implementation": "archetypes.json membership",
+      "status": "active",
+      "origin": "enables L14, L16, L29"
+    },
+    {
+      "id": "R08",
+      "severity": "error",
+      "scope": "language",
+      "rule": "Sales-desk or procurement register on a slide. Words a consulting leader would not say out loud to another consulting leader.",
+      "test": "no phrase from the DESK_TALK dictionary appears in slide copy",
+      "kind": "deterministic",
+      "implementation": "DESK_TALK dictionary in tools/contentlint.py; HIGH, so build gates on it",
+      "status": "active",
+      "note": "Added August 2026 after a cover was padded with 'nothing to re-procure halfway through' purely to clear the L24 body-length warning. The register is the symptom; padding to satisfy a linter is the cause. See L24.",
+      "standards": [
+        "govuk-content-design"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R09",
+      "severity": "warning",
+      "scope": "title",
+      "rule": "Headline is a counted list rather than a claim.",
+      "test": "no main-line headline is three or more comma-separated parts with no finite verb, or two or more parts of which two open with a number",
+      "kind": "deterministic",
+      "implementation": "counting_list() in tools/contentlint.py",
+      "status": "active",
+      "note": "'Ninety minutes, two questions, four decisions.' It passes is_claim only through the escape hatch for verbless-but-pointed headlines, and it asserts nothing. Nobody says this standing up in a room.",
+      "standards": [
+        "assertion-evidence",
+        "minto"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R10",
+      "severity": "warning",
+      "scope": "deck",
+      "rule": "One rhetorical shape dominates the main line.",
+      "test": "counted lists plus two-beat antitheses are no more than a third of substantive main-line headlines",
+      "kind": "deterministic",
+      "implementation": "counting_list() and two_beat() in tools/contentlint.py, counted across the main line",
+      "status": "active",
+      "note": "Added August 2026 after the first workshop deck shipped with 8 of 18 headlines running the same two moves. Every line passed every per-slide rule. The defect only exists at deck scale: a reader stops hearing an argument and starts hearing a jingle. This is the rule the per-slide checks structurally cannot catch.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R11",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "A maxim in place of a claim. Short copula sentence with a definite article on both sides, or a 'the X of Y' metaphor formula.",
+      "test": "no slide headline or prose sentence matches the definitional-aphorism shape",
+      "kind": "deterministic",
+      "implementation": "aphorism() and APHORISM_OF in tools/contentlint.py",
+      "status": "active",
+      "note": "Added August 2026. 'The proof is the estimate.' 'The factory is the asset.' 'Governance is the product.' All three shipped in one deck and all three were pulled. The shape scans, so it feels finished, and it leaves the reader nothing to agree or disagree with. The firms this repo writes against state the mechanism: what the month of delivery tells us about the price of the build.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R12",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Copy that knocks the format instead of naming what the client gets.",
+      "test": "no slide copy contrasts the work against a slide, deck, report or readout",
+      "kind": "deterministic",
+      "implementation": "BELITTLE regex in tools/contentlint.py",
+      "status": "active",
+      "note": "Added August 2026 after 'a working web app rather than another slide' and 'a demo beats a deck' were both called condescending. The audience for these decks is consultants reading a deck. Telling them the artifact in their hands is worthless is a cheap shot, and no MBB deck takes it. Name the deliverable and let the contrast land on its own.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R13",
+      "severity": "error",
+      "scope": "slide",
+      "rule": "On a client-named deck, no slide talks about the client in the third person.",
+      "test": "no possessive-plus-client-noun, 'the PRD', 'the prospect' in slide text or data-section",
+      "kind": "deterministic",
+      "implementation": "contentlint._third_person",
+      "status": "active",
+      "why": "An internal read got promoted to a client deck and the pronouns were never swept. 'Their ask' as a section label, 'their own numbers' in a footer, 'their gap' as a status chip. It reads as though the room is being discussed rather than addressed.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R14",
+      "severity": "warn",
+      "scope": "slide",
+      "rule": "The cover carries a kicker, a claim and a date. About 30 words, and no stat rail.",
+      "test": "cover word count <= 30 and no 3-or-more bold numeric blocks",
+      "kind": "deterministic",
+      "implementation": "contentlint._cover",
+      "status": "active",
+      "why": "A four-number rail with four captions turns the one page whose job is to make somebody want the next page into a dashboard.",
+      "standards": [
+        "bluf"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R15",
+      "severity": "warn",
+      "scope": "slide",
+      "rule": "The takeaway pill is not automatic. It never restates the page, and it is not a row of figures.",
+      "test": "pill repeats no number already on the slide; a pill with 2+ numbers contains a decision word; fewer than half the main-line pages carry one",
+      "kind": "deterministic",
+      "implementation": "contentlint._footers",
+      "status": "active",
+      "why": "A pill reciting the numbers already above it was called slop by name. On every page it stops being a takeaway and becomes furniture.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R16",
+      "severity": "warn",
+      "scope": "deck",
+      "rule": "A client-named deck wears the client's mark beside ours in the header.",
+      "test": "deck.html references img.clogo",
+      "kind": "deterministic",
+      "implementation": "contentlint._lockup",
+      "status": "active",
+      "why": "A whole client deck shipped in firm chrome with no client branding anywhere. Called the biggest miss of the review.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R17",
+      "severity": "warn",
+      "scope": "slide",
+      "rule": "A layer or band in a diagram is sliced into units, never shipped as a comma-delimited sentence.",
+      "test": "judgment: no band whose payload is a list of four or more comma-separated nouns",
+      "kind": "critic",
+      "implementation": "review.md pass 2, and deck-second-pass sweep 4",
+      "status": "active",
+      "why": "'Shared domain packages: menu, cart, checkout, location, favorites, order history, recommendations, observability' shipped as one bold line inside a band. Eight chips in the same band read instantly; the sentence reads as filler.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R18",
+      "severity": "error",
+      "scope": "language",
+      "rule": "US spelling everywhere. No British spelling in any slide copy, ever.",
+      "test": "word-list scan of text nodes against tools/usspell.py SWAPS",
+      "kind": "deterministic",
+      "implementation": "contentlint._language, shared with ./slides spelling",
+      "status": "active",
+      "why": "A US firm selling to US clients. 'artefact', 'recolour' and 'programme' kept reaching the page, and the skill files that teach the rule were themselves written in British spelling. Escape hatches: the lockup-colour.png filename, data-spelling-ok on an element, spelling-ok on a line.",
+      "standards": [
+        "google-devdocs"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R19",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Copy counts its own parts instead of claiming something. No inventory sentence, no 'N of these, one of those' formula, and nothing opening on a bare small round count.",
+      "test": "no slide text matches INVENTORY or NX_ONE, and no headline or prose sentence passes counted_opener()",
+      "kind": "deterministic",
+      "implementation": "INVENTORY, NX_ONE and counted_opener() in tools/contentlint.py, plus a deck-scale count at three pages",
+      "status": "active",
+      "note": "Added August 2026 on deck 21. 'Our practice covers five capabilities.' and 'Six external feeds, one shape for everything downstream.' The reviewer quoted the second one back as the perfect example of the tic: a small round number, a plural noun, and a rhythm standing in for a point. R09 caught the pure list on headlines only, so the same shape kept living in standfirsts, chips and panel headings. Measured numbers are exempt on purpose: 76 rule sets and 2,184 runs are findings, and a finding earns the front of a sentence.",
+      "standards": [
+        "assertion-evidence"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R20",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "No scene-setting and no analogies. An abstraction does not see, hear, walk or want, and the reader is never asked to picture something instead of being told what happened.",
+      "test": "no slide text matches PERSONIFY or ANALOGY in tools/contentlint.py",
+      "kind": "deterministic",
+      "implementation": "PERSONIFY and ANALOGY regexes in contentlint._language",
+      "status": "active",
+      "note": "Added August 2026 on deck 21, alongside R19. 'The room sees three versions the same day.' and 'Their CRM became a place you can look around.' The instruction was to speak cleanly and straightforwardly with no analogies, and to say what the people actually do: product prototypes in real code with engineering. The verb list is perception and movement only, so 'the business owns the mapping' and 'what the market says it paid' stay legal.",
+      "standards": [
+        "news-brief",
+        "imrad"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R21",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Say the industry term. No folksy paraphrase where a precise word exists.",
+      "test": "no slide copy contains a phrase from the VAGUE dictionary in tools/contentlint.py",
+      "kind": "deterministic",
+      "implementation": "VAGUE dictionary in contentlint._language",
+      "status": "active",
+      "note": "Added August 2026 on deck 21. 'Every engine that talks to the outside has a twin' drew: 'outside is weird, its like integrations right? thats the kind of language that makes us look stupid.' The audience is engineers and their leadership, and they have names for these things. Real jargon stays legal on purpose: happy path, green build, blast radius, a job reporting success. Only paraphrases that are vaguer than the available term belong in the dictionary. If you do not know the term, ask rather than inventing one.",
+      "standards": [
+        "ste-inspired",
+        "govuk-content-design"
+      ],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R26",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "No \"we build the X that does Y\". Name the thing, or say what you do with a verb.",
+      "test": "no slide copy matches BUILD_THAT or EMPTY_NOUN_THAT in tools/contentlint.py",
+      "kind": "deterministic",
+      "implementation": "BUILD_THAT and EMPTY_NOUN_THAT in contentlint._language",
+      "status": "active",
+      "note": "Added 25 August 2026 on deck 23. 'We build the tracker that reads adoption per use case' drew: 'we build the x that does y is an ai smell. i see it so often. no one talks like that.' The noun is a placeholder and the relative clause is doing its job for it. Either the noun stands alone or the sentence takes a verb. Confirmed in the history: deck 14 carried 'We build the system that writes it' and a human rewrote it into 'Agents propose. Code decides whether it ships.' (ab0da98). Deliberately narrow. A relative clause after a specific noun is good English and stays legal: 'the use case that exposes the gap', 'the checks that decide whether a change ships'.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "R27",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "No clauses stacked on commas inside a chunk that gets read at a glance. Commit to one clause, or make it two elements. Running prose is exempt.",
+      "test": "no leaf text run outside the headline and the prose matches comma_stacked() in tools/contentlint.py",
+      "kind": "deterministic",
+      "implementation": "comma_stacked and _leaf_runs in contentlint, reported from contentlint._language",
+      "status": "active",
+      "note": "Added 25 August 2026 on deck 23. A definition-of-done panel shipped headed 'What done says, written in week one and cleared at handoff' and drew: 'I dont even know what slide this is ... CHOPPY CHOPPY CHOPPY UDPATE YOUR FCKING LINTER TO LIMIT COMMAS in small chunks. not eliminate but be warned on it.' Three fragments glued with a comma, and the reader has to assemble them. Scoped to leaf runs on purpose: a comma in a sentence is punctuation, a comma in a card heading is a clause the writer would not commit to. Four exemptions, each one a false positive the first pattern produced on a real deck: a tight enumeration including the ampersand form, an attribution or pair whose segments are all four words or fewer, a single comma followed by a conjunction, and a single comma after a fronted subordinate clause. Enumerations are stripped before the commas are counted, so a list plus one clause is not stacking. Measured before shipping at 0.87 findings per slide across all fifteen decks, concentrated in 14, 22 and 23 and silent on 15 and 17, so it is a detector rather than noise. Capped at three reports per slide plus one summary, because a diagram with the habit has it in every caption.",
+      "standards": [],
+      "gated_on_profile": false
+    },
+    {
+      "id": "P01",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Passive voice with no actor named.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P01",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "federal-plain-language",
+        "sec-plain-english",
+        "govuk-content-design",
+        "google-devdocs",
+        "ste-inspired"
+      ],
+      "run_by_profiles": [
+        "controlled",
+        "plain-regulated",
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P02",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Hidden verb. A verb turned into a noun and propped up by a light verb.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P02",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "federal-plain-language"
+      ],
+      "run_by_profiles": [
+        "plain-regulated"
+      ]
+    },
+    {
+      "id": "P03",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Sentence over the profile's word cap.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P03",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "sec-plain-english",
+        "ste-inspired",
+        "govuk-content-design"
+      ],
+      "run_by_profiles": [
+        "controlled",
+        "plain-regulated"
+      ]
+    },
+    {
+      "id": "P04",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A word the profile's standards tell you to avoid, with the plain alternative.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P04",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "govuk-content-design",
+        "sec-plain-english",
+        "microsoft-style",
+        "google-devdocs",
+        "diataxis",
+        "news-brief",
+        "imrad"
+      ],
+      "run_by_profiles": [
+        "plain-regulated",
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P05",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "The headline is not in the profile's title mode: assertion, imperative or topic.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P05",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "assertion-evidence",
+        "minto",
+        "microsoft-style",
+        "govuk-content-design",
+        "news-brief"
+      ],
+      "run_by_profiles": [
+        "plain-regulated",
+        "task-guidance",
+        "house"
+      ]
+    },
+    {
+      "id": "P06",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Two or more negatives in one sentence.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P06",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "sec-plain-english"
+      ],
+      "run_by_profiles": [
+        "plain-regulated"
+      ]
+    },
+    {
+      "id": "P07",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "The profile wants second person and the copy is in third.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P07",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "google-devdocs",
+        "govuk-content-design",
+        "federal-plain-language"
+      ],
+      "run_by_profiles": [
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P08",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "More sentences in a paragraph than the profile allows.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P08",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "ste-inspired",
+        "news-brief"
+      ],
+      "run_by_profiles": [
+        "controlled"
+      ]
+    },
+    {
+      "id": "P09",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Stacked conditional or future where a simple tense would do.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P09",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "federal-plain-language",
+        "google-devdocs",
+        "ste-inspired"
+      ],
+      "run_by_profiles": [
+        "controlled",
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P10",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Title-style capitalization in a heading where the profile wants sentence case.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P10",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "microsoft-style",
+        "google-devdocs"
+      ],
+      "run_by_profiles": [
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P11",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A heading ends in a period or a colon.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P11",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "microsoft-style"
+      ],
+      "run_by_profiles": [
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P12",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A noun cluster longer than the profile allows.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P12",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "ste-inspired"
+      ],
+      "run_by_profiles": [
+        "controlled"
+      ]
+    },
+    {
+      "id": "P13",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A negative contraction. Many readers misread them as the opposite.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P13",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "govuk-content-design"
+      ],
+      "run_by_profiles": [
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P14",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Please, or please note.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P14",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "govuk-content-design"
+      ],
+      "run_by_profiles": [
+        "task-guidance"
+      ]
+    },
+    {
+      "id": "P15",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A run of block capitals.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P15",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "govuk-content-design"
+      ],
+      "run_by_profiles": []
+    },
+    {
+      "id": "P16",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "The body of an assertion-evidence page is a bulleted restatement rather than an exhibit.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P16",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "assertion-evidence"
+      ],
+      "run_by_profiles": [
+        "house"
+      ]
+    },
+    {
+      "id": "P17",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "Reference copy that instructs. A next step or a you should inside a description.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P17",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "diataxis",
+        "ste-inspired"
+      ],
+      "run_by_profiles": [
+        "controlled"
+      ]
+    },
+    {
+      "id": "P18",
+      "severity": "profile",
+      "scope": "slide",
+      "rule": "A causal claim where the page shows only co-occurrence.",
+      "test": "see tools/profilelint.py",
+      "kind": "deterministic",
+      "implementation": "profilelint.P18",
+      "status": "active",
+      "gated_on_profile": true,
+      "standards": [
+        "imrad",
+        "assertion-evidence"
+      ],
+      "run_by_profiles": [
+        "plain-regulated",
+        "house"
+      ]
+    },
+    {
+      "id": "R25",
+      "severity": "warning",
+      "scope": "slide",
+      "rule": "A word this deck bans in its own lint block.",
+      "test": "deck.json lint.ban, each entry with a stated reason",
+      "kind": "deterministic",
+      "implementation": "contentlint._language, ban list",
+      "status": "active",
+      "standards": [],
+      "gated_on_profile": false,
+      "why": "The third tier of linting. A global word list cannot know that 'pod' is the right word on eight decks and the wrong one on a client deck where they call them squads. Firm rules cannot be switched off this way, and every entry needs a reason recorded beside it."
+    },
+    {
+      "id": "R28",
+      "severity": "warning",
+      "scope": "language",
+      "rule": "Sentence length is uniform across the document, so the prose reads metronomic.",
+      "test": "coefficient of variation of sentence length below the corpus floor, over a document with at least twenty countable sentences",
+      "kind": "not-implemented",
+      "implementation": "measured and reported by `lint --review` as `rhythm`. No finding fires.",
+      "status": "not-implemented",
+      "standards": [],
+      "gated_on_profile": false,
+      "why": "Rhythm uniformity is the one signal in this space with published separating power. conorbronsdon/avoid-ai-writing measured its own detector against 875 human and 779 machine paragraphs and published the per-category lift: uniformity fires on 2.1% of human documents against 25.1% of machine ones, a lift of 11.7x and an order of magnitude above anything else in that engine. Their 112-entry vocabulary table came in at 0.9x, firing slightly more often on human writing than on machine writing, and their em-dash rule at 0.2x, inverted. Structure carries the signal that vocabulary is assumed to carry.",
+      "note": "Registered rather than shipped, on 29 August 2026, because it fails this repo's own evidence test and recording that is cheaper than a rule nobody trusts. Measured here across the 28 documents in this workspace with at least twenty countable sentences: the coefficient of variation runs 0.52 to 0.86 with a median of 0.71, and the share of sentences in the 15 to 25 word band runs 0.08 to 0.33 with a median of 0.17. A threshold set below that floor fires on nothing anybody here has written, which is the right result for a false-positive check and no evidence at all that it detects anything. The missing half is a machine corpus: there is no model-written prose in this workspace to measure against, the one candidate was an HTML report whose sentence boundaries the html parser mangles, and generating the positives here would measure the prompting rather than the rule. So the number is reported by `lint --review` beside the corpus floor, where a person can read it, and no finding fires until somebody has a corpus. The upstream numbers carry their own caveat, stated by the people who took them: HC3 is December 2022 ChatGPT and RAID is 2024, so a true-positive rate measured there is an upper bound against current models rather than an estimate of them."
+    }
+  ],
+  "profile_note": "The P-series only runs when a deck's writing profile asks for it, so its severity is set by spec/profiles.json rather than here. The `standards` key on every rule is provenance: an empty list means this repo invented the rule and no published standard states it."
+}

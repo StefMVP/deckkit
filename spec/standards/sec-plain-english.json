@@ -1,0 +1,102 @@
+{
+  "id": "sec-plain-english",
+  "name": "SEC Plain English, Rule 421(d) and the handbook",
+  "optimizes": [
+    "risk_qualification",
+    "reader_clarity"
+  ],
+  "source": {
+    "license": "US Government work, public domain",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://www.sec.gov/pdf/handbook.pdf",
+      "https://www.ecfr.gov/current/title-17/chapter-II/part-230/section-230.421"
+    ],
+    "cache": "refs/standards/sec-plain-english/"
+  },
+  "voice_card": "State the fact, then state what qualifies it. Nothing is oversold and nothing is hidden. The goal is clarity rather than brevity, so a qualification is never cut to save a line.",
+  "hard_rules": [
+    {
+      "id": "SEC-H1",
+      "rule": "Active voice",
+      "test": "421(d)(1)(i)",
+      "enforced_by": "P01"
+    },
+    {
+      "id": "SEC-H2",
+      "rule": "Short sentences",
+      "test": "421(d)(1)(ii), 25 words",
+      "enforced_by": "P03"
+    },
+    {
+      "id": "SEC-H3",
+      "rule": "Definite, concrete, everyday words",
+      "test": "421(d)(1)(iii)",
+      "enforced_by": "P04"
+    },
+    {
+      "id": "SEC-H4",
+      "rule": "No legal jargon or highly technical business terms",
+      "test": "421(d)(1)(v)",
+      "enforced_by": "P04"
+    },
+    {
+      "id": "SEC-H5",
+      "rule": "No multiple negatives",
+      "test": "421(d)(1)(vi)",
+      "enforced_by": "P06"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "SEC-S1",
+      "rule": "Tabular presentation or a bullet list for complex material",
+      "test": "421(d)(1)(iv)",
+      "enforced_by": null
+    },
+    {
+      "id": "SEC-S2",
+      "rule": "A claim and its qualification sit on the same page",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "SEC-P1",
+      "rule": "Clarity outranks brevity. Do not cut a qualification to save a line"
+    },
+    {
+      "id": "SEC-P2",
+      "rule": "Define a term the first time it appears"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "voice": "active",
+    "max_sentence_words": 25,
+    "person": "second"
+  },
+  "forbids": {
+    "avoid_words": [
+      "heretofore",
+      "aforementioned",
+      "pursuant to",
+      "notwithstanding",
+      "thereof",
+      "hereunder",
+      "said party",
+      "in no event shall",
+      "materially adverse",
+      "best efforts",
+      "synergies",
+      "world-class",
+      "best-in-class",
+      "cutting-edge"
+    ]
+  },
+  "notes": "Rule 421(d)(1) is the authoritative six-point list. The handbook is the guidance around it."
+}

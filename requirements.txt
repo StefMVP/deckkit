@@ -1,0 +1,18 @@
+# What each of these unlocks. `./slides doctor` prints the same list with what
+# is actually importable, so a missing one is a line in a report rather than a
+# traceback halfway through a build.
+#
+#   playwright    render, pdf, check, pptx, storyboard --shot   (everything with a browser)
+#   python-pptx   pptx
+#   fonttools     pptx font embedding, and reading a deck's own @font-face
+#   brotli        the same, for woff2 faces, which is what fonts.css carries
+#   pillow        check (painted-bounds geometry) and pptx-test (image diff)
+#   pypdf         the cut-down `exports` declared in deck.json
+#   pymupdf       pptx-test only: rasterizing the round-tripped PDF
+playwright>=1.40
+python-pptx>=1.0
+fonttools>=4.50
+brotli>=1.1
+pillow>=10.0
+pypdf>=4.0
+pymupdf>=1.24

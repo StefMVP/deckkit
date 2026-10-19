@@ -1,0 +1,271 @@
+{
+ "version": "1.0",
+ "routing_questions": [
+  {
+   "id": "decision",
+   "question": "What must be different after this deck is consumed?",
+   "required": true,
+   "options": [
+    "Decision",
+    "Alignment",
+    "Purchase / next meeting",
+    "Understanding",
+    "Behavior change",
+    "Progress intervention"
+   ]
+  },
+  {
+   "id": "audience",
+   "question": "Who is the primary decision-maker or evaluator?",
+   "required": true,
+   "options": [
+    "Board",
+    "C-suite",
+    "Functional leadership",
+    "Procurement",
+    "Investment committee",
+    "Employees",
+    "External market"
+   ]
+  },
+  {
+   "id": "mode",
+   "question": "How will the deck be consumed?",
+   "required": true,
+   "options": [
+    "Live presentation",
+    "Pre-read then meeting",
+    "Read-alone",
+    "Workshop",
+    "Recurring review"
+   ]
+  },
+  {
+   "id": "relationship",
+   "question": "What is the relationship stage?",
+   "required": true,
+   "options": [
+    "Cold / awareness",
+    "Discovery completed",
+    "Qualified opportunity",
+    "Formal RFP",
+    "Active engagement",
+    "Ongoing program"
+   ]
+  },
+  {
+   "id": "ask",
+   "question": "What exact action, decision, or next step is requested?",
+   "required": true,
+   "options": []
+  },
+  {
+   "id": "evidence",
+   "question": "What evidence is available and how strong is it?",
+   "required": true,
+   "options": [
+    "Primary analysis",
+    "Client data",
+    "External research",
+    "Interviews",
+    "Case proof",
+    "Hypotheses only"
+   ]
+  },
+  {
+   "id": "stakes",
+   "question": "What is the value at stake, risk, or deadline?",
+   "required": false,
+   "options": []
+  },
+  {
+   "id": "openness",
+   "question": "Is the answer already known, or is the deck meant to explore?",
+   "required": true,
+   "options": [
+    "Known recommendation",
+    "Narrow choice set",
+    "Open exploration"
+   ]
+  },
+  {
+   "id": "compliance",
+   "question": "Are there formal requirements, scoring criteria, mandatory sections, or page limits?",
+   "required": false,
+   "options": []
+  },
+  {
+   "id": "objections",
+   "question": "What are the audience's likely objections or alternative explanations?",
+   "required": false,
+   "options": []
+  },
+  {
+   "id": "confidentiality",
+   "question": "What can be named, quantified, cited, or reused?",
+   "required": true,
+   "options": [
+    "Public",
+    "Internal",
+    "Confidential client",
+    "Restricted / need-to-know"
+   ]
+  },
+  {
+   "id": "time",
+   "question": "How much live discussion time and reading time are available?",
+   "required": false,
+   "options": []
+  },
+  {
+   "id": "appendix",
+   "question": "Which challenges must the appendix be ready to answer?",
+   "required": false,
+   "options": []
+  }
+ ],
+ "schemas": {
+  "deck": {
+   "required": [
+    "id",
+    "type_id",
+    "mode",
+    "audience",
+    "primary_outcome",
+    "ask",
+    "governing_question",
+    "governing_answer",
+    "slides"
+   ],
+   "properties": {
+    "id": "string",
+    "type_id": "enum: deck_types.id",
+    "mode": "live|pre_read|read_alone|workshop|recurring_review|proposal",
+    "audience": "object",
+    "primary_outcome": "string",
+    "ask": "object",
+    "governing_question": "string",
+    "governing_answer": "string",
+    "style_preset": "string",
+    "firm_tone_preset": "optional string",
+    "requirements": "array",
+    "evidence_library": "array",
+    "slides": "array<slide>",
+    "appendix": "array<slide>"
+   }
+  },
+  "slide": {
+   "required": [
+    "id",
+    "role",
+    "title",
+    "claim",
+    "evidence",
+    "visual_intent"
+   ],
+   "properties": {
+    "id": "string",
+    "section": "string",
+    "role": "enum: slide_archetypes.id",
+    "title": "string",
+    "claim": "string",
+    "supporting_points": "array<string>",
+    "evidence": "array<evidence_ref>",
+    "visual_intent": "chart|table|process|matrix|timeline|journey|comparison|text|case|instruction",
+    "layout_token": "string",
+    "density": "low|medium|high",
+    "speaker_notes": "string",
+    "objection_answered": "string",
+    "source_ids": "array<string>",
+    "mode_variant": "object"
+   }
+  },
+  "evidence_ref": {
+   "required": [
+    "type",
+    "statement",
+    "source_or_owner",
+    "confidence"
+   ],
+   "properties": {
+    "type": "data|interview|analysis|assumption|case|external",
+    "statement": "string",
+    "source_or_owner": "string",
+    "confidence": "high|medium|low",
+    "as_of": "date",
+    "citation": "string"
+   }
+  }
+ },
+ "rubric": [
+  {
+   "dimension": "Decision clarity",
+   "weight": 18,
+   "question": "Can the audience state the decision or intended change after reading the first two substantive slides?"
+  },
+  {
+   "dimension": "Storyline logic",
+   "weight": 18,
+   "question": "Do titles alone form a coherent, non-redundant argument?"
+  },
+  {
+   "dimension": "Evidence quality",
+   "weight": 15,
+   "question": "Does each material claim have credible, appropriately qualified evidence?"
+  },
+  {
+   "dimension": "Audience relevance",
+   "weight": 12,
+   "question": "Does the sequence reflect the audience's context, objections, and decision criteria?"
+  },
+  {
+   "dimension": "Actionability",
+   "weight": 12,
+   "question": "Are recommendations translated into choices, owners, timing, and next steps?"
+  },
+  {
+   "dimension": "Slide-job discipline",
+   "weight": 8,
+   "question": "Does each slide perform one clear job with matching visual evidence?"
+  },
+  {
+   "dimension": "Mode fitness",
+   "weight": 7,
+   "question": "Is density and context appropriate for live, pre-read, read-alone, workshop, or proposal use?"
+  },
+  {
+   "dimension": "Writing quality",
+   "weight": 5,
+   "question": "Are titles specific, prose plain, and bullets parallel?"
+  },
+  {
+   "dimension": "Visual integrity",
+   "weight": 3,
+   "question": "Are hierarchy, alignment, readability, and chart grammar consistent?"
+  },
+  {
+   "dimension": "Traceability",
+   "weight": 2,
+   "question": "Are sources, assumptions, requirements, and evidence lineage available?"
+  }
+ ],
+ "gates": [
+  "G0 request classified",
+  "G1 decision contract complete",
+  "G2 title storyline approved",
+  "G3 evidence attached",
+  "G4 visual jobs mapped",
+  "G5 content lint passes",
+  "G6 rendered QA passes"
+ ],
+ "principles": [
+  "Classify before writing.",
+  "Start with the decision or desired audience change.",
+  "Write and approve the title-only storyline before slide bodies.",
+  "One primary job per slide.",
+  "The body must prove, explain, or operationalize the title.",
+  "Separate live, pre-read, read-alone, workshop, and proposal modes.",
+  "Firm style is a tone and visual preset, never a substitute for logic.",
+  "Trace every material claim to a source, assumption, or named owner."
+ ]
+}

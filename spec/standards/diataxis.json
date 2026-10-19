@@ -1,0 +1,77 @@
+{
+  "id": "diataxis",
+  "name": "Diataxis documentation framework",
+  "optimizes": [
+    "information_structure",
+    "technical_precision"
+  ],
+  "source": {
+    "license": "CC BY-SA 4.0, attribution Daniele Procida",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://diataxis.fr/",
+      "https://diataxis.fr/reference/"
+    ],
+    "cache": "refs/standards/diataxis/"
+  },
+  "voice_card": "Describe and only describe. Austere, neutral, structured the way the thing itself is structured. Nobody reads reference, they consult it.",
+  "hard_rules": [
+    {
+      "id": "DTX-H1",
+      "rule": "One mode per page. Never mix reference with instruction",
+      "enforced_by": "L06"
+    },
+    {
+      "id": "DTX-H2",
+      "rule": "Reference does not instruct. No you should, no next step",
+      "enforced_by": "P17"
+    },
+    {
+      "id": "DTX-H3",
+      "rule": "Neutral description. No evaluation of the thing described",
+      "enforced_by": "P04"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "DTX-S1",
+      "rule": "Structured according to the structure of the machinery itself",
+      "enforced_by": null
+    },
+    {
+      "id": "DTX-S2",
+      "rule": "Consistent shape across every entry",
+      "enforced_by": "L28"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "DTX-P1",
+      "rule": "An enumerated field list is the correct form here, not a defect"
+    },
+    {
+      "id": "DTX-P2",
+      "rule": "Say the same thing the same way every time"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "title_mode": "topic",
+    "voice": "active"
+  },
+  "forbids": {
+    "avoid_words": [
+      "powerful",
+      "elegant",
+      "simply",
+      "just",
+      "easy",
+      "intuitive",
+      "seamless"
+    ]
+  }
+}

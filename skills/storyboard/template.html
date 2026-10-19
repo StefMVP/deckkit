@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__ &middot; __SLUG__</title>
+<style>
+:root{
+  --ink:#15171c; --mid:#4b5361; --soft:#79808e; --faint:#a9afba;
+  --line:#e3e6ea; --hair:#eef0f3; --tint:#f7f8fa;
+  --accent:#2f3bf5; --acc-bg:#eef0fe; --acc-b:#c6ccf9;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 var(--sans);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1220px;margin:0 auto;padding:34px 28px 140px}
+h1{font-size:22px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;font-weight:640}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:17px;margin:0;line-height:1.3}
+p{margin:0 0 14px;max-width:74ch}
+strong{font-weight:640}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--tint);padding:1px 5px;border-radius:4px}
+.meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--soft);
+  text-transform:uppercase;margin:0}
+.meta b{color:var(--mid);font-weight:600}
+
+/* the rail across the top: every page, one click away, options marked */
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1220px;margin:0 auto;padding:7px 28px;display:flex;gap:14px;
+  align-items:center}
+.topbar .who{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:600;
+  white-space:nowrap}
+.jump{display:flex;gap:3px;align-items:center;flex-wrap:wrap;flex:1}
+.jump a{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soft);text-decoration:none;border:1px solid transparent;border-radius:3px;
+  padding:3px 6px;white-space:nowrap}
+.jump a:hover{color:var(--ink);background:var(--tint)}
+.jump a.on{color:var(--accent);border-color:var(--acc-b);background:var(--acc-bg)}
+.jump a i{font-style:normal;color:var(--accent);margin-left:3px}
+.jump a.cand{color:var(--faint)}
+.jump .div{width:1px;height:13px;background:var(--line);margin:0 5px}
+.tally{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap}
+
+section{border-top:1px solid var(--line);margin-top:42px;padding-top:24px}
+section>.n{font-family:var(--mono);font-size:11.5px;color:var(--soft);display:block;
+  margin-bottom:6px}
+section>.sub{color:var(--mid);margin:8px 0 22px;max-width:74ch}
+
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:0 0 18px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--soft);font-weight:600;padding:0 10px 8px 0;
+  border-bottom:1px solid var(--line)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mid)}
+td:last-child,th:last-child{padding-right:0}
+td b{color:var(--ink);font-weight:640}
+tr[data-slide].lk{cursor:pointer}
+tr[data-slide].lk:hover{background:var(--tint)}
+tr[data-slide].lk:hover .nm{color:var(--accent)}
+.nm{font-family:var(--mono);font-size:12.5px;color:var(--soft);white-space:nowrap}
+.ti{color:var(--ink);font-weight:560}
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0;color:var(--mid)}
+.note b{color:var(--ink)}
+.note p:last-child{margin-bottom:0}
+
+/* one page of the deck: what it looks like, then what it says */
+.page{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;scroll-margin-top:56px}
+.page>.top{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.page>.top .nm{border:1px solid var(--line);border-radius:3px;padding:1px 7px;font-size:11.5px}
+.page>.top h3{flex:1}
+.page .stage{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);white-space:nowrap}
+.page[data-candidate]>.top .nm{border-style:dashed;color:var(--faint)}
+.grid{display:grid;grid-template-columns:minmax(0,720px) minmax(260px,1fr);gap:26px;
+  align-items:start}
+@media (max-width:1080px){.grid{grid-template-columns:1fr}}
+
+.copy{margin:0;font-size:14.5px;line-height:1.55}
+.copy dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--soft);margin-top:11px}
+.copy dt:first-child{margin-top:0}
+.copy dd{margin:2px 0 0;padding-left:11px;border-left:2px solid transparent;color:var(--mid)}
+.copy dd b{color:var(--ink);font-weight:640}
+.copy dd.said{color:var(--ink);border-left-color:var(--acc-b)}
+.skcap{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--soft);margin:7px 0 0}
+.legend{font-family:var(--mono);font-size:10.5px;color:var(--soft);margin:0 0 18px}
+.legend b{color:var(--ink);border-left:2px solid var(--acc-b);padding-left:7px;font-weight:600}
+
+/* the skeleton: one slide at 16:9, hairlines and labels, never art */
+.sk{border:1px solid var(--line);aspect-ratio:16/9;padding:12px 14px;background:#fff;
+  display:flex;flex-direction:column;gap:6px;font-size:10px;line-height:1.34;color:var(--mid)}
+.sk .hd{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);
+  padding-bottom:6px}
+.sk .hd>div:first-child{flex:1}
+.sk .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:2px}
+.sk .t{font-size:13px;font-weight:640;color:var(--ink);line-height:1.24}
+.sk .sb{font-size:10px;color:var(--mid);line-height:1.3;margin-top:2px;max-width:56ch}
+.sk .bd{flex:1;display:flex;gap:9px;min-height:0}
+.sk .col{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.sk .row{display:flex;gap:6px;min-width:0;align-items:stretch}
+.sk .row>.b{flex:1}
+/* panels fill the canvas, the way they do on the slide. A label or a caption
+   keeps its own height, so a column reads label, panel, caption. */
+.sk .bd>.b,.sk .col>.b,.sk .col>.row,.sk .col>.tbl,.sk .col>.flow{flex:1}
+.sk .b{border:1px solid var(--line);background:var(--tint);border-radius:3px;padding:6px 8px;
+  display:flex;flex-direction:column;gap:4px;min-width:0;justify-content:flex-start}
+.sk .b.mid{justify-content:center}
+.sk .b.fill{background:var(--acc-bg);border-color:var(--acc-b);color:var(--ink)}
+.sk .b.ghost{background:none;border-style:dashed;color:var(--faint)}
+.sk .b.plain{background:none;border:none;padding:0}
+.sk .lb{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--soft)}
+.sk .b.fill .lb{color:var(--accent)}
+.sk .kpi{font-size:15px;font-weight:680;letter-spacing:-.01em;color:var(--ink);line-height:1.1}
+.sk .chips{display:flex;flex-wrap:wrap;gap:4px}
+.sk .chips.v{flex-direction:column;flex-wrap:nowrap}
+.sk .chip{border:1px solid var(--line);background:var(--tint);border-radius:2px;padding:2px 5px;
+  font-family:var(--mono);font-size:8.5px;color:var(--mid);white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis}
+/* a chip in a panel sizes to its text, rather than stretching down the column */
+.sk .b>.chip,.sk .chips.v>.chip{align-self:flex-start}
+.sk .chip.ghost{background:none;border-style:dashed;color:var(--faint)}
+.sk .chip.on{border-color:var(--acc-b);background:var(--acc-bg);color:var(--ink)}
+.sk .chip.who{border:none;background:none;color:var(--accent);padding:0}
+.sk .bar{height:4px;border-radius:2px;background:var(--line)}
+.sk .rule{width:1px;background:var(--line);flex:none}
+.sk .ft{border-top:1px solid var(--line);padding-top:5px;font-size:9.5px;color:var(--soft)}
+.sk .g2{flex:2} .sk .g3{flex:3} .sk .ctr{text-align:center}
+/* a stage tracker across the top */
+.sk .srail{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.sk .srail span{flex:1;padding:3px 5px;border-right:1px solid var(--line);font-family:var(--mono);
+  font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:center}
+.sk .srail span:last-child{border-right:none}
+.sk .srail span.on{background:var(--acc-bg);color:var(--accent);font-weight:700}
+.sk .srail span.past{color:var(--mid)}
+/* a grid of tiles */
+.sk .tiles{display:grid;gap:6px;flex:1;min-height:0}
+.sk .tiles.n2{grid-template-columns:1fr 1fr}
+.sk .tiles.n3{grid-template-columns:repeat(3,1fr)}
+.sk .tiles.n4{grid-template-columns:repeat(4,1fr)}
+/* left to right, with connectors */
+.sk .flow{display:flex;align-items:stretch;flex:1;min-width:0}
+.sk .flow>.b{flex:1}
+.sk .arw{flex:none;width:15px;display:flex;align-items:center;justify-content:center;
+  color:var(--soft);font-size:11px}
+/* a table on the slide: a report, a matrix, a row per requirement */
+.sk .tbl{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff;
+  display:flex;flex-direction:column;min-height:0}
+.sk .tbl .tr{display:flex;gap:6px;align-items:center;padding:3px 7px;
+  border-bottom:1px solid var(--hair);min-width:0}
+.sk .tbl .tr:last-child{border-bottom:none}
+.sk .tbl .tr.head{background:var(--tint);border-bottom-color:var(--line)}
+.sk .tbl .tr.head .cell{font-family:var(--mono);font-size:8px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--soft)}
+.sk .tbl .tr.lit{background:var(--acc-bg)}
+.sk .tbl .cell{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk .tbl .cell.num{flex:none;width:46px;text-align:right;font-family:var(--mono);font-size:8.5px}
+/* bars, where the slide carries a chart */
+.sk .chart{display:flex;align-items:flex-end;gap:3px;flex:1;min-height:22px}
+.sk .chart i{flex:1;background:var(--line);border-radius:1px 1px 0 0;min-height:2px}
+.sk .chart i.on{background:var(--acc-b)}
+/* a screenshot we already have, or one we have to capture */
+.sk .ph{border:1px solid var(--line);border-radius:3px;background:var(--tint);padding:6px 8px;
+  display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.sk .ph.todo{border-style:dashed;background:none}
+.sk .q{border-left:2px solid var(--acc-b);padding-left:7px;color:var(--ink)}
+
+/* deck options: whole storylines, picked before any page is argued */
+.deckopts{margin:34px 0 0}
+.dtabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);
+  padding-top:22px}
+.dtabs .tl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--soft);margin-right:2px}
+.dtabs button{font:inherit;font-size:14.5px;background:#fff;border:1px solid var(--line);
+  border-radius:5px;color:var(--mid);padding:7px 15px;cursor:pointer}
+.dtabs button:hover{color:var(--ink)}
+.dtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);
+  color:#fff;font-weight:600}
+.deck{display:none}
+.deck[data-on]{display:block}
+.dsum{font-size:17px;color:var(--ink);margin:20px 0 0;max-width:74ch}
+.dswitch{display:flex;gap:3px;align-items:center}
+.dswitch a{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soft);text-decoration:none;border:1px solid var(--line);border-radius:3px;
+  padding:2px 6px}
+.dswitch a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* options: same page, two ways, compared in place */
+.opts{margin:0 0 14px}
+.tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tabs .tl{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--soft);margin-right:2px}
+.tabs button{font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);
+  border-radius:4px;color:var(--mid);padding:4px 11px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--acc-bg);border-color:var(--acc-b);
+  color:var(--accent);font-weight:600}
+.tabs .dflt{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--faint)}
+.opt{display:none;margin-top:14px}
+.opt[data-on]{display:block}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;
+  font-family:var(--mono);font-size:11.5px;color:var(--soft)}
+
+@media print{
+  .topbar{display:none}
+  .opt{display:block;margin-top:16px}
+  .opt::before{content:attr(data-label);font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:block;
+    margin-bottom:6px}
+  .page{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <span class="who">__SLUG__</span>
+  <span class="dswitch" aria-label="deck options"></span>
+  <nav class="jump" aria-label="pages"></nav>
+  <span class="tally"></span>
+</div></div>
+
+<div class="wrap">
+
+<h1>__TITLE__</h1>
+<p class="meta"><b>Room</b> who is in it &nbsp;&middot;&nbsp; <b>Session</b> when, and how long
+&nbsp;&middot;&nbsp; <b>Length</b> N pages plus a cover &nbsp;&middot;&nbsp;
+<b>Ask</b> the one thing we want out of it</p>
+
+<section id="ghost" data-sec="ghost">
+  <span class="n">01</span>
+  <h2>Ghost deck</h2>
+  <p class="sub">Titles only, read end to end. If the argument does not survive this read, push
+  back here rather than after eleven pages exist. Click a row to jump to its page.</p>
+
+  <table>
+    <tr><th style="width:150px">Name</th><th>Action title</th></tr>
+    <tr data-slide="00-cover"><td class="nm">00-cover</td>
+      <td class="ti">The cover states the governing thought as a claim.</td></tr>
+    <tr data-slide="01-heard"><td class="nm">01-heard</td>
+      <td class="ti">You told us where the work actually waits.</td></tr>
+    <tr data-slide="02-map"><td class="nm">02-map</td>
+      <td class="ti">Every change runs the same way, whoever wrote it.</td></tr>
+    <tr data-slide="03-proof"><td class="nm">03-proof</td>
+      <td class="ti">This mechanism runs in production today.</td></tr>
+    <tr data-slide="04-evidence"><td class="nm">04-evidence</td>
+      <td class="ti">Every requirement carries the screen that proved it.</td></tr>
+    <tr data-slide="05-guard"><td class="nm">05-guard</td>
+      <td class="ti">A person still owns the decision that matters.</td></tr>
+    <tr data-slide="06-start"><td class="nm">06-start</td>
+      <td class="ti">We would start on one thing you already ship.</td></tr>
+  </table>
+
+  <p>Paste the titles end to end here as one paragraph, in order. This is the read that finds the
+  logic gap, and it takes a minute.</p>
+</section>
+
+<section id="slides" data-sec="slides">
+  <span class="n">02</span>
+  <h2>The slides</h2>
+  <p class="sub">What each page looks like, then what it says. Where a page has a real choice, the
+  options are tabbed on the page itself and the first tab is what gets built.</p>
+  <p class="legend"><b>Copy with an accent bar goes on the slide.</b> &nbsp; Everything else is a
+  note about the page.</p>
+
+  <section class="page" data-slide="00-cover">
+    <div class="top"><span class="nm">00-cover</span>
+      <h3>The cover states the governing thought as a claim.</h3></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">client &times; firm</div></div>
+            <div class="lb">joint lockup</div></div>
+          <div class="bd">
+            <div class="col" style="justify-content:center">
+              <div class="b plain"><div class="t" style="font-size:17px;max-width:26ch">The cover
+                states the governing thought as a claim.</div></div>
+              <div class="lb">Month YYYY</div>
+            </div>
+            <div class="col b ghost ctr mid" style="flex:.8">
+              <div class="lb">full bleed art</div>
+              <div>one subject, flat line work, two thirds empty</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">Client &times; firm</dd>
+        <dt>Headline</dt><dd class="said">The cover states the governing thought as a claim.</dd>
+        <dt>Date</dt><dd class="said">Month YYYY</dd>
+        <dt>Careful</dt><dd>No stat rail. The numbers belong on the pages that argue them.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" data-slide="01-heard">
+    <div class="top"><span class="nm">01-heard</span>
+      <h3>You told us where the work actually waits.</h3></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">what we heard</div>
+            <div class="t">You told us where the work actually waits.</div></div>
+            <div class="lb">01</div></div>
+          <div class="bd">
+            <div class="col">
+              <div class="b"><div class="lb">in your words</div>
+                <div class="q">"The line you heard, quoted."</div></div>
+              <div class="b"><div class="q">"The second line you heard."</div></div>
+              <div class="b"><div class="q">"The third one."</div></div>
+            </div>
+            <div class="col b mid"><div class="lb">what that costs today</div>
+              <div class="kpi">The number that makes it concrete.</div>
+              <div class="chart"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+              <div class="lb">the caption that lands this half</div></div>
+          </div>
+          <div class="ft">One line of takeaway, only where the page ends in something to believe.</div>
+        </div>
+        <p class="skcap">Their words on the left, the cost on the right</p>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">What we heard</dd>
+        <dt>Headline</dt><dd class="said">You told us where the work actually waits.</dd>
+        <dt>Left</dt><dd class="said">The real quotes, written out, so they can be approved and
+          pasted.</dd>
+        <dt>Right</dt><dd class="said">The real copy for the right half.</dd>
+        <dt>Foot</dt><dd class="said">The takeaway line.</dd>
+        <dt>Built from</dt><dd>The slide, capture or diagram this comes from, by name.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" data-slide="02-map">
+    <div class="top"><span class="nm">02-map</span>
+      <h3>Every change runs the same way, whoever wrote it.</h3></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">the map</div>
+            <div class="t">Every change runs the same way, whoever wrote it.</div></div>
+            <div class="lb">02</div></div>
+          <div class="bd">
+            <div class="flow">
+              <div class="b"><div class="lb">01 stage</div><div>One sentence.</div>
+                <div class="chip who">person</div></div>
+              <div class="arw">&rsaquo;</div>
+              <div class="b"><div class="lb">02 stage</div><div>One sentence.</div></div>
+              <div class="arw">&rsaquo;</div>
+              <div class="b"><div class="lb">03 stage</div><div>One sentence.</div></div>
+              <div class="arw">&rsaquo;</div>
+              <div class="b"><div class="lb">04 stage</div><div>One sentence.</div>
+                <div class="chip who">person</div></div>
+            </div>
+          </div>
+          <div class="ft">The credential strip: the scale, and the fact that all of it runs today.</div>
+        </div>
+        <p class="skcap">The spine drawn full size, once, so the small version reads as navigation</p>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">The map</dd>
+        <dt>Headline</dt><dd class="said">Every change runs the same way, whoever wrote it.</dd>
+        <dt>Panels</dt><dd class="said">The four or six stage names, one sentence each.</dd>
+        <dt>Foot</dt><dd class="said">The credential line.</dd>
+        <dt>Markers</dt><dd>Two panels carry a person marker, which sets up page 5 without
+          spending this page on it.</dd>
+        <dt>Say out loud</dt><dd>"We are going to walk this once. Stop me on any stage."</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" data-slide="03-proof">
+    <div class="top"><span class="nm">03-proof</span>
+      <h3>This mechanism runs in production today.</h3>
+      <span class="stage">stage 2</span></div>
+
+    <div class="opts">
+      <div class="tabs" role="tablist" aria-label="options for 03-proof">
+        <span class="tl">option</span>
+        <button role="tab" aria-selected="true">A. Two states on one canvas</button>
+        <button role="tab" aria-selected="false">B. The capture instead</button>
+        <span class="dflt">A builds</span>
+      </div>
+
+      <div class="opt" data-label="A. Two states on one canvas" data-on>
+        <div class="grid">
+          <div>
+            <div class="sk">
+              <div class="hd"><div><div class="k">stage 2 &middot; the mechanism</div>
+                <div class="t">This mechanism runs in production today.</div></div>
+                <div class="lb">03</div></div>
+              <div class="srail"><span class="past">stage one</span><span class="on">stage two</span>
+                <span>stage three</span><span>stage four</span></div>
+              <div class="bd">
+                <div class="col">
+                  <div class="lb">what it really is</div>
+                  <div class="row" style="flex:1">
+                    <div class="chips v"><span class="chip">one</span><span class="chip">two</span>
+                      <span class="chip">three</span><span class="chip">four</span></div>
+                    <div class="b ctr mid"><div class="kpi">the thing</div>
+                      <div class="lb">what it is</div></div>
+                  </div>
+                  <div class="lb">the caption that lands the left half</div>
+                </div>
+                <div class="rule"></div>
+                <div class="col">
+                  <div class="lb">what it looks like once we own it</div>
+                  <div class="row" style="flex:1">
+                    <div class="b ctr mid"><div class="kpi">the thing</div>
+                      <div class="lb">what it is</div></div>
+                    <div class="chips v"><span class="chip on">live</span>
+                      <span class="chip on">live</span><span class="chip ghost">off</span>
+                      <span class="chip ghost">off</span></div>
+                  </div>
+                  <div class="lb">the caption that lands the right half</div>
+                </div>
+              </div>
+              <div class="ft">The cadence, in one line.</div>
+            </div>
+            <p class="skcap">Two states on one canvas, the dense half first</p>
+          </div>
+          <dl class="copy">
+            <dt>Kicker</dt><dd class="said">Stage 2 &middot; The mechanism</dd>
+            <dt>Headline</dt><dd class="said">This mechanism runs in production today.</dd>
+            <dt>Left</dt><dd class="said">The real copy for the dense half.</dd>
+            <dt>Right</dt><dd class="said">The real copy for the half we own.</dd>
+            <dt>Foot</dt><dd class="said">The cadence line.</dd>
+            <dt>Built from</dt><dd>The slide it comes from, and what is new art.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="opt" data-label="B. The capture instead">
+        <div class="grid">
+          <div>
+            <div class="sk">
+              <div class="hd"><div><div class="k">stage 2 &middot; the mechanism</div>
+                <div class="t">This mechanism runs in production today.</div></div>
+                <div class="lb">03</div></div>
+              <div class="bd">
+                <div class="col g2 ph">
+                  <div class="lb">capture &middot; filename.png</div>
+                  <div class="bar" style="width:100%"></div>
+                  <div class="bar" style="width:92%"></div>
+                  <div class="bar" style="width:96%"></div>
+                  <div class="bar" style="width:88%"></div>
+                  <div class="lb">the real screen, with the anchors called out on it</div>
+                </div>
+                <div class="col b mid"><div class="lb">what the room is looking at</div>
+                  <div>Three lines at most. The capture carries the point.</div></div>
+              </div>
+            </div>
+            <p class="skcap">The running product instead of a drawing</p>
+          </div>
+          <dl class="copy">
+            <dt>Changes</dt><dd>What is different about this version, in one or two lines.</dd>
+            <dt>Careful</dt><dd>The trade this option makes, and what it costs to build.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" data-slide="04-evidence">
+    <div class="top"><span class="nm">04-evidence</span>
+      <h3>Every requirement carries the screen that proved it.</h3>
+      <span class="stage">stage 4</span></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">the evidence</div>
+            <div class="t">Every requirement carries the screen that proved it.</div></div>
+            <div class="lb">04</div></div>
+          <div class="bd">
+            <div class="col g2">
+              <div class="tbl">
+                <div class="tr head"><div class="cell">requirement</div>
+                  <div class="cell num">time</div><div class="cell num">state</div></div>
+                <div class="tr"><div class="cell">The first one, in their words.</div>
+                  <div class="cell num">0.8s</div><div class="cell num">pass</div></div>
+                <div class="tr"><div class="cell">The second one.</div>
+                  <div class="cell num">1.2s</div><div class="cell num">pass</div></div>
+                <div class="tr lit"><div class="cell">The one that failed.</div>
+                  <div class="cell num">2.4s</div><div class="cell num">fail</div></div>
+                <div class="tr"><div class="cell">The fourth one.</div>
+                  <div class="cell num">0.6s</div><div class="cell num">pass</div></div>
+              </div>
+              <div class="lb">one row per requirement, and the screen that proved it</div>
+            </div>
+            <div class="col">
+              <div class="b fill"><div class="lb">the failing row, in plain language</div>
+                <div>What a person does with it in about twenty seconds.</div></div>
+              <div class="b"><div class="lb">the check behind the check</div>
+                <div>One sentence on why a green run means anything.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">The evidence</dd>
+        <dt>Headline</dt><dd class="said">Every requirement carries the screen that proved it.</dd>
+        <dt>Left</dt><dd class="said">The real copy for the report.</dd>
+        <dt>Right</dt><dd class="said">The real copy for the two panels.</dd>
+        <dt>Built from</dt><dd>Where the report drawing comes from.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" data-slide="05-guard">
+    <div class="top"><span class="nm">05-guard</span>
+      <h3>A person still owns the decision that matters.</h3></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">who decides</div>
+            <div class="t">A person still owns the decision that matters.</div></div>
+            <div class="lb">05</div></div>
+          <div class="bd">
+            <div class="tiles n4">
+              <div class="b"><div class="lb">stage 1</div><div><b>The decision.</b></div>
+                <div>When it happens.</div></div>
+              <div class="b"><div class="lb">stage 2</div><div><b>The decision.</b></div>
+                <div>When it happens.</div></div>
+              <div class="b"><div class="lb">stage 3</div><div><b>The decision.</b></div>
+                <div>When it happens.</div></div>
+              <div class="b"><div class="lb">stage 4</div><div><b>The decision.</b></div>
+                <div>When it happens.</div></div>
+            </div>
+          </div>
+          <div class="ft">The line that says what the room keeps hold of.</div>
+        </div>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">Who decides</dd>
+        <dt>Headline</dt><dd class="said">A person still owns the decision that matters.</dd>
+        <dt>Body</dt><dd class="said">The named decisions, one line each, and who holds them.</dd>
+        <dt>Careful</dt><dd>First candidate to cut if the deck runs long.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" data-slide="06-start">
+    <div class="top"><span class="nm">06-start</span>
+      <h3>We would start on one thing you already ship.</h3></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">where we would start</div>
+            <div class="t">We would start on one thing you already ship.</div></div>
+            <div class="lb">06</div></div>
+          <div class="bd">
+            <div class="col g2">
+              <div class="lb">candidates, and no view on which</div>
+              <div class="row" style="flex:1">
+                <div class="b"><div class="lb">01</div><div>The first candidate.</div></div>
+                <div class="b"><div class="lb">02</div><div>The second candidate.</div></div>
+                <div class="b"><div class="lb">03</div><div>The third candidate.</div></div>
+              </div>
+              <div class="b"><div class="lb">week one</div><div>What the first week measures.</div></div>
+            </div>
+            <div class="col b fill mid"><div class="lb">the question we leave you with</div>
+              <div class="kpi">The closing question?</div></div>
+          </div>
+        </div>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">Where we would start</dd>
+        <dt>Headline</dt><dd class="said">We would start on one thing you already ship.</dd>
+        <dt>Body</dt><dd class="said">The ask, as something a person in the room can say yes to.</dd>
+        <dt>Close</dt><dd class="said">The closing question?</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="note">
+    <p><b>Candidates.</b> Pages below are not in the ghost deck. They are drawn so they can be
+    compared against the deck as it stands, and each one says what it costs to add.</p>
+  </div>
+
+  <section class="page" data-slide="07-learned" data-candidate>
+    <div class="top"><span class="nm">07-learned</span>
+      <h3>Our first pass got something badly wrong.</h3>
+      <span class="stage">candidate, would sit at 02</span></div>
+    <div class="grid">
+      <div>
+        <div class="sk">
+          <div class="hd"><div><div class="k">what we got wrong first</div>
+            <div class="t">Our first pass got something badly wrong.</div></div>
+            <div class="lb">02</div></div>
+          <div class="bd">
+            <div class="col">
+              <div class="row"><div class="b"><div class="lb">what happened</div>
+                <div>The failure, in our words.</div></div>
+                <div class="b fill"><div class="lb">the fix, and the page it lands on</div>
+                  <div>What we do now.</div></div></div>
+              <div class="row"><div class="b"><div>The second failure.</div></div>
+                <div class="b fill"><div>What we do now.</div></div></div>
+              <div class="row"><div class="b"><div>The third failure.</div></div>
+                <div class="b fill"><div>What we do now.</div></div></div>
+            </div>
+          </div>
+          <div class="ft">Every one of them is a page in the rest of this deck.</div>
+        </div>
+        <p class="skcap">Failure modes on the left, the fix and its page on the right</p>
+      </div>
+      <dl class="copy">
+        <dt>Kicker</dt><dd class="said">What we got wrong first</dd>
+        <dt>Headline</dt><dd class="said">Our first pass got something badly wrong.</dd>
+        <dt>Rows</dt><dd class="said">The real copy for each failure and each fix.</dd>
+        <dt>Why add it</dt><dd>What this page does that no page in the ghost deck does.</dd>
+        <dt>Cost</dt><dd>What it does to the length and the numbering.</dd>
+        <dt>Careful</dt><dd>Never point it at them. It is our first pass, in our words.</dd>
+      </dl>
+    </div>
+  </section>
+</section>
+
+<section id="appendix" data-sec="appendix">
+  <span class="n">03</span>
+  <h2>Appendix</h2>
+  <table>
+    <tr><th style="width:170px">Page</th><th>What it is</th></tr>
+    <tr><td><b>90-div-appendix</b></td><td>Divider. Says Appendix and nothing else.</td></tr>
+    <tr><td><b>91-name</b></td><td>What it is, and the question that makes somebody pull it up.</td></tr>
+  </table>
+  <div class="note">
+    <p><b>Family</b> <code>the family id</code>. <b>Ask</b> the ask. <b>Printed questions</b> on the
+    pages that carry one. Anything else about the contract that changes.</p>
+  </div>
+</section>
+
+<footer>Storyboard for __SLUG__ &middot; __DATE__ &middot; nothing on disk yet</footer>
+</div>
+
+<script>
+// Deck options. Each one is a whole storyline with its own ghost deck, so
+// switching rebuilds the rail and lands on the titles rather than mid page.
+var DECKS = [].slice.call(document.querySelectorAll('.deck'));
+DECKS.forEach(function(d, i){
+  var label = d.getAttribute('data-label') || String(i + 1);
+  d.setAttribute('data-key', label.split('.')[0].trim().toLowerCase());
+});
+
+// The rail across the top and the ghost deck rows are both built from the page
+// blocks of the storyline on screen, so neither can drift out of step with it.
+var LINKS = {}, PAGES = [];
+
+function buildRail(){
+  var scope = document.querySelector('.deck[data-on]') || document.body;
+  var key = scope.getAttribute && scope.getAttribute('data-key') || '';
+  var nav = document.querySelector('.jump');
+  if (!nav) return;
+  nav.textContent = '';
+  LINKS = {};
+  PAGES = [].slice.call(scope.querySelectorAll('section.page[data-slide]'));
+
+  function add(href, text, cls, title){
+    var a = document.createElement('a');
+    a.href = href; a.textContent = text; a.title = title || '';
+    if (cls) a.className = cls;
+    nav.appendChild(a);
+    return a;
+  }
+  function sect(which, fallbackId){
+    var el = scope.querySelector('[data-sec="' + which + '"]') || document.getElementById(fallbackId);
+    if (el && !el.id) el.id = (key ? key + '-' : '') + which;
+    return el;
+  }
+  function bar(){
+    var d = document.createElement('span'); d.className = 'div'; nav.appendChild(d);
+  }
+
+  var ghost = sect('ghost', 'ghost');
+  if (ghost) add('#' + ghost.id, 'titles', '', 'the ghost deck');
+  bar();
+
+  var withOptions = 0;
+  PAGES.forEach(function(p){
+    var slug = p.getAttribute('data-slide');
+    if (!p.id) p.id = 'p-' + (key ? key + '-' : '') + slug;
+    var opts = p.querySelector('.opts');
+    if (opts) withOptions++;
+    var cand = p.hasAttribute('data-candidate');
+    var h = p.querySelector('h3');
+    var a = add('#' + p.id, slug.split('-')[0], cand ? 'cand' : '',
+                (cand ? 'candidate: ' : '') + (h ? h.textContent.trim() : slug));
+    if (opts) a.appendChild(document.createElement('i')).textContent = '\u2022';
+    LINKS[p.id] = a;
+  });
+
+  var apx = sect('appendix', 'appendix');
+  if (apx) { bar(); add('#' + apx.id, 'apx', '', 'the appendix pages'); }
+
+  // The count the deck is held to: main line only, so a cover, a divider and a
+  // candidate are all counted somewhere else.
+  var chrome = /^(00-)?(cover|div)/;
+  var main = PAGES.filter(function(p){
+    return !p.hasAttribute('data-candidate') && !chrome.test(p.getAttribute('data-slide'));
+  });
+  var cands = PAGES.filter(function(p){ return p.hasAttribute('data-candidate'); }).length;
+  var tally = document.querySelector('.tally');
+  if (tally) {
+    tally.textContent = main.length + ' main line'
+      + (cands ? ', ' + cands + ' candidate' + (cands > 1 ? 's' : '') : '')
+      + ', ' + withOptions + ' with options';
+  }
+
+  // Clicking a ghost deck row goes to that page, inside this storyline.
+  [].slice.call(scope.querySelectorAll('tr[data-slide]')).forEach(function(tr){
+    var target = document.getElementById('p-' + (key ? key + '-' : '') + tr.getAttribute('data-slide'));
+    if (!target || tr.classList.contains('lk')) return;
+    tr.classList.add('lk');
+    tr.addEventListener('click', function(){ location.hash = target.id; });
+  });
+  spy();
+}
+
+// Light up the page you are reading: the last one whose top has gone past the
+// rail. Anything that asks "which page is most visible" lights the page above
+// when a tall one is halfway up the screen.
+var queued = false;
+function spy(){
+  queued = false;
+  var current = null;
+  PAGES.forEach(function(p){
+    if (p.getBoundingClientRect().top <= 120) current = p;
+  });
+  Object.keys(LINKS).forEach(function(id){
+    LINKS[id].classList.toggle('on', !!current && current.id === id);
+  });
+}
+window.addEventListener('scroll', function(){
+  if (!queued) { queued = true; requestAnimationFrame(spy); }
+}, {passive: true});
+
+function showDeck(i, jump){
+  var tabs = [].slice.call(document.querySelectorAll('.dtabs button'));
+  var rail = document.querySelector('.dswitch');
+  tabs.forEach(function(t, j){ t.setAttribute('aria-selected', i === j); });
+  DECKS.forEach(function(d, j){
+    i === j ? d.setAttribute('data-on', '') : d.removeAttribute('data-on');
+  });
+  if (rail) [].slice.call(rail.children).forEach(function(a, j){ a.classList.toggle('on', i === j); });
+  buildRail();
+  if (jump) DECKS[i].scrollIntoView();
+}
+
+(function(){
+  [].slice.call(document.querySelectorAll('.dtabs button')).forEach(function(t, i){
+    t.addEventListener('click', function(){ showDeck(i, true); });
+  });
+  // The same switch in the rail, so a storyline can be swapped from anywhere.
+  var rail = document.querySelector('.dswitch');
+  if (rail) {
+    DECKS.forEach(function(d, i){
+      var a = document.createElement('a');
+      a.href = '#';
+      a.textContent = d.getAttribute('data-key') || String(i + 1);
+      a.title = d.getAttribute('data-label') || '';
+      if (d.hasAttribute('data-on')) a.className = 'on';
+      a.addEventListener('click', function(e){ e.preventDefault(); showDeck(i, true); });
+      rail.appendChild(a);
+    });
+  }
+  buildRail();
+})();
+
+// Tabs on one page: two versions of the same slide, first one is what builds.
+document.querySelectorAll('.opts').forEach(function(box){
+  var tabs = [].slice.call(box.querySelectorAll('.tabs button'));
+  var opts = [].slice.call(box.querySelectorAll('.opt'));
+  function show(i){
+    tabs.forEach(function(t, j){ t.setAttribute('aria-selected', i === j); });
+    opts.forEach(function(o, j){ i === j ? o.setAttribute('data-on','') : o.removeAttribute('data-on'); });
+    tabs[i].focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ show(i); });
+    tab.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') show((i + 1) % tabs.length);
+      if (e.key === 'ArrowLeft') show((i - 1 + tabs.length) % tabs.length);
+    });
+  });
+});
+</script>
+</body>
+</html>

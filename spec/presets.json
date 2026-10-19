@@ -1,0 +1,507 @@
+{
+ "version": "1.0",
+ "house": {
+  "recommended-house": {
+   "name": "Recommended hybrid house style",
+   "description": "Minto answer-first logic + McKinsey evidence discipline + BCG editorial clarity + Bain practical voice + Oliver Wyman impact proof + Big Four proposal rigor + Duarte mode separation.",
+   "title_rules": [
+    "Full-sentence claim",
+    "Prefer subject + verb + consequence",
+    "Use numbers when decision-relevant",
+    "No topic-only titles except section dividers"
+   ],
+   "tone": [
+    "Confident but calibrated",
+    "Client-centered",
+    "Plain language",
+    "Specific about decisions, value, risk, owners, and timing"
+   ],
+   "visual_rules": [
+    "One visual argument per slide",
+    "Synthesis strip only when it adds a second-order implication",
+    "Source line for external evidence",
+    "Append detail rather than shrinking below readable type"
+   ],
+   "density": {
+    "live": "Low-to-medium",
+    "read_ahead": "Medium-to-high",
+    "proposal": "High but navigable"
+   }
+  },
+  "analytical-restrained": {
+   "name": "Analytical / restrained",
+   "description": "Best for strategy, diagnostic, investment, and board materials.",
+   "title_rules": [
+    "Assertion title",
+    "Evidence-forward",
+    "Low adjective count"
+   ],
+   "tone": [
+    "Neutral",
+    "Precise",
+    "Source-conscious"
+   ],
+   "visual_rules": [
+    "Charts and frameworks dominate",
+    "Minimal decoration",
+    "Dense appendix"
+   ]
+  },
+  "editorial-bold": {
+   "name": "Editorial / bold",
+   "description": "Best for executive perspectives, thought leadership, and transformation vision.",
+   "title_rules": [
+    "Memorable thesis",
+    "Category label + assertion",
+    "Strong chapter naming"
+   ],
+   "tone": [
+    "Provocative",
+    "Future-oriented",
+    "Concise"
+   ],
+   "visual_rules": [
+    "Large typography",
+    "Chapter openers",
+    "Framework-led pages"
+   ]
+  },
+  "operator-urgent": {
+   "name": "Operator / urgent",
+   "description": "Best for value creation, turnaround, and performance improvement.",
+   "title_rules": [
+    "Quantified value",
+    "Action verb",
+    "Timing and owner where relevant"
+   ],
+   "tone": [
+    "Direct",
+    "Accountable",
+    "Practical"
+   ],
+   "visual_rules": [
+    "Value bridges",
+    "Few levers",
+    "Milestone and owner visibility"
+   ]
+  },
+  "proposal-compliant": {
+   "name": "Proposal / compliant",
+   "description": "Best for scored RFP and procurement responses.",
+   "title_rules": [
+    "Mirror requirement language",
+    "State how and what output",
+    "Expose traceability"
+   ],
+   "tone": [
+    "Literal",
+    "Complete",
+    "Low ambiguity"
+   ],
+   "visual_rules": [
+    "Numbered sections",
+    "Compliance mapping",
+    "Readable tables",
+    "Forms and appendices"
+   ]
+  },
+  "commercial-conversational": {
+   "name": "Commercial / conversational",
+   "description": "Best for new-opportunity pitches and capability conversations.",
+   "title_rules": [
+    "Lead with client issue",
+    "Use a point of view",
+    "End with a specific next step"
+   ],
+   "tone": [
+    "Empathetic",
+    "Confident",
+    "Low jargon"
+   ],
+   "visual_rules": [
+    "Client-context pages",
+    "Simple approach",
+    "Proof modules",
+    "Discussion prompts"
+   ]
+  }
+ },
+ "firm_inspired": {
+  "mckinsey-company": {
+   "name": "McKinsey & Company",
+   "group": "Strategy leaders",
+   "confidence": "High for public thought leadership; medium for client work",
+   "voice": "Analytical, restrained, authoritative, and generally impersonal. The prose prefers claims that can be defended by a chart, method, or source note.",
+   "title_style": "Full-sentence assertions that state the result or implication. Continuation titles are used when one claim spans multiple pages. Titles often include a consequence: what changed, for whom, or why it matters.",
+   "opening_pattern": "A minimal cover, a short introduction or governing thesis, then rapid movement into evidence. Public executive summaries often explain the prioritization method before presenting implications.",
+   "structure": "Question or thesis -> fact base -> classification/prioritization -> implications -> executive questions or action agenda. Formal proposals add executive summary, workplan, deliverables, team, qualifications, and governance.",
+   "evidence": "Charts, matrices, quantified comparisons, explicit source lines, definitions, and methodological caveats. The page title and visual are tightly linked.",
+   "visual_grammar": "High information density but disciplined alignment; limited decoration; neutral backgrounds; charts and frameworks carry the argument.",
+   "borrow": "Action titles, source discipline, prioritization logic, and the rule that the body must prove the title.",
+   "avoid": "Imitating dense pages without the fact base or editorial control; generic charts with McKinsey-like styling but no conclusion.",
+   "source_ids": [
+    "S06",
+    "S07",
+    "S08",
+    "S09"
+   ]
+  },
+  "boston-consulting-group": {
+   "name": "Boston Consulting Group",
+   "group": "Strategy leaders",
+   "confidence": "High for public executive perspectives; medium for client work",
+   "voice": "Bold, editorial, contemporary, and hypothesis-led. BCG is more willing than many peers to name a future state or category and organize the narrative around it.",
+   "title_style": "A short category label often sits above or beside an assertion. Titles are declarative and can be provocative, but the page typically resolves the statement with a framework, metric, or implication.",
+   "opening_pattern": "Branded cover -> provocative future-state thesis -> why now / value at stake -> framework for understanding the change.",
+   "structure": "Future state or strategic challenge -> forces and value -> framework -> choices -> operating implications -> actions. Public decks often end with an executive agenda.",
+   "evidence": "Matrices, maturity paths, scenario comparisons, quantified value, operating-model diagrams, and short examples.",
+   "visual_grammar": "More expressive than classic MBB stereotypes: strong typography, large numbers, bold chapter pages, colored matrices, and concise synthesis bands.",
+   "borrow": "Editorial clarity, category-plus-assertion title system, future-state framing, and concise synthesis at the bottom of a slide.",
+   "avoid": "Inventing branded frameworks before the problem is understood, or using bold claims without credible evidence.",
+   "source_ids": [
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+   ]
+  },
+  "bain-company": {
+   "name": "Bain & Company",
+   "group": "Strategy leaders",
+   "confidence": "High for public reports; medium for client work",
+   "voice": "Direct, practical, CEO-centric, and outcome-focused. Bain writing frequently sounds like an experienced operator advising a management team rather than an academic observer.",
+   "title_style": "Provocative chapter titles and plain-language assertions. Memorable phrasing is used to create momentum, then followed by practical explanation.",
+   "opening_pattern": "A business tension or uncomfortable truth -> why conventional responses fail -> a practical agenda for leaders.",
+   "structure": "Problem / opportunity -> management implication -> a small set of moves -> examples -> action agenda. Longer reports use article-like chapters that can stand alone.",
+   "evidence": "Executive surveys, benchmarks, experience-based observations, and case examples, usually translated quickly into what leaders should do.",
+   "visual_grammar": "Readable, magazine-like report pages, strong chapter openers, relatively generous whitespace, and fewer over-engineered frameworks.",
+   "borrow": "Plain-language executive voice, practical moves, memorable chapter naming, and constant translation from insight to management action.",
+   "avoid": "Turning every title into a slogan; practical voice still needs specificity and proof.",
+   "source_ids": [
+    "S14",
+    "S15"
+   ]
+  },
+  "strategy": {
+   "name": "Strategy&",
+   "group": "Strategy / Big Four",
+   "confidence": "High for public research; medium for client work",
+   "voice": "Choice-led, conceptually rigorous, and willing to challenge management orthodoxy. The tone combines strategy theory with empirical diagnostics.",
+   "title_style": "Questions, myths versus facts, and strong assertions about coherence, advantage, and capabilities.",
+   "opening_pattern": "Provocative strategic question -> empirical answer -> definition of the core concept -> implications.",
+   "structure": "State of the problem -> evidence -> why leaders get it wrong -> archetypes or framework -> what good looks like -> action.",
+   "evidence": "Survey results, archetypes, definitions, performance comparisons, and explicit links between choices, capabilities, and outcomes.",
+   "visual_grammar": "Editorial report layout with strong section markers, large statistics, explanatory sidebars, and conceptual frameworks.",
+   "borrow": "Archetype logic, choice-capability linkage, myth/fact pages, and precise definitions of strategic terms.",
+   "avoid": "Using abstract strategy language without translating it into choices, resource allocation, and operating implications.",
+   "source_ids": [
+    "S16",
+    "S17"
+   ]
+  },
+  "pwc": {
+   "name": "PwC",
+   "group": "Big Four / multidisciplinary",
+   "confidence": "High for proposal and board guidance",
+   "voice": "Professional, risk-aware, comprehensive, and stakeholder-conscious. The writing often balances a clear headline with qualifications, controls, and governance.",
+   "title_style": "Executive questions and practical statements in advisory content; literal requirement-led headings in proposals.",
+   "opening_pattern": "For boards: explicit purpose and ask. For proposals: submission metadata, compliance, executive summary, and understanding of the requirement.",
+   "structure": "Objective -> implications -> decision or response -> governance / risk -> next steps. Formal proposals are highly numbered and traceable.",
+   "evidence": "Surveys, governance guidance, credentials, required forms, workplans, assumptions, and risk/control detail.",
+   "visual_grammar": "Clean and corporate; report layouts often use strong brand accents; proposal layouts privilege navigation and completeness over visual drama.",
+   "borrow": "Explicit board asks, one- or two-page executive summaries, compliance traceability, appendix dashboards, and risk/control completeness.",
+   "avoid": "Allowing completeness to produce a long front section before the answer; detail belongs behind a sharp executive summary.",
+   "source_ids": [
+    "S04",
+    "S05",
+    "S18"
+   ]
+  },
+  "ey-parthenon": {
+   "name": "EY-Parthenon",
+   "group": "Strategy / Big Four",
+   "confidence": "High for public capability narrative",
+   "voice": "Strategic but execution-aware, with frequent emphasis on value creation, stage gates, and the risks of failing to translate ambition into operating discipline.",
+   "title_style": "Clear assertions and process-stage titles; statistics are often used early to establish the cost of inaction.",
+   "opening_pattern": "Failure rate or value at stake -> why conventional approaches fail -> full-cycle model -> proof.",
+   "structure": "Why now -> failure modes -> integrated approach -> phase or stage-gate model -> cases -> team -> call to action.",
+   "evidence": "Failure statistics, process models, stage gates, case proof, credentials, and explicit roles across a lifecycle.",
+   "visual_grammar": "Modern corporate design, strong use of yellow accents, diagrams, numbered phases, and clean capability pages.",
+   "borrow": "Problem-failure-proof sequence, full-cycle offer model, stage gates, and a direct but professional call to action.",
+   "avoid": "Letting the lifecycle diagram become the story; the buyer still needs a specific outcome and next step.",
+   "source_ids": [
+    "S19",
+    "S20"
+   ]
+  },
+  "deloitte-monitor-deloitte": {
+   "name": "Deloitte / Monitor Deloitte",
+   "group": "Big Four / multidisciplinary",
+   "confidence": "High for proposal; medium-high for method pages",
+   "voice": "Methodical, modular, and implementation-conscious. The writing often connects strategic analysis to governance, technology, risk, and operating change.",
+   "title_style": "Process and outcome statements, with more literal titles in formal responses. Framework labels are common.",
+   "opening_pattern": "Business challenge -> analytical lens -> integrated approach -> implementation and value.",
+   "structure": "Diagnose -> design -> implement -> sustain, often decomposed into workstreams, governance, and enablers.",
+   "evidence": "Portfolio analysis, maturity models, workplans, governance, roles, risk controls, implementation detail, and credentials.",
+   "visual_grammar": "Structured modules, capability diagrams, maturity curves, and detailed tables. Proposal pages favor formal navigation.",
+   "borrow": "End-to-end workstream design, implementation realism, governance, and explicit enablers.",
+   "avoid": "A generic four-phase method that could describe any project; every phase must map to client-specific decisions and outputs.",
+   "source_ids": [
+    "S21",
+    "S22"
+   ]
+  },
+  "kpmg": {
+   "name": "KPMG",
+   "group": "Big Four / multidisciplinary",
+   "confidence": "High for proposal and short capability samples",
+   "voice": "Structured, executive-question-led, and pragmatic. KPMG materials frequently frame issues as a set of board or management questions and then organize capabilities around answers.",
+   "title_style": "Question-led titles and modular labels; concise benefit statements in capability sheets; literal headings in proposals.",
+   "opening_pattern": "Executive question / business trigger -> where-to-play and how-to-win choices -> capability or response modules.",
+   "structure": "Questions -> diagnostic lens -> capability modules -> implementation / value -> engagement.",
+   "evidence": "Board questions, cases, methods, personnel, contractual detail, controls, and deliverables.",
+   "visual_grammar": "Bold brand color, modular blocks, concise slipsheets, and formal proposal tables.",
+   "borrow": "Executive question framing, compact capability one-pagers, and modular response architecture.",
+   "avoid": "Stacking modules without a governing point or a clear buyer journey.",
+   "source_ids": [
+    "S23",
+    "S24",
+    "S25"
+   ]
+  },
+  "accenture": {
+   "name": "Accenture",
+   "group": "Technology and transformation",
+   "confidence": "High for public future-vision reports",
+   "voice": "Future-oriented, thematic, optimistic but urgent, and strongly focused on the interaction of technology, people, and business models.",
+   "title_style": "Memorable trend names, high-level theses, and implication statements. Chapters are branded and designed to travel externally.",
+   "opening_pattern": "Annual theme -> macro shift -> named trends -> what leaders must do next.",
+   "structure": "Theme -> trend modules -> examples -> human and operating implications -> leader agenda.",
+   "evidence": "Surveys, technology examples, executive quotations, named trends, and industry cases.",
+   "visual_grammar": "Bold editorial design, photography / illustration, large typography, themed chapter systems, and highly polished publication pages.",
+   "borrow": "Memorable theme systems, technology-plus-human framing, and modular trend narratives.",
+   "avoid": "Over-branding a weak thesis or letting a trend name replace a precise management implication.",
+   "source_ids": [
+    "S26",
+    "S27"
+   ]
+  },
+  "oliver-wyman": {
+   "name": "Oliver Wyman",
+   "group": "Strategy / specialist",
+   "confidence": "High for public case decks",
+   "voice": "Direct, commercially relevant, and impact-led. Public cases are less about elegant theory and more about showing what changed for a client.",
+   "title_style": "A quantified outcome or concrete result appears as the slide headline; a small label names the case type.",
+   "opening_pattern": "Outcome banner -> client situation -> approach -> key impacts.",
+   "structure": "A repeatable three-column grammar makes each case easy to scan and compare across a credentials library.",
+   "evidence": "Client context, named work products, quantified impact, roadmaps, models, and executive alignment outcomes.",
+   "visual_grammar": "Dense but modular; recurring column structure; strong use of outcome headlines; little decorative content.",
+   "borrow": "Situation-approach-impact pattern, quantified title, and reusable case metadata.",
+   "avoid": "Anonymous cases with inflated outcomes or no timeframe, baseline, or explanation of causality.",
+   "source_ids": [
+    "S28",
+    "S29",
+    "S30"
+   ]
+  },
+  "kearney": {
+   "name": "Kearney",
+   "group": "Strategy / operations",
+   "confidence": "High for public reports",
+   "voice": "Analytical, pragmatic, and globally oriented. It tends to move from a fact base to implications without excessive conceptual ornament.",
+   "title_style": "Clear trend or finding titles, with methodology and context used to build trust.",
+   "opening_pattern": "Study purpose and method -> major finding -> ranked or thematic modules -> implications.",
+   "structure": "Method -> findings -> context -> executive implications -> practical response.",
+   "evidence": "Proprietary surveys, indices, external macro data, rankings, and concise examples.",
+   "visual_grammar": "Professional research-report design, maps and rankings, clear charts, and compact summary pages.",
+   "borrow": "Transparent methodology, pragmatic implication writing, and fact-to-action compression.",
+   "avoid": "Ending at trend description; connect every trend to the client's choice or operating consequence.",
+   "source_ids": [
+    "S31",
+    "S32"
+   ]
+  },
+  "roland-berger": {
+   "name": "Roland Berger",
+   "group": "Strategy / international",
+   "confidence": "High for public trend decks",
+   "voice": "Research-dense, systematic, and externally sourced. The writing prioritizes coverage and standardized comparability across many trends.",
+   "title_style": "Numbered trend and subtrend labels paired with factual assertions or concise implications.",
+   "opening_pattern": "Trend architecture / tree -> chapter navigation -> repeated fact and implication modules.",
+   "structure": "Macro trend -> subtrend -> facts -> examples -> implications, repeated in a highly standardized chapter system.",
+   "evidence": "Many external sources, longitudinal data, global comparisons, forecasts, and reference notes.",
+   "visual_grammar": "Very consistent branded templates, trend trees, dense fact pages, repeated navigation, and long modular decks.",
+   "borrow": "Modular research system, persistent navigation, and repeatable evidence-page templates.",
+   "avoid": "Importing 70-page density into a decision meeting; the compendium is a library, not a default client deck.",
+   "source_ids": [
+    "S33",
+    "S34"
+   ]
+  },
+  "l-e-k-consulting": {
+   "name": "L.E.K. Consulting",
+   "group": "Strategy / commercial diligence",
+   "confidence": "Medium-high; fewer fully exposed slide decks",
+   "voice": "Evidence-first, commercially sharp, and comfortable with market, portfolio, and investment language.",
+   "title_style": "Strategic consequences and decision implications rather than broad trend labels.",
+   "opening_pattern": "Market pressure -> implications for growth or portfolio choices -> focused analysis -> decisive action.",
+   "structure": "Market signal -> value pool or competitive position -> strategic choices -> commercial / operating implications.",
+   "evidence": "Market data, segment economics, portfolio logic, scientific or sector detail, and transaction-aware risk.",
+   "visual_grammar": "Public reports are editorial and analytical; exact internal slide conventions cannot be inferred confidently from the available corpus.",
+   "borrow": "Evidence before opinion, value-pool logic, and calibrated investment language.",
+   "avoid": "Pretending a public booklet reveals a complete internal house style; use the inference only as a tone preset.",
+   "source_ids": [
+    "S35",
+    "S36"
+   ]
+  },
+  "simon-kucher": {
+   "name": "Simon-Kucher",
+   "group": "Commercial specialist",
+   "confidence": "High for public research decks",
+   "voice": "Commercial, metric-led, direct, and oriented to revenue, pricing power, willingness to pay, and growth levers.",
+   "title_style": "Action titles with a numeric hook; side panels frequently state the takeaway or implication.",
+   "opening_pattern": "Commercial performance gap -> survey evidence -> why the gap matters -> practical pricing or growth agenda.",
+   "structure": "Benchmark -> performance gap -> drivers -> actions -> commercial payoff -> call to engage.",
+   "evidence": "Survey metrics, pricing KPIs, maturity comparisons, value leakage, and commercial cases.",
+   "visual_grammar": "Strong branded color, large statistics, side takeaways, concise charts, and explicit CTA pages.",
+   "borrow": "Metric-led titles, right-hand takeaway panels, commercial urgency, and clear CTA.",
+   "avoid": "Making every problem a pricing problem; the generator must route by decision, not by a preferred capability.",
+   "source_ids": [
+    "S37",
+    "S38"
+   ]
+  },
+  "alixpartners": {
+   "name": "AlixPartners",
+   "group": "Turnaround / value creation",
+   "confidence": "High for short public executive brief",
+   "voice": "Urgent, quantified, practical, and operator-like. The argument starts with value and quickly narrows to levers and execution lessons.",
+   "title_style": "Large quantified claim or value-at-stake statement, followed by a small set of practical levers.",
+   "opening_pattern": "Value captured or at stake -> what separates winners -> levers -> execution guidance.",
+   "structure": "Baseline / opportunity -> levers -> implementation lessons -> payoff.",
+   "evidence": "Aggregated client impact, operational benchmarks, value bridges, and practical examples.",
+   "visual_grammar": "Compact executive pages, large numbers, clear levers, and high signal-to-noise ratio.",
+   "borrow": "Quantified value first, few-lever architecture, and operator language.",
+   "avoid": "Claiming causality or value without explaining the baseline, scope, and confidence.",
+   "source_ids": [
+    "S39"
+   ]
+  },
+  "alvarez-marsal": {
+   "name": "Alvarez & Marsal",
+   "group": "Turnaround / value creation",
+   "confidence": "High for public action briefs; medium for broader style",
+   "voice": "Decisive, action-numbered, accountable, and focused on what leaders must do under pressure.",
+   "title_style": "Named moves, practical imperatives, and strong contrasts between winners and underperformers.",
+   "opening_pattern": "High-stakes context -> consequences of poor execution -> numbered moves.",
+   "structure": "Problem -> moves -> operating detail -> risks -> owner / cadence.",
+   "evidence": "Operational cases, failure modes, concrete interventions, and accountability mechanisms.",
+   "visual_grammar": "Executive action briefs with clear numbering, limited conceptual abstraction, and direct prose.",
+   "borrow": "Action-numbered narrative, accountability, and sharp distinction between advice and execution.",
+   "avoid": "A macho tone without nuance; urgency should not erase uncertainty, stakeholder impact, or risk.",
+   "source_ids": [
+    "S40",
+    "S41"
+   ]
+  },
+  "arthur-d-little": {
+   "name": "Arthur D. Little",
+   "group": "Innovation / strategy",
+   "confidence": "High for public long-form publication",
+   "voice": "Exploratory, innovation-led, and willing to develop a long-form argument with examples and implications.",
+   "title_style": "Article titles and explanatory subheads; more editorial than classic action-title slides.",
+   "opening_pattern": "Editorial framing -> emerging change -> why the existing model is insufficient -> new capability or ecosystem thesis.",
+   "structure": "Context -> trends -> examples -> conceptual model -> implications and imperatives.",
+   "evidence": "Industry examples, technology trends, ecosystem logic, and narrative explanation.",
+   "visual_grammar": "Magazine-like long-form pages with essays, figures, pull quotes, and chapter navigation.",
+   "borrow": "Long-form reasoning, ecosystem framing, and innovation examples.",
+   "avoid": "Using publication prose in a live decision deck; compress aggressively for executive meetings.",
+   "source_ids": [
+    "S42"
+   ]
+  },
+  "oc-c-strategy-consultants": {
+   "name": "OC&C Strategy Consultants",
+   "group": "Strategy / consumer",
+   "confidence": "Medium due limited fully exposed deck corpus",
+   "voice": "Commercially analytical, consumer-centric, and strong on performance comparison and strategic questions.",
+   "title_style": "Finding-led and sector-specific, often tied to growth, customer behavior, or competitive performance.",
+   "opening_pattern": "Market or consumer fact -> winners and laggards -> strategic question -> implications.",
+   "structure": "Benchmark -> drivers -> examples -> strategic choices.",
+   "evidence": "Consumer data, company performance, category trends, and comparative examples.",
+   "visual_grammar": "Public materials favor clear charts and sector storytelling; exact internal slide conventions remain uncertain.",
+   "borrow": "Benchmark-to-choice narrative and sector-specific strategic questions.",
+   "avoid": "Overgeneralizing from a publication series to every internal deck.",
+   "source_ids": [
+    "S43"
+   ]
+  },
+  "zs": {
+   "name": "ZS",
+   "group": "Commercial / healthcare specialist",
+   "confidence": "High for public research reports",
+   "voice": "Sector-specific, data-led, commercial, and operationally detailed.",
+   "title_style": "Benchmark findings and implications for commercialization, customer experience, or operating maturity.",
+   "opening_pattern": "Survey or market finding -> performance / maturity gap -> implication -> commercial or operating agenda.",
+   "structure": "Benchmark -> segments / use cases -> capability gap -> operating implications -> actions.",
+   "evidence": "Sector surveys, maturity assessments, commercialization metrics, stakeholder segments, and use cases.",
+   "visual_grammar": "Research-report pages with clear metrics, maturity models, and sector-specific terminology.",
+   "borrow": "Maturity-to-action structure and deep sector specificity.",
+   "avoid": "Using specialist jargon without an executive translation layer.",
+   "source_ids": [
+    "S44",
+    "S45"
+   ]
+  },
+  "ibm-consulting-institute-for-business-value": {
+   "name": "IBM Consulting / Institute for Business Value",
+   "group": "Technology and transformation",
+   "confidence": "High for public research reports",
+   "voice": "Research-led, technology-credible, and designed to connect emerging capabilities with enterprise operating implications.",
+   "title_style": "Transformation thesis, research finding, and executive implication; quotations may be used to humanize the narrative.",
+   "opening_pattern": "Research finding -> transformation thesis -> operating model -> leader agenda.",
+   "structure": "Evidence -> model -> implications -> actions / capabilities.",
+   "evidence": "Executive surveys, research statistics, technology examples, and operating-model analysis.",
+   "visual_grammar": "Polished research publication, dark and bold branded layouts, large statistics, and executive quotes.",
+   "borrow": "Executive research quotations, technology-to-operating-model linkage, and evidence-led transformation thesis.",
+   "avoid": "Letting technology capability dominate the business decision or value case.",
+   "source_ids": [
+    "S46"
+   ]
+  },
+  "capgemini-research-institute": {
+   "name": "Capgemini Research Institute",
+   "group": "Technology and transformation",
+   "confidence": "High for public research reports",
+   "voice": "Analytical, survey-driven, and action-oriented, often contrasting leaders with the rest of the market.",
+   "title_style": "Finding or gap statements followed by recommendations and maturity implications.",
+   "opening_pattern": "Research question -> headline gap -> leader profile -> actions.",
+   "structure": "Survey fact base -> maturity segmentation -> capability model -> actions and case examples.",
+   "evidence": "Large surveys, maturity comparisons, cases, and technology adoption data.",
+   "visual_grammar": "Corporate research-report design with large metrics, charts, and structured recommendation sections.",
+   "borrow": "Leader-versus-laggard comparison, maturity segmentation, and research-to-action structure.",
+   "avoid": "A generic maturity model without a decision, value case, or implementation path.",
+   "source_ids": [
+    "S47"
+   ]
+  },
+  "mercer": {
+   "name": "Mercer",
+   "group": "People / benefits specialist",
+   "confidence": "Medium-high for public report and webinar materials",
+   "voice": "Human-centered, evidence-led, and attentive to differences between workforce segments and employer actions.",
+   "title_style": "Survey finding plus implication for employers, employees, or policy.",
+   "opening_pattern": "Workforce signal -> segment differences -> employer risk or opportunity -> response agenda.",
+   "structure": "Survey findings -> segment or persona analysis -> implications -> actions -> discussion.",
+   "evidence": "Employee surveys, demographic segments, benefits preferences, and employer practices.",
+   "visual_grammar": "Accessible report and webinar pages, with clear statistics, people imagery, and segment comparisons.",
+   "borrow": "Segment-specific implications and human-centered explanation.",
+   "avoid": "Treating all employees as one audience or presenting survey data without a policy or operating decision.",
+   "source_ids": [
+    "S48"
+   ]
+  }
+ },
+ "rule": "One primary writing system and at most one dominant tone preset. Do not average presets."
+}

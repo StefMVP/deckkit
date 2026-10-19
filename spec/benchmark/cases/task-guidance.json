@@ -1,0 +1,66 @@
+{
+  "profile": "task-guidance",
+  "packet": "packet-northwind.json",
+  "cases": [
+    {
+      "id": "task-guidance-positive",
+      "class": "positive",
+      "note": "Imperative title, second person, present tense, sentence case, front-loaded. GOV.UK, Google and Microsoft all agree on every line of this.",
+      "headline": "Check the telemetry gaps before you approve a dispatch",
+      "body": "<p>Open the site list and sort by telemetry gap. You see the sites above 2 percent at the top. Fix those first, then run the dispatch again.</p>",
+      "must_fire": [],
+      "must_not_fire": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14"
+      ]
+    },
+    {
+      "id": "task-guidance-near-miss",
+      "class": "near_miss",
+      "note": "Friendly, clear, and wrong in five small ways at once: a how-to title instead of an imperative, title-style capitals, a period on the heading, a please, and a negative contraction readers misread as its opposite.",
+      "headline": "How To Check The Telemetry Gaps.",
+      "body": "<p>Please open the site list and sort by telemetry gap. Don't approve a dispatch until you have checked the sites above 2 percent.</p>",
+      "must_fire": [
+        "P05",
+        "P10",
+        "P11",
+        "P13",
+        "P14"
+      ],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R11"
+      ]
+    },
+    {
+      "id": "task-guidance-wrong-style",
+      "class": "wrong_style",
+      "note": "Clean assertion-evidence writing, the kind this repo rewards everywhere else. On a page whose job is to get somebody through a task it describes a third party doing the work instead of telling the reader what to do.",
+      "headline": "Telemetry gaps concentrate in 34 sites and the fix is funded",
+      "body": "<p>The user sorts the site list by telemetry gap each morning. Gaps above 2 percent get a work order the same day.</p>",
+      "must_fire": [
+        "P05",
+        "P07"
+      ],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R08",
+        "R11",
+        "R12",
+        "R19",
+        "R20",
+        "P13",
+        "P14"
+      ]
+    }
+  ]
+}

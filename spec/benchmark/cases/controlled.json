@@ -1,0 +1,58 @@
+{
+  "profile": "controlled",
+  "packet": "packet-northwind.json",
+  "cases": [
+    {
+      "id": "controlled-positive",
+      "class": "positive",
+      "note": "Describes and only describes. Short simple sentences, active, no instruction, no evaluation.",
+      "headline": "GridLens performance fields",
+      "body": "<p>Each site record holds dispatched load, curtailment hours and baseline deviation. Units are kilowatts and hours. The system updates each record every five minutes.</p>",
+      "must_fire": [],
+      "must_not_fire": [
+        "P01",
+        "P03",
+        "P08",
+        "P09",
+        "P12",
+        "P17"
+      ]
+    },
+    {
+      "id": "controlled-near-miss",
+      "class": "near_miss",
+      "note": "Accurate and helpful, which is the problem. Reference that tells the reader what to do has stopped being reference, and the sentence runs to thirty-three words.",
+      "headline": "GridLens telemetry fields",
+      "body": "<p>The telemetry record holds the gap percentage, the interval count and the last successful poll, and you should check the gap percentage before you rely on any settlement figure that depends on it.</p>",
+      "must_fire": [
+        "P03",
+        "P17"
+      ],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R11"
+      ]
+    },
+    {
+      "id": "controlled-wrong-style",
+      "class": "wrong_style",
+      "note": "A genuinely useful nudge from somebody who knows the data. Perfect on a board page. In a field reference the reader consults under pressure it tells them what to do and stacks auxiliaries to do it, and reference may do neither.",
+      "headline": "GridLens telemetry quality",
+      "body": "<p>Make sure you read the gap column first. After that you will be able to price the portfolio differently.</p>",
+      "must_fire": [
+        "P09",
+        "P17"
+      ],
+      "must_not_fire": [
+        "R01",
+        "R04",
+        "R08",
+        "R12",
+        "R19",
+        "R20",
+        "R21"
+      ]
+    }
+  ]
+}

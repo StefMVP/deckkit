@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="slides.css">
+<style data-shared>
+/* Utilities two or more slides genuinely share go here, never in a per-slide
+   block. A bare .foo{} rule inside a per-slide <style> restyles every other
+   element reusing that name, which has caused six real bugs in this repo. */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- Cover. data-nofoot drops the page number and footer. -->
+<section class="slide dark" data-name="00-cover" data-page="0" data-nofoot data-role="cover">
+  <div class="body">
+    <div class="kick">__KICKER__</div>
+    <h1 style="margin-top:18px;max-width:940px">__TITLE__</h1>
+    <p class="sub" style="max-width:820px">__STANDFIRST__</p>
+  </div>
+</section>
+
+<!-- Slide 2 does the highest-value first job for this family. For a pitch that
+     is what we heard; for a decision deck it is the recommendation and the ask.
+     See the family page in .claude/skills/slides/families/. -->
+<section class="slide" data-name="01-answer" data-page="1" data-section="__SECTION__"
+         data-role="__ROLE2__">
+  <div class="rule"></div>
+  <div class="brand"><span class="nm">__BRAND__</span></div>
+  <div class="sect">__SECTION__</div>
+  <div class="body">
+    <div class="kick">__KICKER__</div>
+    <h1 style="margin-top:10px">__An assertion, 15 words maximum.__</h1>
+    <p class="sub">__One or two sentences that the body then proves.__</p>
+  </div>
+  <div class="foot">__The takeaway, in <b>one line</b>.__</div>
+</section>
+
+<!-- The close converts the argument into an action. A deck whose last
+     main-line slide is not an ask fails L29. -->
+<section class="slide" data-name="02-ask" data-page="2" data-section="__SECTION__"
+         data-role="ask">
+  <div class="rule"></div>
+  <div class="brand"><span class="nm">__BRAND__</span></div>
+  <div class="sect">__SECTION__</div>
+  <div class="body">
+    <div class="kick">What we are asking</div>
+    <h1 style="margin-top:10px">__Decision verb, object, and a date.__</h1>
+  </div>
+</section>
+
+<!-- Everything else goes behind this divider, and it can be enormous.
+     Start appendix numbering at 90 so slides can be demoted without
+     renumbering the main line. -->
+<section class="slide dark" data-name="90-div-appendix" data-page="90" data-nofoot
+         data-role="appendix">
+  <div class="body">
+    <h1 style="margin-top:250px">Appendix</h1>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

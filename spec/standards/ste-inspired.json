@@ -1,0 +1,99 @@
+{
+  "id": "ste-inspired",
+  "name": "Simplified Technical English, inspired by ASD-STE100",
+  "optimizes": [
+    "technical_precision",
+    "unambiguous_instruction"
+  ],
+  "source": {
+    "license": "Specification is free but copyright ASD and registration-gated. Distilled only.",
+    "vendored": false,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://www.asd-ste100.org/about_STE.html",
+      "https://en.wikipedia.org/wiki/Simplified_Technical_English"
+    ],
+    "cache": "refs/standards/ste-inspired/"
+  },
+  "voice_card": "One instruction per sentence. One meaning per word. Short, active, present, and never a synonym chosen for variety.",
+  "hard_rules": [
+    {
+      "id": "STE-H1",
+      "rule": "20 words maximum in an instruction, 25 in description",
+      "enforced_by": "P03"
+    },
+    {
+      "id": "STE-H2",
+      "rule": "Six sentences maximum in a paragraph",
+      "enforced_by": "P08"
+    },
+    {
+      "id": "STE-H3",
+      "rule": "Active voice",
+      "enforced_by": "P01"
+    },
+    {
+      "id": "STE-H4",
+      "rule": "Simple tenses only. No auxiliary stacking",
+      "enforced_by": "P09"
+    },
+    {
+      "id": "STE-H5",
+      "rule": "Noun clusters of three words maximum",
+      "enforced_by": "P12"
+    },
+    {
+      "id": "STE-H6",
+      "rule": "One instruction per sentence",
+      "enforced_by": "P17"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "STE-S1",
+      "rule": "One topic per paragraph",
+      "enforced_by": null
+    },
+    {
+      "id": "STE-S2",
+      "rule": "A vertical list for anything with more than two conditions",
+      "enforced_by": null
+    },
+    {
+      "id": "STE-S3",
+      "rule": "Never omit a sentence element for brevity",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "STE-P1",
+      "rule": "One word, one meaning. Do not vary a term for style"
+    },
+    {
+      "id": "STE-P2",
+      "rule": "Repeat the noun rather than reach for a pronoun"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider"
+  ],
+  "prefers": {
+    "voice": "active",
+    "tense": "simple",
+    "max_sentence_words": 20,
+    "max_sentences_per_paragraph": 6,
+    "max_noun_cluster": 3,
+    "title_mode": "imperative"
+  },
+  "forbids": {
+    "avoid_words": [
+      "should be able to",
+      "may be able to",
+      "would have been",
+      "might have"
+    ]
+  },
+  "notes": "The specification names 53 writing rules. This file distills the ones a slide can break."
+}

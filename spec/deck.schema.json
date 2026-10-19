@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deckkit.local/schema/deck.json",
+  "title": "DeckKit deck configuration",
+  "type": "object",
+  "properties": {
+    "pdf": { "type": "string", "minLength": 1 },
+    "contract": {
+      "type": "object",
+      "required": ["family", "mode", "audience", "outcome", "ask", "confidentiality"],
+      "properties": {
+        "family": { "type": "string", "minLength": 1 },
+        "mode": {
+          "enum": ["live", "pre_read", "read_alone", "workshop", "recurring_review", "proposal"]
+        },
+        "audience": { "type": "string", "minLength": 1 },
+        "outcome": { "type": "string", "minLength": 1 },
+        "ask": { "type": "string", "minLength": 1 },
+        "confidentiality": {
+          "enum": ["public", "internal", "client-named", "thought-leadership", "restricted"]
+        },
+        "governing_question": { "type": "string" },
+        "governing_answer": { "type": "string" },
+        "openness": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "objections": { "type": "array", "items": { "type": "string" } },
+        "writing_profile": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "production": {
+      "type": "object",
+      "required": ["plan"],
+      "properties": {
+        "plan": {"type": "string", "minLength": 1},
+        "authoring": {"enum": ["templates", "custom"], "default": "templates", "description": "Custom protects authored HTML/storyboards from compose while retaining production checks."}
+      },
+      "additionalProperties": false
+    },
+    "pptx": { "type": "object" },
+    "exports": { "type": "array" },
+    "lint": { "type": "object" },
+    "quality_bars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "artifact", "quality", "scope"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "artifact": { "type": "string", "minLength": 1 },
+          "quality": { "type": "string", "minLength": 1 },
+          "scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "improvement": {
+      "type": "object",
+      "properties": {
+        "required": { "type": "boolean" },
+        "max_iterations": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "deterministic_gates": {
+          "type": "array",
+          "items": { "enum": ["audit", "check", "reproducible_capture"] }
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

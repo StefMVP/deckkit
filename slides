@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Thin wrapper so you can run ./slides from anywhere: this repo, the deck
+# workspace beside it, or inside a deck folder. Resolve the symlink first,
+# because the workspace root reaches the CLI through one.
+exec python3 "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/tools/slides.py" "$@"

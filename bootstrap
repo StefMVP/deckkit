@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Wire a deck workspace up to this repo.
+#
+# The workspace root is deliberately not a git repo: it is just the folder that
+# holds deckkit (the tooling, shareable) and decks (the decks, private). That
+# means the two conveniences living at the root, ./slides and .claude/skills,
+# are not version controlled anywhere. This script is how they come back, and it
+# is version controlled here, so nothing needed to build a deck lives only on
+# one machine.
+#
+#   cd <workspace>/deckkit && ./bootstrap
+set -euo pipefail
+
+KIT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+WS="$(dirname "$KIT")"
+KIT_NAME="$(basename "$KIT")"
+
+ln -sfn "$KIT_NAME/slides" "$WS/slides"
+mkdir -p "$WS/.claude" "$WS/.agents"
+ln -sfn "../$KIT_NAME/skills" "$WS/.claude/skills"
+ln -sfn "../$KIT_NAME/skills" "$WS/.agents/skills"
+
+echo "workspace  $WS"
+echo "  ./slides        -> $KIT_NAME/slides"
+echo "  .claude/skills  -> $KIT_NAME/skills"
+echo "  .agents/skills  -> $KIT_NAME/skills"
+
+if [ -d "$WS/decks" ]; then
+  echo "  decks/          $(find "$WS/decks" -maxdepth 2 -name deck.html | wc -l) deck(s)"
+else
+  echo
+  echo "No decks/ beside this repo yet. \`slides new\` makes it, or point the CLI"
+  echo "at your own with:  export SLIDES_DECKS=/path/to/decks"
+fi
+
+if [ -d "$WS/decks/private" ]; then
+  echo "  decks/private/  present, the linters will learn from it"
+else
+  echo "  decks/private/  absent, falling back to deckkit/spec/examples/"
+fi
+
+# `lint` is not a deck tool. It points the same writing rules at a memo, a
+# README or a PR description, from any repo, so it belongs on PATH rather than
+# in the workspace. The writing skills stay registered in this workspace for Claude Code and Codex.
+BIN="${SLIDES_BIN:-$HOME/.local/bin}"
+if [ -d "$BIN" ]; then
+  ln -sfn "$KIT/lint" "$BIN/lint"
+  echo "  $BIN/lint  -> deckkit/lint"
+  case ":$PATH:" in
+    *":$BIN:"*) ;;
+    *) echo "                  (add $BIN to PATH to use it)" ;;
+  esac
+else
+  echo "  no $BIN, so \`lint\` was not linked. mkdir it and re-run, or set \$SLIDES_BIN."
+fi
+
+echo
+echo "Install what it needs:  pip install -r $KIT/requirements.txt"
+echo "Check it with:          $WS/slides doctor"

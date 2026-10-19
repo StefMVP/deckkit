@@ -1,0 +1,21 @@
+{
+  "pdf": "M5-Ultra.pdf",
+  "contract": {
+    "family": "product-gtm",
+    "mode": "live",
+    "audience": "Teams that buy Macs for AI, video and 3D work",
+    "outcome": "The reader knows where M5 Ultra is faster and when its memory justifies the price.",
+    "ask": "Choose M5 Ultra when a model needs more than 128GB of memory; choose M5 Max for the rest.",
+    "confidentiality": "public",
+    "governing_question": "When is M5 Ultra worth 2.2 times the starting price of M5 Max?",
+    "governing_answer": "When the work needs more than 128GB of memory, because the M5 Ultra gains are largest in AI work.",
+    "openness": "Apple figures only; Apple tested in July 2026.",
+    "evidence": [
+      "Apple Newsroom, Apple introduces new Mac Studio with M5 Max and M5 Ultra, 25 August 2026",
+      "Apple Support, Mac Studio (M5 Max or M5 Ultra) tech specs"
+    ],
+    "objections": [
+      "Vendor benchmarks overstate gains. Every number here is Apple's own, with its baseline named."
+    ]
+  }
+}

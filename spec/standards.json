@@ -1,0 +1,121 @@
+{
+  "version": "1.0",
+  "default_profile": "house",
+  "note": "A standard is a published document distilled into our schema. A profile in spec/profiles.json is what a deck declares.",
+  "standards": {
+    "federal-plain-language": {
+      "name": "Federal Plain Language Guidelines",
+      "optimizes": [
+        "reader_clarity",
+        "who_must_do_what"
+      ],
+      "license": "US Government work, public domain",
+      "vendored": true
+    },
+    "sec-plain-english": {
+      "name": "SEC Plain English, Rule 421(d) and the handbook",
+      "optimizes": [
+        "risk_qualification",
+        "reader_clarity"
+      ],
+      "license": "US Government work, public domain",
+      "vendored": true
+    },
+    "microsoft-style": {
+      "name": "Microsoft Writing Style Guide",
+      "optimizes": [
+        "voice_warmth",
+        "scannability"
+      ],
+      "license": "Proprietary, all rights reserved. Not redistributable, distilled only.",
+      "vendored": false
+    },
+    "google-devdocs": {
+      "name": "Google developer documentation style guide",
+      "optimizes": [
+        "technical_precision",
+        "task_completion"
+      ],
+      "license": "CC BY 4.0, attribution Google LLC",
+      "vendored": true
+    },
+    "govuk-content-design": {
+      "name": "GOV.UK content design",
+      "optimizes": [
+        "reader_clarity",
+        "task_completion"
+      ],
+      "license": "Open Government Licence v3.0, Crown copyright",
+      "vendored": true
+    },
+    "ste-inspired": {
+      "name": "Simplified Technical English, inspired by ASD-STE100",
+      "optimizes": [
+        "technical_precision",
+        "unambiguous_instruction"
+      ],
+      "license": "Specification is free but copyright ASD and registration-gated. Distilled only.",
+      "vendored": false
+    },
+    "minto": {
+      "name": "Minto Pyramid Principle",
+      "optimizes": [
+        "information_structure"
+      ],
+      "license": "The Pyramid Principle, Barbara Minto. Copyrighted. Distilled only.",
+      "vendored": false
+    },
+    "assertion-evidence": {
+      "name": "Assertion-Evidence slide design",
+      "optimizes": [
+        "one_takeaway",
+        "visual_evidence"
+      ],
+      "license": "Free educational materials, Michael Alley, Penn State. Distilled only.",
+      "vendored": false
+    },
+    "bluf": {
+      "name": "BLUF, bottom line up front",
+      "optimizes": [
+        "decision_speed"
+      ],
+      "license": "US Government work, public domain. AFH 33-337 is the canonical source and every .mil host refuses an automated fetch.",
+      "vendored": true
+    },
+    "diataxis": {
+      "name": "Diataxis documentation framework",
+      "optimizes": [
+        "information_structure",
+        "technical_precision"
+      ],
+      "license": "CC BY-SA 4.0, attribution Daniele Procida",
+      "vendored": true
+    },
+    "imrad": {
+      "name": "IMRaD technical report structure",
+      "optimizes": [
+        "technical_precision",
+        "risk_qualification"
+      ],
+      "license": "Scholarly convention, no single rights holder",
+      "vendored": true
+    },
+    "news-brief": {
+      "name": "News brief, Reuters Handbook of Journalism",
+      "optimizes": [
+        "reader_clarity",
+        "information_structure"
+      ],
+      "license": "Reuters publishes its standards openly. AP Stylebook is proprietary and is not used here.",
+      "vendored": true
+    },
+    "house-creative": {
+      "name": "firm house creative voice",
+      "optimizes": [
+        "voice_distinctiveness"
+      ],
+      "license": "Ours",
+      "vendored": true
+    }
+  }
+}

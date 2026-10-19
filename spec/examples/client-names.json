@@ -1,0 +1,9 @@
+{
+  "_note": "Example only. Rule R03 refuses a client name in the main line of a deck whose contract declares confidentiality 'public' or 'thought-leadership', and this is the list it matches against. The real list is not in this repo: it names actual clients, so it lives in the deck workspace at private/client-names.json and the CLI reads that instead whenever it is there. Copy this file to private/client-names.json and fill it in. Add a client the first time a deck names one, and put every form the room would recognize in the aliases list: the acronym, the short name, and any product mark that identifies them just as well.",
+  "_industry_labels": {
+    "example-bank": "Regional Bank",
+    "example-airline": "Major US Airline"
+  },
+  "example-bank": ["Example Bank", "ExampleBank", "EXB"],
+  "example-airline": ["Example Air", "ExampleAir", "EXA"]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "assertion-evidence",
+  "name": "Assertion-Evidence slide design",
+  "optimizes": [
+    "one_takeaway",
+    "visual_evidence"
+  ],
+  "source": {
+    "license": "Free educational materials, Michael Alley, Penn State. Distilled only.",
+    "vendored": false,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://www.assertion-evidence.com/"
+    ],
+    "cache": "refs/standards/assertion-evidence/"
+  },
+  "voice_card": "The title states the finding as a sentence. The body is the exhibit that proves it. Nothing on the page restates the title in prose.",
+  "hard_rules": [
+    {
+      "id": "AE-H1",
+      "rule": "The title is a complete sentence asserting the finding",
+      "enforced_by": "P05"
+    },
+    {
+      "id": "AE-H2",
+      "rule": "The body is visual evidence, not a bulleted restatement",
+      "enforced_by": "P16"
+    },
+    {
+      "id": "AE-H3",
+      "rule": "One message per slide",
+      "enforced_by": "L06"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "AE-S1",
+      "rule": "The visual dominates the body",
+      "enforced_by": "L25"
+    },
+    {
+      "id": "AE-S2",
+      "rule": "Every material claim on the page has visible support",
+      "enforced_by": "L09"
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "AE-P1",
+      "rule": "One annotation pointing at the part of the exhibit that matters"
+    },
+    {
+      "id": "AE-P2",
+      "rule": "The slide reads in sequence with its neighbors"
+    }
+  ],
+  "exceptions": [
+    "cover",
+    "divider",
+    "agenda",
+    "appendix-cover"
+  ],
+  "prefers": {
+    "title_mode": "assertion",
+    "max_title_words": 14
+  },
+  "forbids": {
+    "avoid_words": []
+  }
+}

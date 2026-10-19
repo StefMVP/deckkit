@@ -1,0 +1,63 @@
+{
+  "id": "bluf",
+  "name": "BLUF, bottom line up front",
+  "optimizes": [
+    "decision_speed"
+  ],
+  "source": {
+    "license": "US Government work, public domain. AFH 33-337 is the canonical source and every .mil host refuses an automated fetch.",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://en.wikipedia.org/wiki/BLUF_(communication)",
+      "https://www.archives.gov/open/plain-writing/10-principles.html"
+    ],
+    "cache": "refs/standards/bluf/"
+  },
+  "voice_card": "The recommendation is the first thing on the page. The reasons come after it, and the reader can stop as soon as they have decided.",
+  "hard_rules": [
+    {
+      "id": "BLUF-H1",
+      "rule": "The ask is explicit and appears before the close",
+      "enforced_by": "L16"
+    },
+    {
+      "id": "BLUF-H2",
+      "rule": "The recommendation precedes its rationale",
+      "enforced_by": "L17"
+    },
+    {
+      "id": "BLUF-H3",
+      "rule": "The opening is about the reader's decision, not the writer",
+      "enforced_by": "L14"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "BLUF-S1",
+      "rule": "One bottom line, stated once",
+      "enforced_by": null
+    },
+    {
+      "id": "BLUF-S2",
+      "rule": "Background only where it changes the decision",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "BLUF-P1",
+      "rule": "Confident without overstating. Name what would change the recommendation"
+    }
+  ],
+  "exceptions": [
+    "divider",
+    "appendix-cover"
+  ],
+  "prefers": {
+    "answer_within_pages": 2
+  },
+  "forbids": {
+    "avoid_words": []
+  }
+}

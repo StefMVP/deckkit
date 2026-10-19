@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The writing system: what we built, what we measured, what to do next</title>
+<style>
+  :root{
+    --ink:#16181d; --ink-2:#454b57; --ink-3:#6b7280;
+    --line:#e3e6ec; --line-2:#eef0f4;
+    --bg:#fbfbfc; --card:#fff;
+    --violet:#5E3FBB; --violet-bg:#f3effd;
+    --amber:#8a5d00; --amber-bg:#fdf6e3;
+    --green:#1c7a4f; --green-bg:#edf8f2;
+    --red:#b3261e; --red-bg:#fdf0ef;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.62 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    font-feature-settings:"kern" 1,"liga" 1}
+  .wrap{max-width:1000px;margin:0 auto;padding:56px 28px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--violet);font-weight:650;margin:0 0 12px}
+  h1{font-size:34px;line-height:1.18;letter-spacing:-.018em;margin:0 0 10px;font-weight:680}
+  .meta{color:var(--ink-3);font-size:13.5px;margin:0}
+  .answer{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--violet);
+    border-radius:8px;padding:22px 26px;margin:0 0 38px;box-shadow:0 1px 2px rgba(16,18,24,.04)}
+  .answer p{margin:0;font-size:18.5px;line-height:1.56;letter-spacing:-.004em}
+  .answer p+p{margin-top:12px;font-size:16px;color:var(--ink-2)}
+  h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+    font-weight:650;margin:46px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+  .tablewrap{border:1px solid var(--line);border-radius:8px;overflow-x:auto;
+    box-shadow:0 1px 2px rgba(16,18,24,.04)}
+  th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--ink-3);font-weight:650;padding:13px 16px;border-bottom:1px solid var(--line);
+    background:#f7f8fa;white-space:nowrap}
+  td{padding:14px 16px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-weight:600;width:24%}
+  .pill{display:inline-block;font-size:11px;font-weight:650;letter-spacing:.04em;
+    padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .done{background:var(--green-bg);color:var(--green)}
+  .next{background:var(--violet-bg);color:var(--violet)}
+  .later{background:var(--amber-bg);color:var(--amber)}
+  .stop{background:var(--red-bg);color:var(--red)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;
+    margin:12px 0;overflow:hidden}
+  details[open]{box-shadow:0 1px 3px rgba(16,18,24,.06)}
+  summary{cursor:pointer;padding:15px 20px;font-weight:560;font-size:15px;list-style:none;
+    display:flex;gap:11px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";color:var(--violet);font-weight:700;font-size:15px;
+    width:11px;flex:none;line-height:1.5}
+  details[open] summary::before{content:"–"}
+  details[open] summary{border-bottom:1px solid var(--line-2)}
+  .body{padding:6px 20px 22px 42px}
+  .body p{margin:14px 0;color:var(--ink-2)}
+  .body ul,.body ol{margin:14px 0;padding-left:22px;color:var(--ink-2)}
+  .body li{margin:7px 0}
+  .body strong{color:var(--ink);font-weight:620}
+  .body h4{font-size:13.5px;margin:22px 0 8px;color:var(--ink);font-weight:650}
+  .body table{font-size:13.5px;border:1px solid var(--line);border-radius:6px;margin:14px 0}
+  .body th{padding:10px 12px}
+  .body td{padding:10px 12px}
+  .body td:first-child{width:auto;font-weight:560}
+  .num{font-variant-numeric:tabular-nums;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
+    background:#f3f4f7;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  pre{background:#f7f8fa;border:1px solid var(--line);border-radius:6px;padding:14px 16px;
+    overflow-x:auto;max-height:360px;font-size:12.5px;line-height:1.55;margin:14px 0}
+  pre code{background:none;border:none;padding:0}
+  .callout{padding:14px 16px;border-radius:6px;margin:16px 0;font-size:14.5px;
+    background:var(--amber-bg);border:1px solid #f0e2b8}
+  .callout.bad{background:var(--red-bg);border-color:#f2d3d0}
+  .callout.good{background:var(--green-bg);border-color:#c9e7d7}
+  footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-3)}
+  footer a{color:var(--violet);text-decoration:none;border-bottom:1px solid #d8cdf3}
+  footer ul{padding-left:20px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">Slides toolchain &middot; writing standards, linting and the reward model</p>
+  <h1>The writing system: what we built, what we measured, what to do next</h1>
+  <p class="meta">22 August 2026 &middot; every number here came from a run, not an estimate</p>
+</header>
+
+<div class="answer">
+  <p>The deterministic half works and is now measurable: thirteen published writing
+  standards distilled into rule files, five profiles a deck can declare, three tiers of linting,
+  and an audit that reads the repo's own history to say which rules have earned their place.
+  We are not overlinting, at 0.35 findings per slide, though two rules were being applied at the
+  wrong scope and are fixed.</p>
+  <p>The model half is a clear no and a cautious yes. The reward model we downloaded scores our
+  copy at chance and is switched off with the evidence recorded. A criteria-aware critic running
+  locally does separate good copy from bad, but at fifteen seconds a question it is a tiebreaker
+  rather than something to put inside the normal build.</p>
+</div>
+
+<h2>Everything we learned, and what to do about it</h2>
+
+<div class="tablewrap">
+<table>
+<thead><tr><th>What we found</th><th>What it means</th><th>What to do</th><th>Status</th></tr></thead>
+<tbody>
+<tr>
+  <td>We are not overlinting</td>
+  <td>0.35 findings per slide across 162 slides. The volume was never the problem</td>
+  <td>Stop worrying about the count and watch the audit instead</td>
+  <td><span class="pill done">Measured</span></td>
+</tr>
+<tr>
+  <td>Two rules were applied at the wrong scope</td>
+  <td>Most overlinting is a good rule pointed at the wrong thing, not a bad rule</td>
+  <td>Both fixed. The rate fell from 0.41 to 0.33 on the same decks</td>
+  <td><span class="pill done">Fixed</span></td>
+</tr>
+<tr>
+  <td>Nothing needed deleting</td>
+  <td>Eleven rules are confirmed by real edits, none is contradicted on balance</td>
+  <td>Leave them. The gap is coverage, not correctness</td>
+  <td><span class="pill done">Measured</span></td>
+</tr>
+<tr>
+  <td>Two thirds of our edits are things no rule mentions</td>
+  <td>133 of 171. The linter is quiet about most of what we actually fix</td>
+  <td>Work the grouped list. Shortening, joining sentences and removing counts lead it</td>
+  <td><span class="pill next">Next</span></td>
+</tr>
+<tr>
+  <td>Banning a single word is too blunt</td>
+  <td>The standards themselves say so: deploy is banned "unless it's military or software"</td>
+  <td>Seventeen of those exceptions restored, and a capitalized use is read as a name</td>
+  <td><span class="pill done">Fixed</span></td>
+</tr>
+<tr>
+  <td>A word can be right on eight decks and wrong on the ninth</td>
+  <td>No global list can hold both, so the deck needs a say</td>
+  <td>A third tier: each deck can allow, ban or switch off, with a reason required</td>
+  <td><span class="pill done">Built</span></td>
+</tr>
+<tr>
+  <td>The reward model judges our copy at chance</td>
+  <td>Three runs. Not the checkpoint and not the text length. It learned a different craft</td>
+  <td>Switched off in configuration with all three runs recorded beside the switch</td>
+  <td><span class="pill stop">Closed</span></td>
+</tr>
+<tr>
+  <td>A criteria-aware critic does separate our copy</td>
+  <td>Seven out of ten for a proper assertion against two for the topic-label version</td>
+  <td>Keep as a tiebreaker. Fifteen seconds a question is too slow for the normal build</td>
+  <td><span class="pill done">Built</span></td>
+</tr>
+<tr>
+  <td>The subjective rules fit in one reader</td>
+  <td>A whole deck's judgment pass is about 1,400 words of context</td>
+  <td>One bundle, one reader, and the free half answered locally first</td>
+  <td><span class="pill done">Built</span></td>
+</tr>
+<tr>
+  <td>The rewrite loop is safe but conservative</td>
+  <td>One accepted, thirteen abstained, seventeen rejected on a real deck</td>
+  <td>Right behavior. Abstaining on good copy is the correct answer, not a failure</td>
+  <td><span class="pill done">Built</span></td>
+</tr>
+<tr>
+  <td>Guidance was one voice in 1,400 lines</td>
+  <td>Once a deck can declare its standard, most of the guidance does not apply to it</td>
+  <td>One command prints only what applies, generated from the rules so it cannot drift</td>
+  <td><span class="pill done">Built</span></td>
+</tr>
+<tr>
+  <td>Training our own scorer needs thousands of comparisons</td>
+  <td>We have 171. The data-efficient floor in the literature is around ten thousand</td>
+  <td>Not now. The loop records as it runs, so the count grows without anyone working on it</td>
+  <td><span class="pill later">Later</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>The detail</h2>
+
+<details>
+<summary>Are we overlinting? The measurement, and the two rules it convicted</summary>
+<div class="body">
+  <p>The question needed a number, and the number did not exist. The rule miner could say whether
+  a human had ever made the fix a rule asks for. It could not say how often a rule shouts at copy
+  nobody wanted to change, and that second question is the one that decides whether a linter
+  survives contact with the people using it.</p>
+
+  <p>So: count what every rule fires on across every deck as it stands, and set it against what
+  the history confirms.</p>
+
+  <table>
+  <thead><tr><th>Verdict</th><th>Meaning</th></tr></thead>
+  <tbody>
+  <tr><td>earning it</td><td>Confirmed by real edits, firing at a rate the evidence supports</td></tr>
+  <tr><td>watch</td><td>Fires well above what the history confirms</td></tr>
+  <tr><td>noisy</td><td>Fires often, never once confirmed. Read it</td></tr>
+  <tr><td>unconfirmed</td><td>Fires a little, confirms nothing. Usually fine</td></tr>
+  <tr><td>dormant</td><td>Nothing fires, nothing confirms. Dead weight</td></tr>
+  <tr><td>contested</td><td>Edited toward more often than away from</td></tr>
+  <tr><td>not measurable</td><td>A page or deck rule. Adding a missing ask is not a prose edit, so no history could confirm it. Not a suspect</td></tr>
+  </tbody>
+  </table>
+
+  <p><strong>First run: 0.41 findings per slide, and two convictions.</strong></p>
+
+  <h4>The type-size rule fired twelve times in one deck and nowhere else</h4>
+  <p>That deck sets 10 and 10.5px type on eight of its pages. The rule exists to catch content
+  that did not fit being squeezed to fit, and eight pages at the same two sizes is a type scale
+  somebody chose, not eight separate squeezes. It now treats a size recurring on three or more
+  pages as a decision and reports it as information rather than a warning. A one-off small size on
+  a single page is still the defect the rule is for.</p>
+
+  <h4>A check of mine flagged five appendix pages for having label headlines</h4>
+  <p>"Case studies by capability." "The closed loop." Those are labels, correctly: nobody reads an
+  appendix front to back, they look one page up. This repo has always held that, and the older
+  title rules already exempt the appendix for exactly that reason. My check shipped without the
+  same exemption. Fixed, and it moved from "watch" to "earning it" in the same run.</p>
+
+  <div class="callout good"><strong>The pattern worth keeping.</strong> Both convictions were good
+  rules pointed at the wrong thing. Expect that: overlinting is usually a scope error, not a rule
+  that should never have existed. Nothing has needed deleting yet.</div>
+
+  <p>After both fixes the same decks report <strong>0.33 per slide</strong>. The current figure of
+  0.35 is higher only because a deck-local word ban was added while testing the third tier, and it
+  is firing four times exactly as instructed.</p>
+
+  <h4>One more fix, to the measurement rather than the rules</h4>
+  <p>The audit was calling page-scope rules "unconfirmed", which put them in the suspect list for
+  a reason that has nothing to do with them: adding a missing closing ask is not a prose edit, so
+  no amount of history could ever confirm that rule. They are now labeled as not measurable this
+  way, which is the honest description.</p>
+</div>
+</details>
+
+<details>
+<summary>Rules learned from the repo's own history: 171 edits, and what they say</summary>
+<div class="body">
+  <p>Every revision of a deck holds the same line before and after somebody improved it. That is a
+  preference dataset nobody had to annotate. Lint both sides of each pair and ask the linter to
+  explain the change.</p>
+
+  <table>
+  <thead><tr><th>Answer</th><th>Meaning</th><th>Count</th></tr></thead>
+  <tbody>
+  <tr><td>A rule fired on the old line, not the new one</td><td><strong>Confirmed.</strong> Somebody made exactly this fix unprompted</td><td class="num">11 rules</td></tr>
+  <tr><td>A rule fires on the new line, not the old one</td><td><strong>Contradicted.</strong> Somebody edited toward what it flags</td><td class="num">none, on balance</td></tr>
+  <tr><td>Nothing explains it</td><td><strong>A rule nobody has written.</strong> Grouped by what changed</td><td class="num">133 of 171</td></tr>
+  </tbody>
+  </table>
+
+  <p>The two most-confirmed rules are the ban on em dashes and the ban on copy that counts its own
+  parts, at eleven and ten confirmations. Then counted headlines at five, and sentence length,
+  knocking the format, and spelling at three each.</p>
+
+  <h4>What the 133 unexplained edits actually did</h4>
+  <table>
+  <thead><tr><th>Change</th><th>Times</th></tr></thead>
+  <tbody>
+  <tr><td>Made it shorter</td><td class="num">76</td></tr>
+  <tr><td>Made it longer</td><td class="num">62</td></tr>
+  <tr><td>Removed a count</td><td class="num">29</td></tr>
+  <tr><td>Joined two sentences into one</td><td class="num">23</td></tr>
+  <tr><td>Split one sentence into two</td><td class="num">17</td></tr>
+  <tr><td>Added a count</td><td class="num">15</td></tr>
+  <tr><td>Turned a passive into an active</td><td class="num">7</td></tr>
+  <tr><td>Took the third person out</td><td class="num">4</td></tr>
+  </tbody>
+  </table>
+  <p>Length dominates and length alone is not a rule. The interesting groups are the sentence
+  joining and splitting, the passive-to-active pass, and the third-person removals, because each of
+  those is a shape a check could describe. That is the candidate list.</p>
+
+  <div class="callout"><strong>A count is a prompt to read, never permission to act.</strong> Two
+  rules came back looking guilty and both were innocent. One showed seven contradictions, and
+  reading the pairs showed all seven were people tightening a paragraph while the measurement
+  lifted that paragraph out of its page, where a single tightened paragraph really is too thin.
+  The other showed two contradictions, one of which was somebody accepting a style warning in order
+  to remove an em dash, which is a person correctly preferring a hard rule to a soft one. Both were
+  fixed in the measurement, not the rules.</div>
+</div>
+</details>
+
+<details>
+<summary>Three tiers of linting, and why a single word list cannot work</summary>
+<div class="body">
+  <p>"Pod" is the right word on eight decks here and the wrong one on a deck for a client who calls
+  them squads. A global list cannot hold both, and adding the exception globally means the next deck
+  loses the warning. So there are three tiers.</p>
+
+  <table>
+  <thead><tr><th>Tier</th><th>What it holds</th><th>Switched off by</th></tr></thead>
+  <tbody>
+  <tr><td>Firm rules</td><td>Em dashes, client names on the wrong deck, the client in the third person, a client deck with no client mark, British spelling</td><td><strong>Nothing.</strong> A profile or a deck that tries is reported instead of obeyed</td></tr>
+  <tr><td>The standard's rules</td><td>Whatever the declared writing profile brings with it</td><td>Declaring a different profile</td></tr>
+  <tr><td>This deck's rules</td><td>Words this deck allows, words it bans, rules it switches off</td><td>Itself</td></tr>
+  </tbody>
+  </table>
+
+<pre><code>"lint": {
+  "allow": [{"word": "bespoke", "why": "quoted verbatim from the client's own RFP"}],
+  "ban":   [{"word": "pod",     "why": "they call them squads"}],
+  "off":   [{"rule": "P16",     "why": "the seven-item list is deliberate, the exhibit is the next page"}]
+}</code></pre>
+
+  <p><strong>Every entry needs a reason.</strong> An override with no stated why is
+  indistinguishable from somebody silencing a warning they did not want to read, and in six months
+  nobody can tell which it was. The audit reports the missing reason as a finding.</p>
+
+  <h4>The word lists now carry their own exceptions</h4>
+  <p>This is the fix for the rigidity problem, and the standards handed it to us. GOV.UK bans
+  <code>deploy</code> and then says <em>unless it's military or software</em>. It bans
+  <code>leverage</code> unless the financial sense, <code>key</code> unless it unlocks something,
+  <code>impact</code> unless a collision, <code>foster</code> unless children. Seventeen of those
+  clauses were in the source and had been dropped in the distillation. They are back, and honored.</p>
+  <p>On top of that, a capitalized use mid-sentence is skipped, because <em>Transform</em> is a
+  practice in this firm and <em>transform</em> is a word on the list. A linter that cannot tell a
+  name from a verb loses both arguments.</p>
+</div>
+</details>
+
+<details>
+<summary>Thirteen published standards, five profiles, and guidance that loads per deck</summary>
+<div class="body">
+  <p>Each standard was fetched from source on 22 August 2026, with its license recorded either way.
+  Eight are open enough to store in full. Four are not, so those are distilled into our own schema
+  and linked, which is a rule set rather than a reproduction.</p>
+
+  <table>
+  <thead><tr><th>Stored in full</th><th>Distilled and linked</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Federal Plain Language, the securities regulator's plain English rule, bottom-line-up-front,
+    Google's developer style guide, GOV.UK content design, a documentation framework, the technical
+    report structure, news brief style</td>
+    <td>Microsoft's style guide (proprietary), simplified technical English (free but
+    registration-gated and trademarked), the pyramid principle (a book), assertion-evidence slide
+    design</td>
+  </tr>
+  </tbody>
+  </table>
+
+  <p>Two fetching notes worth recording. The regulator's handbook refuses an automated browser
+  fetch and serves a plain request with an ordinary user agent, so it is stored. Every military
+  host serving the canonical bottom-line-up-front handbook refuses both, so that one is recorded as
+  blocked rather than pretended away, and the principle is sourced elsewhere.</p>
+
+  <h4>The five profiles</h4>
+  <table>
+  <thead><tr><th>Profile</th><th>Composes</th><th>For</th></tr></thead>
+  <tbody>
+  <tr><td><strong>house</strong> (default)</td><td>Assertion-Evidence, the pyramid principle, bottom-line-up-front</td><td>Every pitch, board, strategy and case-study deck</td></tr>
+  <tr><td>plain-regulated</td><td>The plain English rule, federal plain language</td><td>Proposals, and anything a compliance reader signs off</td></tr>
+  <tr><td>task-guidance</td><td>GOV.UK, Google, Microsoft</td><td>Enablement, runbooks, how-to appendix pages</td></tr>
+  <tr><td>controlled</td><td>Simplified technical English, the documentation framework</td><td>Reference tables, field definitions, glossaries</td></tr>
+  <tr><td>house-creative</td><td>Our own craft guidance</td><td>Covers, dividers, the one page in ten that has to earn the next</td></tr>
+  </tbody>
+  </table>
+
+  <p>The default is not a new position. It is a name for what our own craft guidance already
+  required, which is why no existing deck changed behavior when profiles arrived. The value of
+  naming it is that the other four became switchable instead of theoretical.</p>
+
+  <h4>Guidance that cannot go stale</h4>
+  <p>Our two guidance files run to about 1,400 lines and both describe one voice. Once a deck can
+  declare a different standard, reading all of it is wrong twice over: too much, and mostly
+  inapplicable. So one command prints the active profile's voice cards, caps, active checks, the
+  rules it relaxes with the reason, and its words to avoid. The skill file holding all five is
+  <strong>generated from the rules themselves</strong>, because a hand-written summary of a rule set
+  goes stale the first time somebody edits a rule, and a stale summary is worse than none since it
+  is confidently wrong.</p>
+</div>
+</details>
+
+<details>
+<summary>The reward model: three runs, all at chance, and why</summary>
+<div class="body">
+  <p>The plan was the published one: generate candidate rewrites, drop the ones scoring below the
+  original, take the best. That needs a scorer. The scorer does not work on our material.</p>
+
+  <table>
+  <thead><tr><th>Run</th><th>Pairs</th><th>Pairwise</th><th>95% interval</th><th>Reading</th></tr></thead>
+  <tbody>
+  <tr><td>The model, as released</td><td class="num">75</td><td class="num">0.61</td><td class="num">0.500 to 0.715</td><td>Interval starts on chance</td></tr>
+  <tr><td>Its absolute score, same pairs</td><td class="num">75</td><td class="num">0.52</td><td class="num">0.409 to 0.629</td><td>A coin</td></tr>
+  <tr><td>The further-trained checkpoint</td><td class="num">75</td><td class="num">0.61</td><td class="num">0.500 to 0.715</td><td>Identical. Not the checkpoint</td></tr>
+  <tr><td>Only pairs over 100 words</td><td class="num">25</td><td class="num">0.52</td><td class="num">0.33 to 0.70</td><td><strong>Worse.</strong> Not the length either</td></tr>
+  </tbody>
+  </table>
+
+  <p>The last row closes it. Moving the test toward the model's own 150-to-400-word training range
+  made it perform worse, so the failure is not that slide copy is too short.</p>
+
+  <p><strong>Why.</strong> It was trained on 1,282 paragraphs of literary prose edited by
+  creative-writing graduates. What it learned is what a literary editor improves: rhythm, image,
+  the removal of flab. Our copy is judged on whether a title asserts something and whether a number
+  carries its period. Close to orthogonal, and the paper's own limitations section names marketing
+  writing as where it generalizes poorly.</p>
+
+  <div class="callout bad"><strong>A bug worth recording.</strong> The first go/no-go rule required
+  the confidence interval's lower bound to be above 0.50. The measured bound was 0.5002, so it
+  passed, and the tool reported the model cleared to select rewrites on four ten-thousandths of
+  evidence. The floor is 0.55 now, and clearance also requires the absolute score to beat chance,
+  because the acceptance margin is measured in its points. Both conditions fail, which is correct.</div>
+
+  <p>We also checked the test data before blaming the model. A sample of the pairs are real craft
+  improvements: noun phrases turned into imperatives, a vague noun replaced with the precise term, a
+  distinction added that was not there. The poor score is a fact about the model.</p>
+</div>
+</details>
+
+<details>
+<summary>The criteria-aware critic: it works, and it is slow</summary>
+<div class="body">
+  <p>A different model, a different question. Instead of "how good is this paragraph", it scores
+  against criteria supplied at call time, one to ten each. Its training covers six writing domains
+  including finance and business and advertising and marketing, which is the neighborhood our copy
+  lives in.</p>
+
+  <p>It runs on this machine: seven billion parameters compressed to four bits, 4.7GB, no graphics
+  card, through a prebuilt runtime since there is no compiler here.</p>
+
+  <div class="callout good"><strong>First separation.</strong> On the criterion "the title states a
+  finding as a complete claim": <strong>7.0</strong> for <em>Curtailment hours rose while baseline
+  deviation held flat across the portfolio</em>, and <strong>2.0</strong> for <em>Portfolio
+  performance and telemetry quality</em>. Same page, assertion against topic label. The first model
+  could not tell those apart at all.</div>
+
+  <h4>The catch is speed, and it decides where the model belongs</h4>
+  <p>Measured properly, after a first attempt that was not:</p>
+  <table>
+  <thead><tr><th>Cost</th><th>Measured</th></tr></thead>
+  <tbody>
+  <tr><td>Loading the weights</td><td class="num">about 130 seconds</td></tr>
+  <tr><td>Each question after that</td><td class="num">about 15 seconds</td></tr>
+  <tr><td>So 160 questions</td><td class="num">about 42 minutes</td></tr>
+  </tbody>
+  </table>
+  <p>Cost is the number of calls and almost nothing else, which changes how the tool should be
+  used. Asking four criteria separately about two versions of a line is eight calls where one will
+  do: putting every criterion inside a single prompt and asking which version is better takes
+  twenty pairs from 160 calls to 20, and about forty minutes to about seven.</p>
+  <p>Either way this is a tiebreaker and a batch tool, never part of the normal build, where the
+  deterministic rules finish in under a second. And it gates nothing until a calibration of at
+  least fifty pairs clears the same bar the first model failed.</p>
+
+  <div class="callout bad"><strong>The process failure, in full, because it is the most useful thing
+  in this section.</strong> A 160-question batch was launched without timing a single question
+  first. The worker printed nothing until the end, so "how much longer" had no answer. An estimate
+  of eight seconds a question was offered from nothing and was wrong by a factor of two. A watchdog
+  eventually killed the run at fifty minutes having produced no result at all. Then one call was
+  timed, then four, the load cost and the marginal cost were separated, and the batch was redesigned
+  around the number that actually mattered. Measure one, then launch the batch. Per-question
+  progress with a projected finish now prints as it goes.</div>
+</div>
+</details>
+
+<details>
+<summary>The rewrite loop: conservative on purpose, and three bugs it exposed</summary>
+<div class="body">
+  <p>Propose candidate rewrites, reject the unsafe ones, rank what survives, and abstain unless the
+  winner is clearly better. Generation happens outside, because the thing driving this repo is
+  already a language model; rejection, ranking and regression are deterministic and live in the
+  repo.</p>
+
+  <p><strong>On a copy of the reference deck, with 54 candidates written against 14 units:</strong>
+  one accepted for clearing a real rule, thirteen abstained, seventeen rejected with a stated
+  reason each, and the original deck untouched.</p>
+
+  <p>Rejection is where the value is, and all of it is string work: a candidate that drops a figure,
+  invents a proper noun, breaks a firm rule, pushes the page further over its word budget, or
+  introduces a finding the original did not have never reaches a ranker at all.</p>
+
+  <h4>Three bugs, all mine, all found by running it on something real</h4>
+  <ul>
+    <li><strong>The word budget was absolute.</strong> A page already over budget rejected every
+    candidate including the shorter ones, so 45 of 50 died on a condition the rewrite did not cause.
+    It is measured as a change now.</li>
+    <li><strong>The dropped-fact check re-derived the candidate's own inventory.</strong> Since a
+    capitalized word at the start of a sentence is not treated as a proper noun, a name that moved
+    to the front of a sentence read as deleted. Three false rejections on one word.</li>
+    <li><strong>Nothing protected a quantity written as words.</strong> The first accepted rewrite
+    turned <em>one month</em> into <em>four weeks</em> and nothing objected. Measures are protected
+    now, and bare counts deliberately are not, because the rule against counting our own parts
+    exists to delete those and protecting them would make it impossible to satisfy.</li>
+  </ul>
+
+  <p>Abstaining on thirteen of fourteen units is the loop working. Copy that is already good has no
+  better version, and a tool that says so is more useful than one that always finds something.</p>
+</div>
+</details>
+
+<details>
+<summary>The subjective rules: one reader, about 1,400 words</summary>
+<div class="body">
+  <p>Twelve rules cannot be checked by a pattern: does the body prove the title, is the visual
+  decorative, do the titles form an argument, are the bullets parallel. They have always been prose
+  passes in the review guidance, which means they get skipped, because a judgment pass over a whole
+  deck is expensive and vague at once.</p>
+
+  <p>The fix is a single bundle: the profile's criteria, <strong>what the deterministic linter
+  already found</strong>, the deck's titles and prose with a note of which pages carry a visual, and
+  the open questions. One reader, one pass, verdicts addressable by rule and slide.</p>
+
+  <p>For a fifteen-slide deck that bundle is about <strong>1,400 words</strong>. Roughly thirty of
+  the fifty questions never reach a reader at all, because anything phrasable as a scoring criterion
+  goes to the local critic for nothing.</p>
+
+  <div class="callout"><strong>A design error, corrected.</strong> The first version proposed one
+  reader per rule, which is four to seven readers for a single deck review. Absurd, and rightly
+  called out. The per-rule structure exists so verdicts come back addressable, not so they can be
+  handed out separately.</div>
+
+  <p>Putting the linter's output inside the bundle matters more than it sounds. Without it a reader
+  spends its attention on em dashes and counted lists that are already handled, which turns a second
+  opinion into a duplicate of the first.</p>
+
+  <h4>One deck, always</h4>
+  <p>Everything scopes to the deck in hand by default. Widening to every deck is an explicit,
+  read-only exception, and it exists for one purpose: a rule's fire rate needs breadth to mean
+  anything. That distinction turned out to matter. Evidence is a property of a rule and fires are a
+  property of a deck, and both were being written to one file, so scoping a run to one deck
+  overwrote the corpus with that deck's handful of edits and the audit then judged every rule
+  against almost nothing. They are separate files now.</p>
+</div>
+</details>
+
+<details>
+<summary>Recommendations, in order</summary>
+<div class="body">
+  <ol>
+    <li><strong>Work the unexplained pile.</strong> 133 of 171 edits are changes no rule mentions.
+    The groups worth a rule are the sentence joins and splits, the passive-to-active pass, and the
+    third-person removals. Each candidate has to explain edits already in the history before it
+    earns a place, which is a test the current rules pass and a guess would not.</li>
+
+    <li><strong>Declare profiles on the decks that are a different job.</strong> The workshop deck
+    is being linted as though it were a board deck: three consecutive topic titles are flagged, and
+    on a workshop page a topic title is the correct form. That is one line in a contract, not a rule
+    change.</li>
+
+    <li><strong>Finish the critic's calibration, then decide.</strong> If it clears the same bar the
+    first model failed, it becomes the tiebreaker for candidates the rules cannot separate. If not,
+    it stays a spot-check tool. Either way it does not go inside the normal build.</li>
+
+    <li><strong>Run the judgment pass on one real deck</strong> and see whether the verdicts are
+    worth the tokens. The whole thing is one reader and about 1,400 words, so the experiment is
+    cheap and the answer is either obvious or the pass is not worth keeping.</li>
+
+    <li><strong>Let the corpus grow before considering a trained scorer.</strong> 171 comparisons
+    against a data-efficient floor of around ten thousand. The loop records as it runs and the
+    history keeps accumulating, so this needs waiting rather than working. Manufacturing extra
+    comparisons by deliberately breaking good lines is available, and those would be for training
+    only, never for testing.</li>
+  </ol>
+
+  <h4>What not to spend time on</h4>
+  <ul>
+    <li><strong>The popular reward-model leaderboards.</strong> They rank helpfulness in
+    conversation, not craft in prose, and the small ones are weak even at that.</li>
+    <li><strong>Machine-text detectors.</strong> They answer "was a model involved", which is not
+    the question. Our own rules already cover the specific tells we care about.</li>
+    <li><strong>A holistic quality score, from anything.</strong> The best published result for
+    judging writing quality is 78 percent, against 73 for a strong general model given no rubric.
+    Five points is the entire prize, and the reliable gain comes from asking about named criteria
+    instead of overall quality.</li>
+  </ul>
+</div>
+</details>
+
+<details>
+<summary>What is committed, and how to run any of it</summary>
+<div class="body">
+<pre><code># the standards and the profiles
+./slides standards list                 # thirteen standards, license, cache state
+./slides standards fetch [id]            # refresh from source
+./slides profiles [id]                   # five profiles and what each changes
+./slides principles &lt;deck&gt;               # only the guidance this deck needs
+./slides principles --write-skill        # regenerate the skill from the rules
+
+# learning and auditing the rules
+./slides mine                            # the deck in hand
+./slides mine --all-decks                # the corpus, read-only
+./slides mine --audit                    # is any rule overlinting
+./slides mine --rule R19                 # the pairs behind one rule, both ways
+./slides mine --candidates               # edits no rule explains, grouped
+
+# judging
+./slides critique &lt;deck&gt;                 # what applies, and what routes where
+./slides critique &lt;deck&gt; --local         # the scorable half, free
+./slides critique &lt;deck&gt; --brief         # the bundle for one reader
+./slides critic check                    # is the local critic working
+./slides critic score "&lt;text&gt;"           # score against the house criteria
+
+# rewriting
+./slides rewrite &lt;deck&gt; --propose        # a work order
+./slides rewrite &lt;deck&gt; --score  &lt;order&gt; # reject, rank, decide
+./slides rewrite &lt;deck&gt; --apply  &lt;order&gt; # write the accepted edits
+
+# the gates
+python3 tools/test_lint.py               # 59 fixtures
+python3 tools/test_profiles.py           # 15 benchmark cases, known-gap count asserted
+./slides doctor                          # toolchain, spec, profile validation</code></pre>
+
+  <p>Fifteen benchmark cases hold three classes per profile: one that follows the standard, one that
+  is polished and breaks a named rule, and the one that earns the file, writing that is genuinely
+  good under a different standard and wrong for this room. All fifteen behave correctly. The single
+  case no automated check can catch is recorded as a known gap with its count asserted, so a new
+  blind spot cannot appear quietly.</p>
+</div>
+</details>
+
+<footer>
+  <p><strong>Sources.</strong></p>
+  <ul>
+    <li><a href="https://arxiv.org/abs/2504.07532">AI-Slop to AI-Polish? Aligning Language Models through Edit-Based Writing Rewards and Test-time Computation</a>, the loop and the model that did not work</li>
+    <li><a href="https://arxiv.org/abs/2503.05244">WritingBench: A Comprehensive Benchmark for Generative Writing</a> and its <a href="https://github.com/X-PLUG/WritingBench">criteria-aware critic</a>, the model that did</li>
+    <li><a href="https://arxiv.org/abs/2506.00103">Writing-Zero: Bridge the Gap Between Non-verifiable Tasks and Verifiable Rewards</a>, on judging against principles rather than overall quality</li>
+    <li><a href="https://arxiv.org/abs/2507.00769">LitBench</a>, for the 73 against 78 percent ceiling</li>
+    <li><a href="https://openreview.net/pdf?id=PvVKUFhaNy">HelpSteer2</a>, on how few comparisons a strong scorer can be trained from</li>
+    <li>Standards: <a href="https://digital.gov/guides/plain-language">Federal Plain Language</a>, <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-230/section-230.421">Rule 421(d)</a>, <a href="https://developers.google.com/style">Google</a>, <a href="https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/">GOV.UK</a>, <a href="https://diataxis.fr/">Diataxis</a>, <a href="https://www.asd-ste100.org/">ASD-STE100</a>, <a href="https://learn.microsoft.com/en-us/style-guide/welcome/">Microsoft</a>, <a href="https://www.assertion-evidence.com/">Assertion-Evidence</a></li>
+  </ul>
+  <p>Measurements in <code>spec/learned/</code> and <code>spec/benchmark/</code>. Reproduce with
+  <code>./slides mine --all-decks</code> then <code>./slides mine --audit --all-decks</code>.</p>
+</footer>
+
+</div>
+</body>
+</html>

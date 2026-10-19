@@ -1,0 +1,90 @@
+{
+  "id": "federal-plain-language",
+  "name": "Federal Plain Language Guidelines",
+  "optimizes": [
+    "reader_clarity",
+    "who_must_do_what"
+  ],
+  "source": {
+    "license": "US Government work, public domain",
+    "vendored": true,
+    "retrieved": "2026-08-22",
+    "urls": [
+      "https://digital.gov/guides/plain-language/writing"
+    ],
+    "cache": "refs/standards/federal-plain-language/"
+  },
+  "voice_card": "Write to the person who has to act. Active voice, present tense, the verb doing the work rather than a noun made out of it, and the reader's own words in the headings.",
+  "hard_rules": [
+    {
+      "id": "FPL-H1",
+      "rule": "Active voice. Name who does what.",
+      "test": "no agentless be-verb plus past participle",
+      "enforced_by": "P01"
+    },
+    {
+      "id": "FPL-H2",
+      "rule": "Present tense unless accuracy needs otherwise",
+      "test": "no stacked conditional or future",
+      "enforced_by": "P09"
+    },
+    {
+      "id": "FPL-H3",
+      "rule": "No hidden verbs. Say analyze, never conduct an analysis of",
+      "test": "nominalization paired with a light verb",
+      "enforced_by": "P02"
+    },
+    {
+      "id": "FPL-H4",
+      "rule": "Address the reader directly",
+      "test": "second person present where the reader must act",
+      "enforced_by": "P07"
+    }
+  ],
+  "structural_rules": [
+    {
+      "id": "FPL-S1",
+      "rule": "Short sections, each answering one reader question",
+      "enforced_by": null
+    },
+    {
+      "id": "FPL-S2",
+      "rule": "Headings use the words the reader would search for",
+      "enforced_by": null
+    }
+  ],
+  "soft_preferences": [
+    {
+      "id": "FPL-P1",
+      "rule": "Shorter words over longer ones"
+    },
+    {
+      "id": "FPL-P2",
+      "rule": "Tables for anything with more than two conditions"
+    }
+  ],
+  "exceptions": [
+    "divider",
+    "appendix-cover"
+  ],
+  "prefers": {
+    "voice": "active",
+    "tense": "present",
+    "person": "second",
+    "max_sentence_words": 30
+  },
+  "forbids": {
+    "avoid_words": [
+      "conduct an analysis",
+      "is responsible for management",
+      "provide assistance",
+      "in the event that",
+      "prior to",
+      "subsequent to",
+      "utilize",
+      "in order to",
+      "with respect to"
+    ]
+  },
+  "notes": "The document the literature cites as plainlanguage.gov now 301s to digital.gov/guides/plain-language."
+}

@@ -1,0 +1,213 @@
+{
+ "version": "1.0",
+ "archetypes": [
+  {
+   "id": "cover",
+   "name": "Cover",
+   "job": "Encode the occasion",
+   "title_pattern": "[Decision / topic]",
+   "evidence": "Audience, meeting, date, owner, confidentiality",
+   "avoid": "Generic marketing slogan"
+  },
+  {
+   "id": "executive-answer",
+   "name": "Executive answer",
+   "job": "State the recommendation",
+   "title_pattern": "We recommend [choice] because [reason], creating [impact]",
+   "evidence": "3-4 supporting pillars, value, risk, ask",
+   "avoid": "Agenda masquerading as summary"
+  },
+  {
+   "id": "what-we-heard",
+   "name": "What we heard",
+   "job": "Demonstrate client understanding",
+   "title_pattern": "[Client] must [objective] while [constraint]",
+   "evidence": "Discovery facts, direct issues, stakes",
+   "avoid": "Unverified flattering statements"
+  },
+  {
+   "id": "why-now",
+   "name": "Why now / case for change",
+   "job": "Create legitimate urgency",
+   "title_pattern": "[Change] is compressing the window to [outcome]",
+   "evidence": "Trend, deadline, performance gap, economics",
+   "avoid": "Fear language without evidence"
+  },
+  {
+   "id": "scq",
+   "name": "Situation-Complication-Question",
+   "job": "Frame the governing question",
+   "title_pattern": "[Situation], but [complication] - so how should [audience] [decision]?",
+   "evidence": "Only facts necessary to motivate the question",
+   "avoid": "Chronological history"
+  },
+  {
+   "id": "fact-base",
+   "name": "Fact base",
+   "job": "Establish what is true",
+   "title_pattern": "[Metric / trend] shows [implication]",
+   "evidence": "Chart, table, benchmark, source",
+   "avoid": "Chart title that only names the metric"
+  },
+  {
+   "id": "diagnostic",
+   "name": "Diagnostic finding",
+   "job": "Explain a performance gap",
+   "title_pattern": "[Root cause] explains most of [gap]",
+   "evidence": "Driver tree, contribution analysis, interviews",
+   "avoid": "Symptoms presented as causes"
+  },
+  {
+   "id": "segmentation",
+   "name": "Segmentation",
+   "job": "Reveal meaningful differences",
+   "title_pattern": "[Segments] require different [choices / treatments]",
+   "evidence": "Segment definitions, size, needs, economics",
+   "avoid": "Segments with no decision consequence"
+  },
+  {
+   "id": "benchmark",
+   "name": "Benchmark",
+   "job": "Create an external reference point",
+   "title_pattern": "[Organization] trails leaders on [few dimensions]",
+   "evidence": "Comparable peer data and caveats",
+   "avoid": "False precision or invalid peers"
+  },
+  {
+   "id": "framework",
+   "name": "Framework / issue tree",
+   "job": "Organize the problem",
+   "title_pattern": "[Outcome] depends on [MECE dimensions]",
+   "evidence": "Definitions and relationships",
+   "avoid": "Framework as decoration"
+  },
+  {
+   "id": "options",
+   "name": "Strategic options",
+   "job": "Show real alternatives",
+   "title_pattern": "Three viable paths trade [benefit] against [cost / risk]",
+   "evidence": "Option descriptions and mutually exclusive choices",
+   "avoid": "One real option plus straw men"
+  },
+  {
+   "id": "evaluation",
+   "name": "Option evaluation",
+   "job": "Make the choice transparent",
+   "title_pattern": "[Option] best meets [criteria] despite [trade-off]",
+   "evidence": "Criteria, weights where appropriate, sensitivity",
+   "avoid": "Unexplained traffic lights"
+  },
+  {
+   "id": "recommendation",
+   "name": "Recommendation",
+   "job": "Commit to a path",
+   "title_pattern": "Choose [path] and sequence [moves] to [outcome]",
+   "evidence": "Rationale, trade-offs, implications",
+   "avoid": "Recommendation without rejected alternatives"
+  },
+  {
+   "id": "value-bridge",
+   "name": "Value bridge",
+   "job": "Quantify impact",
+   "title_pattern": "[Levers] can deliver [range] by [date]",
+   "evidence": "Baseline, gross-to-net bridge, assumptions",
+   "avoid": "Single-point estimate without confidence"
+  },
+  {
+   "id": "operating-model",
+   "name": "Target operating model",
+   "job": "Describe how work will run",
+   "title_pattern": "The future model shifts [decisions / work] to [new design]",
+   "evidence": "Processes, roles, governance, data, technology",
+   "avoid": "Organization chart only"
+  },
+  {
+   "id": "journey",
+   "name": "Customer / employee journey",
+   "job": "Show the experience over time",
+   "title_pattern": "Redesigning [moments] removes [friction] and creates [value]",
+   "evidence": "Stages, needs, pain points, opportunities",
+   "avoid": "Pretty journey with no evidence or owner"
+  },
+  {
+   "id": "roadmap",
+   "name": "Roadmap",
+   "job": "Sequence change",
+   "title_pattern": "Three waves balance near-term value with foundation building",
+   "evidence": "Milestones, dependencies, outcomes, owners",
+   "avoid": "Calendar bars with no logic"
+  },
+  {
+   "id": "workplan",
+   "name": "Workplan",
+   "job": "Make an engagement tangible",
+   "title_pattern": "[Phases] answer [questions] and produce [outputs]",
+   "evidence": "Activities, deliverables, decisions, timing",
+   "avoid": "Generic discover-design-deliver"
+  },
+  {
+   "id": "governance",
+   "name": "Governance / decision rights",
+   "job": "Clarify control and escalation",
+   "title_pattern": "Clear decision rights keep [program] moving at [cadence]",
+   "evidence": "Forums, roles, decisions, cadence, escalation",
+   "avoid": "Meeting list without decision rights"
+  },
+  {
+   "id": "risk",
+   "name": "Risks and mitigations",
+   "job": "Show informed realism",
+   "title_pattern": "[Risks] are manageable if [mitigations] start now",
+   "evidence": "Likelihood, impact, owner, trigger, response",
+   "avoid": "Generic risk boilerplate"
+  },
+  {
+   "id": "case",
+   "name": "Case study",
+   "job": "Prove comparable experience",
+   "title_pattern": "[Action] delivered [quantified result] for [comparable context]",
+   "evidence": "Situation, approach, impact, timeframe",
+   "avoid": "Unverifiable logo wall"
+  },
+  {
+   "id": "team",
+   "name": "Team and roles",
+   "job": "Prove the right people will do the work",
+   "title_pattern": "A senior, integrated team covers [critical capabilities]",
+   "evidence": "Named roles, commitment, relevant experience",
+   "avoid": "Biography wall with no role logic"
+  },
+  {
+   "id": "status",
+   "name": "Executive status",
+   "job": "Surface exceptions",
+   "title_pattern": "[Outcome] remains on track, but [issue] needs a decision by [date]",
+   "evidence": "RAG, trend, milestone, decision",
+   "avoid": "Activity list"
+  },
+  {
+   "id": "workshop-instruction",
+   "name": "Workshop instruction",
+   "job": "Move participants through an exercise",
+   "title_pattern": "In [time], decide [output] using [criteria]",
+   "evidence": "Steps, timebox, groups, capture template",
+   "avoid": "Ambiguous discussion prompt"
+  },
+  {
+   "id": "ask",
+   "name": "Decision / ask",
+   "job": "Convert the narrative into action",
+   "title_pattern": "Today, approve [decision] and authorize [next step]",
+   "evidence": "Decision, owner, date, consequence",
+   "avoid": "Questions?"
+  },
+  {
+   "id": "appendix",
+   "name": "Evidence appendix",
+   "job": "Support challenge without interrupting the core story",
+   "title_pattern": "[Question answered by appendix page]",
+   "evidence": "Detailed methods, data, definitions, sensitivity",
+   "avoid": "Unlabeled data dump"
+  }
+ ]
+}
