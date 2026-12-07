@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>deckkit hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #6d4ad8; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #a58cf5; } }
+  .lint { left: 28px; top: 20px; width: 540px; }
+  .lint .f { display: grid; grid-template-columns: 52px 40px 1fr; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+  .lint .f:first-of-type { border-top: 0; }
+  .lint code { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .slide { left: 104px; top: 156px; width: 560px; }
+  .slide img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>d</i>deckkit</div>
+    <h1>Check every slide before review.</h1>
+    <p class="sub">Write the deck in HTML. Export PDF and editable PowerPoint after the checks pass.</p>
+    <div class="proof">
+      <div><b>73</b><span>writing rules</span></div>
+      <div><b>13</b><span>writing standards</span></div>
+      <div><b>15</b><span>deck families</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card lint">
+      <header><b>lint notes.md</b><span class="end"><span class="bad">2 HIGH</span> &middot; <span class="warn">4 WARN</span></span></header>
+      <div class="f"><span class="pill bad">HIGH</span><code>R01</code><span>em dash in slide copy</span></div>
+      <div class="f"><span class="pill bad">HIGH</span><code>R18</code><span>'utilise' is British spelling. Write 'utilize'.</span></div>
+      <div class="f"><span class="pill warn">WARN</span><code>R04</code><span>'robust'. Say what makes it hold up.</span></div>
+    </div>
+
+    <div class="card slide">
+      <header><b>slides check 01-m5-ultra</b><span class="end ok">no structural problems</span></header>
+      <img src="../../../examples/01-m5-ultra/renders/01-gains.png" alt="">
+    </div>
+  </div>
+</body>
+</html>
