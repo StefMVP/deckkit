@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="lint finds an em dash, a British spelling and a filler word in notes.md, and slides check passes a benchmark slide from the M5 Ultra example deck">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="slides check passes the storyline and layout checks on a benchmark slide from the M5 Ultra example deck">
 </picture>
 
 # deckkit
@@ -15,9 +15,12 @@ Make slide decks as HTML files, check the argument, writing and layout, then exp
 - **Editable PowerPoint.** The PowerPoint export keeps the text editable.
 - **Your visual design.** Each deck has its own styles. deckkit does not set a visual design.
 
-![Three slides made with deckkit from Apple's public M5 Ultra data](examples/01-m5-ultra/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/example-slide-dark.webp">
+  <img src="docs/readme/example-slide-light.webp" width="100%" alt="The last slide of the M5 Ultra example deck: choose M5 Ultra when a model needs more than 128GB">
+</picture>
 
-The deck above is in `examples/01-m5-ultra/`. Its data comes from Apple's public M5 Ultra announcement. deckkit has no relation to Apple.
+The slide above is from the example deck in `examples/01-m5-ultra/`. Its data comes from Apple's public M5 Ultra announcement. deckkit has no relation to Apple.
 
 ## Quick start
 

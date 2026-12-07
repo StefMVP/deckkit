@@ -5,40 +5,40 @@
 <title>deckkit hero</title>
 <link rel="stylesheet" href="hero.css">
 <style>
-  :root { --accent: #6d4ad8; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #a58cf5; } }
-  .lint { left: 28px; top: 20px; width: 540px; }
-  .lint .f { display: grid; grid-template-columns: 52px 40px 1fr; gap: 10px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
-  .lint .f:first-of-type { border-top: 0; }
-  .lint code { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-  .slide { left: 104px; top: 156px; width: 560px; }
+  :root { --accent: #a16207; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #e0b245; } }
+  body {
+    background:
+      radial-gradient(560px 380px at 78% 52%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .slide { left: 566px; top: 48px; width: 640px; border-radius: 10px; }
   .slide img { display: block; width: 100%; height: auto; }
+  @media (prefers-color-scheme: dark) { .slide img { filter: brightness(0.94); } }
+  .check { left: 520px; top: 366px; width: 340px; padding: 6px 0; box-shadow: var(--shadow), 0 0 0 2px var(--accent), 0 24px 48px -14px color-mix(in oklab, var(--accent) 45%, transparent); }
+  .check .cmd { padding: 10px 18px 8px; font-family: var(--mono); font-size: 14px; font-weight: 700; }
+  .check .row { display: grid; grid-template-columns: 22px 88px 1fr; align-items: baseline; padding: 7px 18px; font-size: 14px; color: var(--ink-2); }
+  .check .row .k { font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
+  .check .row.pick { color: var(--ink); font-weight: 650; }
+  .check .row.pick .tick { color: var(--accent); }
+  .tick { color: var(--ok); font-weight: 700; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>d</i>deckkit</div>
+    <div class="word">deckkit<span>.</span></div>
     <h1>Check every slide before review.</h1>
-    <p class="sub">Write the deck in HTML. Export PDF and editable PowerPoint after the checks pass.</p>
-    <div class="proof">
-      <div><b>73</b><span>writing rules</span></div>
-      <div><b>13</b><span>writing standards</span></div>
-      <div><b>15</b><span>deck families</span></div>
-    </div>
+    <p class="sub">Write decks in HTML. Export PDF and editable PowerPoint.</p>
   </section>
 
-  <div class="stage">
-    <div class="card lint">
-      <header><b>lint notes.md</b><span class="end"><span class="bad">2 HIGH</span> &middot; <span class="warn">4 WARN</span></span></header>
-      <div class="f"><span class="pill bad">HIGH</span><code>R01</code><span>em dash in slide copy</span></div>
-      <div class="f"><span class="pill bad">HIGH</span><code>R18</code><span>'utilise' is British spelling. Write 'utilize'.</span></div>
-      <div class="f"><span class="pill warn">WARN</span><code>R04</code><span>'robust'. Say what makes it hold up.</span></div>
-    </div>
+  <div class="card slide">
+    <img src="../../../examples/01-m5-ultra/renders/01-gains.png" alt="">
+  </div>
 
-    <div class="card slide">
-      <header><b>slides check 01-m5-ultra</b><span class="end ok">no structural problems</span></header>
-      <img src="../../../examples/01-m5-ultra/renders/01-gains.png" alt="">
-    </div>
+  <div class="card check">
+    <div class="cmd">./slides check m5</div>
+    <div class="row"><span class="tick">&#10003;</span><span class="k">storyline</span><span>no structural problems</span></div>
+    <div class="row pick"><span class="tick">&#10003;</span><span class="k">layout</span><span>3/3 slides clean</span></div>
   </div>
 </body>
 </html>

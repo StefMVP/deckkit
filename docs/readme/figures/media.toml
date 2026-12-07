@@ -1,0 +1,10 @@
+out_dir = ".."
+
+[[shots]]
+name = "example-slide"
+url = "example-slide.html"
+width = 1120
+height = 648
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300
