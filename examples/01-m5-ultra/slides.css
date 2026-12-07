@@ -1,6 +1,6 @@
 /* ===== M5 Ultra deck =====
  * Keynote style: white canvas, near-black type, one idea and one visual per
- * slide. One accent: the blue-to-violet gradient marks M5 Ultra.
+ * slide. One accent: flat blue marks M5 Ultra.
  */
 :root{
   --bg:#FFFFFF; --soft:#F5F5F7; --line:#E8E8ED;
