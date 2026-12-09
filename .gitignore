@@ -22,3 +22,5 @@ system/complaints.md
 # outputs of `slides build` and `slides pptx` for the example deck
 examples/*/*.pdf
 examples/*/*.pptx
+.land/
+.worktrees/
